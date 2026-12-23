@@ -1,8 +1,8 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SdoHhvmP9ge/DDxNK6mU1tCOvbEVQEymJUSK++PaM5s=' 'sha256-upu0EZ0sYPJ1g6TkwX8odxz2D3h6Hu/3FrF1oWwv0jk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src https://tovana.org.il https://*.tovana.org.il; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WIg1EBnHirLwFfg3J3jMCAfArqbwjwz9/USruKePq8s=' 'sha256-upu0EZ0sYPJ1g6TkwX8odxz2D3h6Hu/3FrF1oWwv0jk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src https://tovana.org.il https://*.tovana.org.il; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="display-build" content="47d64695c0">
+<meta name="display-build" content="2562eb6daf">
 <meta name="theme-color" content="#f9dc97" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2a3e55" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="art/cover-tall.webp" as="image" type="image/webp" media="(max-aspect-ratio:689/1000) and (prefers-color-scheme:light)" fetchpriority="high">
@@ -438,6 +438,7 @@ body.solo .va.pl.timed .vc::after{content:"";position:absolute;inset:-5px;border
 .rtools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 6px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--ground);padding:8px 0;z-index:5;border-bottom:1px solid var(--line)}
 .para{display:grid;grid-template-columns:1fr;gap:4px 14px;padding:12px 0;scroll-margin-top:80px}
 .para .ts{font:600 14px/1.4 var(--sans);font-variant-numeric:tabular-nums;color:var(--acc);direction:ltr;background:none;border:0;min-height:0;padding:0;justify-content:flex-start}
+.spk{margin:26px 0 2px;padding-top:14px;border-top:1px solid var(--line);font:700 17px/1.4 var(--sans);color:var(--ink);scroll-margin-top:80px}.spk.unk{font-weight:500;color:var(--muted)}
 .para .tx{min-width:0}.para .tx p{margin:0}
 .para .tx .pen{direction:ltr;text-align:left;font:400 17px/1.75 var(--serif)}
 .both .tx{display:grid;grid-template-columns:1fr;gap:8px}
@@ -540,7 +541,7 @@ html.ts-xl .chapter p,html.ts-xl .intro p{font-size:21.5px}
       <section class="intro" aria-labelledby="introH">
         <h2 id="introH">מי זה לאמה טילמן?</h2><div>
         <p>לאמה טילמן לונדרופ הוא מורה למדיטציה מהמסורת הטיבטית (קרמה קגיו), שמלמד מהאמודרה&nbsp;– דרך פשוטה ועמוקה להכיר את התודעה. לפני כן היה רופא ומטפל, ופעמיים ישב בריטריט של שלוש שנים אצל מורו, לאמה גנדון רינפוצ׳ה.</p>
-        <details><summary>עוד על טילמן ועל הפנינים</summary><p>מאז 2024 הוא מלמד בישראל מדי שנה ריטריט של עשרה ימים עם עמותת תובנה: פעמיים יחד עם לילה קמחי, ובנובמבר 2026 יחד עם סטיבן פולדר, בסיוע נטע לוי. כאן 146 פנינים מהריטריטים: 144 מדבריו ו־2 מדבריה של לילה, מסומנות בשמה. כל פנינה מקושרת לרגע שבו נאמרה.</p><p>הנופים באתר צוירו במיוחד בשבילו, בהשראת קרמה גדרי: אסכולת הציור של השושלת שטילמן מלמד בה, קרמה קגיו. לכל נושא נוף משלו, לפי הדימויים שבפנינים.</p></details></div>
+        <details><summary>עוד על טילמן ועל הפנינים</summary><p>מאז 2024 הוא מלמד בישראל מדי שנה ריטריט של עשרה ימים עם עמותת תובנה: פעמיים יחד עם לילה קמחי, ובנובמבר 2026 יחד עם סטיבן פולדר, בסיוע נטע לוי. כאן 146 פנינים מהריטריטים: 144 מדבריו ו־2 מדבריה של לילה, מסומנות בשמה. מדבריהם של סטיבן פולדר ונטע לוי אין כאן פנינים. כל פנינה מקושרת לרגע שבו נאמרה.</p><p>הנופים באתר צוירו במיוחד בשבילו, בהשראת קרמה גדרי: אסכולת הציור של השושלת שטילמן מלמד בה, קרמה קגיו. לכל נושא נוף משלו, לפי הדימויים שבפנינים.</p></details></div>
       </section>
     </div>
 
@@ -1117,6 +1118,7 @@ async function showLibrary(y){
 function parasHTML(t){const n=Math.max(t.he.length,t.en.length);let h='';
   for(let i=0;i<n;i++){const he=t.he[i],en=t.en[i];const ts=(he||en)[0];const s=ts.split(':').reduce((a,b)=>a*60+ +b,0);let tx='';
     if((rLang!=='en'||!en)&&he)tx+=`<p lang="he">${esc(he[1])}</p>`;if((rLang!=='he'||!he)&&en)tx+=`<p class="pen" lang="en">${esc(en[1])}</p>`;
+    const by=t.by?t.by[i]:null;if(by!=null&&(i===0||by!==t.by[i-1]))h+=`<h3 class="spk${by?'':' unk'}">${by?esc(by):'מהקהל, או שלא ברור מי מדבר'}</h3>`;
     h+=`<div class="para" data-s="${s}"><button class="ts" data-tlisten="${s}" title="לשמוע מכאן">${ts}</button><div class="tx">${tx}</div></div>`}return h}
 let curTalk=null;
 async function showTalk(id,sec){
@@ -1124,7 +1126,7 @@ async function showTalk(id,sec){
   try{await loadIdx();t=await loadTalk(id)}catch(e){return failView()}curTalk=t;
   const L=IDX.filter(x=>x.year===t.year);const i=L.findIndex(x=>x.id===id);const prev=L[i-1],next=L[i+1];
   $('vTalks').innerHTML=`<article class="reader y${t.year}"><div class="crumbs"><a href="#talks-${t.year}">→ כל השיחות של ${RET[t.year]}</a><button data-tlisten="0">${icon('play')}להאזנה</button></div>
-    <h2>${esc(t.title)}</h2>${t.joint?`<div class="tm"><b>בהקלטה הזו מדברים לאמה טילמן ו${esc((t.with||JOINT[t.year]).replace(/^ו/,''))}</b></div>`:''}<div class="tm">${RET[t.year]} · יום ${t.day} · ${fmtDate(t.date)} · הקלטה ${t.num} · ${t.len}</div>
+    <h2>${esc(t.title)}</h2>${t.joint?`<div class="tm"><b>בהקלטה הזו מדברים לאמה טילמן${(t.with||JOINT[t.year]).includes(' ו')?', ':' ו'}${esc((t.with||JOINT[t.year]).replace(/^ו/,''))}</b>${t.by?'<br>שם הדובר מופיע מעל כל קטע. הזיהוי נעשה אוטומטית לפי הקול.':''}</div>`:''}<div class="tm">${RET[t.year]} · יום ${t.day} · ${fmtDate(t.date)} · הקלטה ${t.num} · ${t.len}</div>
     <div class="summary"><span class="lbl">על מה השיחה · ${esc(t.type)}</span>${esc(t.about)}${t.topics.length?`<ul>${t.topics.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>
     <span class="fullh">התמלול המלא של השיחה</span><p class="fullp">כל מה שנאמר בהקלטה, מילה במילה. התמלול נעשה אוטומטית מהשמע, ולכן ייתכנו בו טעויות קטנות.</p>
     <div class="rtools"><div class="seg" role="group" aria-label="שפת השיחה"><button data-rl="he" aria-pressed="${rLang==='he'}">עברית</button><button data-rl="en" aria-pressed="${rLang==='en'}">English</button><button data-rl="both" aria-pressed="${rLang==='both'}">שתיהן</button></div></div>
