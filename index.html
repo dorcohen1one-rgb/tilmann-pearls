@@ -1,8 +1,8 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Jw+jGcm7gphtsPn8HvTTBIWr0UKN9me1Yl2FOXUEMPs=' 'sha256-upu0EZ0sYPJ1g6TkwX8odxz2D3h6Hu/3FrF1oWwv0jk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src https://tovana.org.il https://*.tovana.org.il; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7ZJ+JJL5I6iWFDRMxu6CUUgV7SdjM20Y1ZuVAm6ZPL0=' 'sha256-upu0EZ0sYPJ1g6TkwX8odxz2D3h6Hu/3FrF1oWwv0jk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src https://tovana.org.il https://*.tovana.org.il; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="display-build" content="eec6d15b00">
+<meta name="display-build" content="7010970e81">
 <meta name="theme-color" content="#f9dc97" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2a3e55" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="art/cover-tall.webp" as="image" type="image/webp" media="(max-aspect-ratio:689/1000) and (prefers-color-scheme:light)" fetchpriority="high">
@@ -155,7 +155,7 @@ header :focus-visible{outline-color:#12314a;outline-offset:3px;box-shadow:0 0 0 
 .td-a .lis{background:#fffdf6;color:#12314a;border-color:#fffdf6}.td-a .lis svg{fill:currentColor;width:16px;height:16px}
 
 /* ---------- about ---------- */
-.intro{padding:var(--space-2xl) 0;max-width:42rem}
+.intro{padding:var(--space-xl) 0 var(--space-m);max-width:42rem}
 .intro h2{font:700 var(--step-3)/1.15 var(--serif);margin:0}
 .intro p{margin:var(--space-xs) 0 0;text-wrap:pretty}
 .intro summary,.ch-more summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;font:600 15.5px/1.4 var(--sans);color:var(--lapis);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
@@ -284,7 +284,7 @@ body.reading .sheet,body.reading .scrim{visibility:hidden}
 .tp .paint{z-index:-1;top:auto;height:clamp(140px,40vw,190px)}.tp .paint img{-webkit-mask:linear-gradient(transparent,#000 30%);mask:linear-gradient(transparent,#000 30%)}
 .tp h3{margin:0 4px 12px;font:700 27px/1.15 var(--serif)}
 .tp-l{display:flex;flex-wrap:wrap;gap:8px}
-.tp-l button,.ask-l button{min-height:46px;padding:0 15px;border:0;background:#fffdf6;color:#12314a;font:600 16.5px/1.2 var(--sans);box-shadow:0 1px 0 rgba(10,36,56,.16)}
+.tp-l button{min-height:46px;padding:0 15px;border:0;background:#fffdf6;color:#12314a;font:600 16.5px/1.2 var(--sans);box-shadow:0 1px 0 rgba(10,36,56,.16)}
 .tp-l button[aria-pressed="true"]{background:#12314a;color:#fffdf6}
 .tp :focus-visible{outline-color:var(--fink)}
 .sheet .browse-extra{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
@@ -298,8 +298,6 @@ mark{background:#f7d774;color:#12314a;border-radius:4px;padding:0 .12em;margin:0
 .subjs{display:grid;gap:10px;margin:14px 0 6px}.subjs .subj{margin:0}
 .l-h{margin:34px 0 4px;font:700 var(--step-2)/1.2 var(--serif)}.l-h+.subjs{margin-bottom:var(--space-2xl)}
 .help{margin:12px 0;padding:14px 18px;border-radius:18px;background:var(--raise);font:500 16px/1.5 var(--sans)!important;color:var(--ink)!important}.help a{font-weight:700;color:inherit}
-.ask{padding:var(--space-2xl) 0 0}.ask h2{margin:0 0 16px;font:700 var(--step-3)/1.15 var(--serif)}
-.ask-l{display:flex;flex-wrap:wrap;gap:10px;max-width:46rem}.ask-l button{min-height:52px;padding:0 19px;background:var(--fa);color:var(--fink);font:700 19px/1.2 var(--serif);box-shadow:none}.ask-l .ask-all{background:none;color:var(--ink);border:1.5px solid var(--ink);font:600 16px/1.2 var(--sans)}
 .vtop-l{align-items:center}.vtop-l span{margin-inline-end:-8px}
 .tlist{display:grid;margin:0 calc(-1*max(20px,env(safe-area-inset-right,0px))) 0 calc(-1*max(20px,env(safe-area-inset-left,0px)))}
 .tlist button{position:relative;isolation:isolate;overflow:hidden;justify-content:flex-start;border:0;border-radius:0;min-height:74px;white-space:normal;padding:0 22px 0 40%;background:var(--fa);color:var(--fink);font:700 18.5px/1.2 var(--serif);text-align:start}
@@ -598,7 +596,7 @@ html.ts-xl .chapter p,html.ts-xl .intro p{font-size:21.5px}
 
 <nav class="tabbar" id="tabbar" aria-label="ניווט">
   <button data-read><svg class="i"><use href="#i-book"/></svg>קריאה</button>
-  <button id="tabBrowse"><svg class="i"><use href="#i-list"/></svg>נושאים</button>
+  <button id="tabBrowse"><svg class="i"><use href="#i-search"/></svg>נושאים<span class="vh"> וחיפוש</span></button>
   <button data-mine><svg class="i"><use href="#i-heart"/></svg><span>שמורות</span></button>
 </nav>
 
@@ -769,7 +767,9 @@ function rememberPearl(id){
 }
 // today's pearl: a different one each day, the same for everyone on that date
 // (drawn from the shorter pearls)
-const TODAY=(()=>{const d=new Date(),n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5),S=ALL.filter(p=>p.he.length<=170),L=S.length?S:ALL;return L[n%L.length]})();
+/* the first words a visitor meets: 31 pearls chosen by hand. Each stands on its own, has a picture or a smile in it, and needs no Buddhist word. */
+const OPENING='26-54 24-47 25-19 26-14 24-26 26-52 25-41 24-36 26-23 24-15 26-38 24-27 26-11 26-51 24-16 26-34 25-32 24-12 26-31 24-44 26-22 25-34 24-33 26-49 24-41 25-28 26-24 24-35 26-1 25-31 24-9'.split(' ').map(x=>'y20'+x);
+const TODAY=(()=>{const d=new Date(),n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5),S=OPENING.map(byId).filter(Boolean),L=S.length?S:ALL;return L[n%L.length]})();
 function copySaved(){const list=ALL.filter(p=>kept.has(p.id));if(list.length)copyText(list.map(p=>shareText(p)+'\n'+pearlUrl(p)).join('\n\n'),'כל השמורות הועתקו עם הקישורים שלהן')}
 
 /* ---------- audio player ---------- */
@@ -883,7 +883,7 @@ function renderHeader(){
   const h=TODAY;
   $('heroOpening').innerHTML=`<section class="today" aria-labelledby="tdK"><div><p class="td-k">פנינת היום</p><h2 class="td-t" id="tdK"><button class="p-open" data-stay="${h.id}">${tset(h.title)}</button></h2></div>
       <blockquote data-stay="${h.id}">${tset(h.he)}</blockquote>
-      <div class="td-a"><button class="lis" id="tdListen" data-listen="${h.id}" aria-label="האזנה לפנינת היום">${icon('play')}האזנה</button><button data-share="${h.id}">${icon('share')}שיתוף</button></div></section><section class="ask" aria-labelledby="askH"><h2 id="askH">מה פוגש אותך היום?</h2><div class="ask-l">${['fear','anger','parents','rest','critic','letgo','joy'].map(topicOf).filter(Boolean).map(t=>`<button class="f${t.s}" data-topic="${t.k}">${esc(t.name)}</button>`).join('')}<button class="ask-all" data-sheet>${icon('search')}כל הנושאים והחיפוש</button></div></section>`;
+      <div class="td-a"><button class="lis" id="tdListen" data-listen="${h.id}" aria-label="האזנה לפנינת היום">${icon('play')}האזנה</button><button data-share="${h.id}">${icon('share')}שיתוף</button></div></section>`;
   if(ONLY){const Y1=D[0];document.title=`פנינים · ריטריט ${Y1.label} · לאמה טילמן`;
     $('heroDoors').innerHTML=`<a class="door-all" href="${SHARE_BASE}">${D_ALL.reduce((a,y)=>a+yn(y),0)} הפנינים מכל הריטריטים<svg class="i" aria-hidden="true" focusable="false"><use href="#i-chev-l"/></svg></a>`}
 }
