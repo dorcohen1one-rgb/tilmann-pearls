@@ -1,8 +1,8 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-XZYflhdfEt6BWl0Kf/k1ogS4F49NckWadsUWgkQXefY=' 'sha256-upu0EZ0sYPJ1g6TkwX8odxz2D3h6Hu/3FrF1oWwv0jk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src https://tovana.org.il https://*.tovana.org.il; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tXsFEkm1HBADFFk9vzgRdRfkhq/rv7WtxhfWGn0pirk=' 'sha256-upu0EZ0sYPJ1g6TkwX8odxz2D3h6Hu/3FrF1oWwv0jk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src https://tovana.org.il https://*.tovana.org.il; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="display-build" content="31d5b691f2">
+<meta name="display-build" content="806bb1447c">
 <meta name="theme-color" content="#f9dc97" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2a3e55" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="art/cover-tall.webp" as="image" type="image/webp" media="(max-aspect-ratio:689/1000) and (prefers-color-scheme:light)" fetchpriority="high">
@@ -362,7 +362,7 @@ body.reading.solo .veil{padding-bottom:0}
 @keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .ven{direction:ltr;text-align:left;margin:16px 0 0;font:400 19px/1.5 var(--serif);color:var(--fink)}html.ts-l .ven{font-size:21px}html.ts-xl .ven{font-size:24px}
 .vsrc{margin-top:12px;font:500 15px/1.5 var(--sans);color:var(--fmut)}
-.vlinks{display:flex;flex-wrap:wrap;gap:0 22px}
+.vlinks{display:flex;flex-wrap:wrap;gap:0 18px}@media (max-width:480px){.vlinks{gap:0 15px;margin-inline-end:-8px}}
 .vlinks button,.vlinks a{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;border-radius:4px;color:var(--fink);font:600 15px/1.5 var(--sans);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .vmore{height:0;opacity:0;pointer-events:none;transition:opacity .3s var(--ease)}
 .veil.has-more .vmore{opacity:1}
@@ -385,6 +385,12 @@ body.solo .vacts{grid-template-columns:minmax(0,1.28fr) minmax(0,1.06fr) minmax(
 #vTs{font-variant-numeric:tabular-nums}
 #vScope:empty,#vBack{display:none}
 body.solo #vBack{display:inline-flex}
+.player.seq .pl-x{display:none}#pNext{display:none}.player.seq #pNext{display:inline-flex;align-items:center;justify-content:center}#pNext:disabled{opacity:.35}
+@media (max-width:359px){.player.seq #pBack{display:none}}
+.seqbar{display:flex;align-items:center;justify-content:flex-start;gap:14px;width:100%;max-width:26rem;min-height:68px;margin:12px 0 6px;padding:8px 10px 8px 20px;border:0;border-radius:999px;background:var(--ink);color:var(--ground);text-align:start;font:600 17px/1.25 var(--sans)}
+.seqbar .sq-i{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--verm);color:#fff}.seqbar .sq-i svg{width:22px;height:22px;fill:currentColor;stroke-width:1.5}
+.seqbar b{display:block;font-weight:600}.seqbar small{display:block;margin-top:2px;font:400 14.5px/1.3 var(--sans);font-variant-numeric:tabular-nums;opacity:.86}
+.seqbar:focus-visible{outline-offset:3px}@media print{.seqbar{display:none!important}}
 body.solo .va{font-size:13px}@media (max-width:359px){.va{font-size:13px}body.solo .va{font-size:12.5px}}
 #vBack .vc{font:700 16px/1 var(--sans)}#vBack .vl{visibility:hidden;width:0}   /* −15 speaks for itself; its name stays for screen readers */
 .va.kept{color:var(--heart)}.va.kept .vc svg{fill:currentColor}
@@ -583,6 +589,7 @@ html.ts-xl .chapter p,html.ts-xl .intro p{font-size:21.5px}
   <button class="pp" id="pPlay" aria-label="נגינה"><svg class="i"><use href="#i-pause"/></svg></button>
   <div class="pt"><b id="pTitle"></b><span class="pl2"><span id="pTime"></span><span id="pWhere"></span><span class="pl-x"> · <a id="pLink" target="_blank" rel="noopener">לפתוח את ההקלטה</a></span></span></div>
   <button id="pBack" class="p15" aria-label="15 שניות אחורה">15−</button>
+  <button id="pNext" aria-label="לפנינה הבאה ברצף"><svg class="i"><use href="#i-chev-l"/></svg></button>
   <button id="pClose" aria-label="סגירת הנגן"><svg class="i"><use href="#i-x"/></svg></button>
 </div>
 
@@ -714,7 +721,7 @@ const audio=new Audio();audio.preload='none';let playing=null;
 const clock=t=>{const s=Math.max(0,Math.floor(t)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${r}`:`${m}:${r}`};
 // Lock-screen and headset controls where the browser offers them (progressive; nothing ever starts on its own).
 const MS='mediaSession' in navigator?navigator.mediaSession:null;
-function msMeta(p){if(!MS)return;try{MS.metadata=p&&typeof MediaMetadata==='function'?new MediaMetadata({title:p.title||'',artist:who(p),album:p.label?`ריטריט מהאמודרה · ${p.label}`:'ריטריט מהאמודרה'}):null}catch(e){}}
+function msMeta(p){if(!MS)return;try{MS.metadata=p&&typeof MediaMetadata==='function'?new MediaMetadata({title:p.title||'',artist:who(p),album:p.label?`ריטריט מהאמודרה · ${p.label}`:'ריטריט מהאמודרה',artwork:p.tn?[{src:new URL(ART+sceneOf(p.year,p.tn).k+'.webp',location.href).href,type:'image/webp'}]:[]}):null}catch(e){}}
 function msState(s){if(MS){try{MS.playbackState=s}catch(e){}}}
 if(MS)[['play',()=>{if(playing)resume()}],['pause',()=>audio.pause()],
   ['seekbackward',d=>{try{audio.currentTime=Math.max(0,audio.currentTime-((d&&d.seekOffset)||15))}catch(e){}}]].forEach(([a,f])=>{try{MS.setActionHandler(a,f)}catch(e){}});
@@ -729,12 +736,37 @@ const timed=()=>!!(playing&&playing.end&&!listen.free);
 function progress(){const on=timed(),pr=on?Math.min(100,Math.max(0,(audio.currentTime-playing.sec)/span(playing)*100)):0;
   [$('vListen'),$('player')].forEach(e=>{e.classList.toggle('timed',on);e.style.setProperty('--pr',(listen.done?100:pr).toFixed(1))})}
 function noFade(){clearInterval(noFade.t);try{audio.volume=1}catch(e){}}
-function finish(){listen.done=true;let v=1;clearInterval(noFade.t);noFade.t=setInterval(()=>{v-=.12;if(v>0){try{audio.volume=v}catch(e){}return}audio.pause();noFade();progress();syncListen()},90)}
+function finish(){listen.done=true;let v=1;clearInterval(noFade.t);noFade.t=setInterval(()=>{v-=.12;if(v>0){try{audio.volume=v}catch(e){}return}const nx=seqNext(1);listen.gap=!!nx;audio.pause();noFade();progress();syncListen();
+  if(nx){clearTimeout(seq.t);seq.t=setTimeout(()=>step(1),900)}},90)}
+/* listening in a row: the pearls of one theme (or of a list), a breath between them. If the reader is open on the
+   pearl that is heard, it turns the page too. A pearl chosen by hand outside the row ends the row. */
+const seq={ids:null,t:0};
+const seqAt=()=>seq.ids&&playing?seq.ids.indexOf(playing.id):-1;
+const seqNext=d=>{const i=seqAt();return i<0?null:byId(seq.ids[i+d])||null};
+const minutes=L=>Math.max(1,Math.round(L.reduce((a,p)=>a+span(p)+2,0)/60));
+function step(d){const q=seqNext(d),v=veilP(),was=playing;if(!q)return;listen(q);
+  if(v&&was&&v.id===was.id){const j=vList.findIndex(x=>x.id===q.id);if(j>=0){vIdx=j;showReader()}}}
+function startSeq(L,from){L=L.filter(p=>p.end);if(!L.length)return;seq.ids=L.map(p=>p.id);listen(from&&seq.ids.includes(from)?byId(from):L[0])}
+function endSeq(){seq.ids=null;clearTimeout(seq.t);listen.gap=false;syncListen()}
+const seqList=()=>(inTheme()?ALL.filter(p=>String(p.year)===String(mode.year)&&p.tn===mode.tn):currentList()).filter(p=>p.end);
+function seqBar(L){L=L.filter(p=>p.end);return L.length<2?'':`<button class="seqbar" data-seq><span class="sq-i">${icon('play')}</span><span class="sq-t"><b></b><small data-n="${L.length}" data-m="${minutes(L)}"></small></span></button>`}
+function syncSeq(){const i=seqAt(),live=i>=0&&!$('player').hidden,run=live&&(!audio.paused||listen.gap);
+  document.querySelectorAll('.seqbar').forEach(b=>{const m=b.querySelector('small'),here=live&&seqList().some(p=>p.id===playing.id);b.classList.toggle('on',here);
+    b.querySelector('use').setAttribute('href',here&&run?'#i-pause':'#i-play');b.querySelector('b').textContent=here?(run?'מתנגן ברצף':'להמשיך ברצף'):'האזנה ברצף';
+    m.textContent=here?`${i+1} מתוך ${seq.ids.length}`:`${m.dataset.n} פנינים · ${+m.dataset.m===1?'דקה':m.dataset.m+' דקות'}`});
+  $('player').classList.toggle('seq',live);$('pNext').disabled=!live||!seqNext(1);
+  const v=document.querySelector('[data-vseq]');if(v){const on=live&&seq.ids.includes(v.dataset.vseq);v.setAttribute('aria-pressed',on);v.textContent=on?'לעצור את הרצף':'האזנה ברצף'}
+  if(MS)[['nexttrack',1],['previoustrack',-1]].forEach(([a,d])=>{try{MS.setActionHandler(a,live&&seqNext(d)?()=>step(d):null)}catch(e){}})}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-seq],[data-vseq]');if(!b)return;
+  if(b.hasAttribute('data-seq')){if(b.classList.contains('on')){if(listen.gap)step(1);else if(audio.paused)resume();else audio.pause()}else startSeq(seqList());return}
+  const p=veilP();if(!p)return;if(b.getAttribute('aria-pressed')==='true'){endSeq();return}
+  const [g0,g1]=vGroup(),L=vList.slice(g0,g1).filter(x=>x.end);if(playing&&playing.id===p.id&&!audio.paused){seq.ids=L.map(x=>x.id);syncListen()}else startSeq(L,p.id)});
 const ended=()=>listen.done&&!listen.free;
-function resume(){if(ended()){listen(playing);return}audio.play().catch(()=>{})}
+function resume(){if(listen.gap&&seqNext(1)){step(1);return}if(ended()){listen(playing);return}audio.play().catch(()=>{})}
 function goOn(){noFade();listen.free=true;listen.done=false;progress();audio.play().catch(()=>{});syncListen()}
 const back15=()=>{if(ended()){goOn();return}try{audio.currentTime=Math.max(0,audio.currentTime-15)}catch(e){}};
 function listen(p){
+  clearTimeout(seq.t);listen.gap=false;if(seq.ids&&!seq.ids.includes(p.id))seq.ids=null;
   $('player').hidden=false;$('pTitle').textContent=p.title;$('pLink').href=p.url;playing=p;say(p.id?clock(0):`מ־${p.ts}`);
   $('pWhere').textContent=p.label?` · ${p.label} · הקלטה ${p.rec}`:'';
   yearOf($('player'),p.year);
@@ -763,7 +795,8 @@ function recover(){const tok=listen.tok,at=Math.max(0,listen.at-.37*++listen.tri
 audio.addEventListener('error',()=>{if(playing&&audio.error&&audio.error.code!==4&&listen.tries<4){recover();return}if(playing){pState('err');say('אי אפשר לנגן כאן');}});
 $('pPlay').onclick=()=>audio.paused?resume():audio.pause();
 $('pBack').onclick=back15;
-$('pClose').onclick=()=>{noFade();listen.done=false;audio.pause();$('player').hidden=true;playing=null;pState('');markOnAir();document.body.classList.remove('playing');msMeta(null);msState('none');syncListen()};
+$('pNext').onclick=()=>step(1);
+$('pClose').onclick=()=>{noFade();clearTimeout(seq.t);seq.ids=null;listen.gap=false;listen.done=false;audio.pause();$('player').hidden=true;playing=null;pState('');markOnAir();document.body.classList.remove('playing');msMeta(null);msState('none');syncListen()};
 listen.tok=0;listen.at=0;listen.tries=0;listen.free=false;listen.done=false;
 if('ResizeObserver' in window)new ResizeObserver(()=>document.documentElement.style.setProperty('--player-h',$('player').offsetHeight+'px')).observe($('player'));
 
@@ -843,14 +876,14 @@ function renderMain(){
     const flat=D.flatMap(y=>y.themes.map((_,j)=>[y,j+1])),n=flat.findIndex(f=>f[0]===Y&&f[1]===i),nx=flat[n+1];
     $('main').innerHTML=`<div class="f${Y.year}-${i}"><section class="th-hero" id="thHero">${paint(c,false,c.x)}
       <button class="th-back" data-home>${icon('chev-r')}כל הנושאים</button><h2 role="heading" aria-level="1">${tset(t.name)}</h2><p>${tset(t.intro)}</p></section>
-      <div class="th-list"><div class="pearls">${t.p.map(p=>pearlHTML(p,false)).join('')}</div></div></div>${nx?`<div class="th-next">${landHTML(nx[0],nx[1],false,nx[0]===Y?'הנושא הבא':`הנושא הבא · ${nx[0].label}`)}</div>`:''}`;
+      <div class="th-list">${seqBar(t.p)}<div class="pearls">${t.p.map(p=>pearlHTML(p,false)).join('')}</div></div></div>${nx?`<div class="th-next">${landHTML(nx[0],nx[1],false,nx[0]===Y?'הנושא הבא':`הנושא הבא · ${nx[0].label}`)}</div>`:''}`;
     $('topbar').className='topbar f'+Y.year+'-'+i;$('tbName').textContent=t.name;$('tbYear').textContent=Y.label;fitHero();
   } else {
     const L=currentList();
     const key=mode.kind==='mine'?'2025-6':mode.kind==='tag'?MOOD[TAGS.indexOf(mode.tag)]||'2024-2':'2025-2',[sy,sn]=key.split('-'),sc=sceneOf(sy,+sn),none=!L.length;
     const say=!none?countP(L.length):mode.kind==='mine'?'עוד אין כאן פנינים שמורות. פותחים פנינה, לוחצים ״שמירה״, והיא תחכה כאן.':mode.kind==='search'?'לא נמצאו פנינים. אפשר לנסות מילה אחרת או חיפוש קצר יותר.':'אין פנינים ברגע הזה.';
     $('banner').innerHTML=`<div class="banner f${key}"><section class="th-hero slim${none?' none':''}" id="thHero" data-s="${key}">${paint(sc,false,sc.x)}<button class="th-back" data-clear>${icon('chev-r')}חזרה</button><h2 role="heading" aria-level="1">${esc(scopeLabel())}</h2><p role="status">${say}</p></section></div>`;
-    $('main').innerHTML=none?'':`<div class="list">${L.map(p=>pearlHTML(p,true)).join('')}</div>`+(mode.kind==='mine'?`<div class="saved-tools"><p>השמורות נשמרות בדפדפן הזה, במכשיר הזה. כדי לשמור עותק או להעביר למכשיר אחר, אפשר להעתיק אותן עם הקישורים.</p><button data-copy-saved>העתקת כל השמורות</button></div>`:'');
+    $('main').innerHTML=none?'':`${seqBar(L)}<div class="list">${L.map(p=>pearlHTML(p,true)).join('')}</div>`+(mode.kind==='mine'?`<div class="saved-tools"><p>השמורות נשמרות בדפדפן הזה, במכשיר הזה. כדי לשמור עותק או להעביר למכשיר אחר, אפשר להעתיק אותן עם הקישורים.</p><button data-copy-saved>העתקת כל השמורות</button></div>`:'');
     $('topbar').className='topbar f'+key;$('tbName').textContent=scopeLabel();$('tbYear').textContent=none?'':countP(L.length);fitHero();
   }
   if(home)$('topbar').className='topbar';liveScan();onScroll();
@@ -887,7 +920,10 @@ function bring(box,k,on){const nt=isNight()||box.dataset.night==='1',d=LIVE[k],k
   let el=box.querySelector('.live');if(el&&el.dataset.k===key)return;if(box.dataset.want===key&&!el)return;if(el)el.remove();box.dataset.want=key;
   const url=ART+k+'-l'+(nt?'-n':'')+'.webp',im=new Image(),pic=box.querySelector('img');im.src=url;
   Promise.all([im.decode(),pic&&!pic.complete?new Promise(r=>pic.addEventListener('load',r,{once:true})):0]).then(()=>{if(box.dataset.want!==key||!box.isConnected)return;delete box.dataset.want;
-    el=document.createElement('span');el.className='live on';el.dataset.k=key;el.style.cssText=`--as:${d.s[0]/d.s[1]};--sh:${d.s[1]};--gl:${nt?'rgba(255,240,205,.30)':'rgba(255,252,236,.42)'}`;el.innerHTML=liveHTML(d,url);box.append(el)}).catch(()=>{delete box.dataset.want})}
+    el=document.createElement('span');el.className='live on';el.dataset.k=key;el.style.cssText=`--as:${d.s[0]/d.s[1]};--sh:${d.s[1]};--gl:${nt?'rgba(255,240,205,.30)':'rgba(255,252,236,.42)'}`;el.innerHTML=liveHTML(d,url);box.append(el);clearBirds()}).catch(()=>{delete box.dataset.want})}
+function clearBirds(){const h=document.querySelector('header'),L=h&&!h.hidden?h.querySelectorAll('.lv-bird'):[];if(!L.length)return;const T=['.h1-a','.h1-b','#cvS'].map(q=>h.querySelector(q)).filter(Boolean).map(e=>{const g=document.createRange();g.selectNodeContents(e);return g.getBoundingClientRect()});
+  const low=Math.max(...T.map(t=>t.bottom)),left=Math.min(...T.map(t=>t.left));L.forEach(b=>{b.style.translate='none';const q=b.getBoundingClientRect(),up=q.height*1.2+16;if(q.right>left-10&&q.top-up<low)b.style.translate=`0 ${Math.round(low-q.top+up)}px`})}
+addEventListener('resize',clearBirds);
 const liveKey=b=>{const m=((b.querySelector('img')||{}).currentSrc||(b.querySelector('img')||{}).src||'').match(/art\/([a-z-]+?)(?:-n)?(?:-s)?\.webp/);return m&&m[1]};
 const liveIO=typeof IntersectionObserver==='function'?new IntersectionObserver(L=>L.forEach(e=>{const b=e.target;if(e.isIntersecting){const k=liveKey(b);if(k)bring(b,k)}else{delete b.dataset.want;const l=b.querySelector('.live');if(l)l.remove()}}),{rootMargin:'160px 0px'}):null;
 function liveScan(){if(!liveIO)return;liveIO.disconnect();document.querySelectorAll('header .paint,.land .paint,.th-hero .paint,footer .paint').forEach(b=>liveIO.observe(b))}
@@ -956,7 +992,7 @@ function setField(el,p){el.className=el.className.replace(/\s*\bf\d{4}-\d\b/g,''
 function syncListen(){
   const live=playing&&!$('player').hidden,run=live&&!audio.paused;
   document.querySelectorAll('.pearl .act.lis use').forEach(u=>{const on=run&&u.closest('.pearl').id===playing.id;u.setAttribute('href',on?'#i-pause':'#i-play')});
-  const over=live&&ended()&&audio.paused;if(over)$('pTime').textContent='הפנינה הסתיימה';
+  const over=live&&ended()&&audio.paused&&!listen.gap;syncSeq();if(over)$('pTime').textContent='הפנינה הסתיימה';
   $('pBack').textContent=over?'המשך':'15−';$('pBack').setAttribute('aria-label',over?'המשך ההקלטה':'15 שניות אחורה');
   $('vBack').innerHTML=over?`<span class="vc" aria-hidden="true">${icon('chev-l')}</span><span class="vl" aria-hidden="true"> </span><span class="vh">להמשיך את ההקלטה</span>`:'<span class="vc" dir="ltr" aria-hidden="true">−15</span><span class="vl" aria-hidden="true"> </span><span class="vh">15 שניות אחורה</span>';
   const p=veilP(),solo=!!(p&&live&&playing.id===p.id),on=solo&&!audio.paused;
@@ -990,7 +1026,7 @@ function showReader(){
   yearOf($('veil'),p.year);setField($('veil'),p);
   $('vInner').innerHTML=`<div class="vtheme">${tset(p.theme)}</div>
     <h2 class="vtitle">${tset(p.title)}</h2>${p.who==='lila'?'<div class="vwho">לילה קמחי</div>':''}<p class="vtext${p.he.length>230?' long':''}">${tset(p.he)}</p><p class="ven" lang="en" dir="ltr"${enHere()?'':' hidden'}>${esc(p.en)}</p>
-    <div class="vsrc">${who(p)} · ${esc(hdate(p,true))}<div class="vlinks"><button data-ven aria-expanded="${enHere()}">${enHere()?'להסתיר את האנגלית':'המקור באנגלית'}</button><a href="${esc(p.url)}" target="_blank" rel="noopener">ההקלטה המלאה</a></div></div>`;
+    <div class="vsrc">${who(p)} · ${esc(hdate(p,true))}<div class="vlinks"><button data-ven aria-expanded="${enHere()}">${enHere()?'להסתיר את האנגלית':'המקור באנגלית'}</button><a href="${esc(p.url)}" target="_blank" rel="noopener">ההקלטה המלאה</a>${p.end&&vGroup()[1]-vGroup()[0]>1?`<button data-vseq="${p.id}" aria-pressed="false">האזנה ברצף</button>`:''}</div></div>`;
   $('vBody').scrollTop=0;stepLand(p);updateMore();queueMore();
   const on=kept.has(p.id);$('vKeep').classList.toggle('kept',on);$('vKeep').setAttribute('aria-pressed',on);$('vKeep').lastChild.textContent=on?'נשמרה':'שמירה';
   const n=vList[vIdx+1],nt=n&&vIdx+1===g1&&g1<vList.length;
@@ -1006,8 +1042,9 @@ let skipHash=0;
 function dropPearlHash(){setTimeout(()=>{try{if(!isModal('sheet')&&!isModal('reader')&&!isModal('image'))history.scrollRestoration='auto'}catch(e){}},300);skipHash=performance.now()+400;if(/^#y\d{4}-\d+$/.test(location.hash)&&$('veil').hidden){try{history.replaceState(null,'',location.pathname+location.search+themeHash())}catch(e){}}}
 addEventListener('popstate',()=>{if(ignorePop>0){ignorePop--;dropPearlHash();return}if(!$('imgView').hidden){_closeImage();return}if(!$('veil').hidden){_closeReader();dropPearlHash();return}if(!$('sheet').hidden){_closeSheet()}});
 $('vClose').onclick=closeReader;
-$('vNext').onclick=()=>{if(vIdx<vList.length-1){vIdx++;showReader()}};
-$('vPrev').onclick=()=>{if(vIdx>0){vIdx--;showReader()}};
+const turn=d=>{const p=veilP(),carry=p&&seqAt()>=0&&playing.id===p.id&&(!audio.paused||listen.gap);if(!vList[vIdx+d])return;vIdx+=d;const q=vList[vIdx];if(carry&&seq.ids.includes(q.id))listen(q);showReader()};
+$('vNext').onclick=()=>turn(1);
+$('vPrev').onclick=()=>turn(-1);
 $('vKeep').onclick=()=>toggleKeep(veilP().id);
 $('vBack').onclick=back15;
 $('vShare').onclick=()=>sharePearl(veilP());
