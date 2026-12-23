@@ -1,8 +1,8 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tXsFEkm1HBADFFk9vzgRdRfkhq/rv7WtxhfWGn0pirk=' 'sha256-upu0EZ0sYPJ1g6TkwX8odxz2D3h6Hu/3FrF1oWwv0jk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src https://tovana.org.il https://*.tovana.org.il; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Jw+jGcm7gphtsPn8HvTTBIWr0UKN9me1Yl2FOXUEMPs=' 'sha256-upu0EZ0sYPJ1g6TkwX8odxz2D3h6Hu/3FrF1oWwv0jk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src https://tovana.org.il https://*.tovana.org.il; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="display-build" content="806bb1447c">
+<meta name="display-build" content="eec6d15b00">
 <meta name="theme-color" content="#f9dc97" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2a3e55" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="art/cover-tall.webp" as="image" type="image/webp" media="(max-aspect-ratio:689/1000) and (prefers-color-scheme:light)" fetchpriority="high">
@@ -268,21 +268,41 @@ body.has-tabbar .wrap{--wp:calc(var(--bar-h) + 12px + env(safe-area-inset-bottom
 @keyframes pop{from{transform:translateY(10px);opacity:0}}
 .sheet-head{position:sticky;top:0;z-index:2;background:var(--ground);display:flex;align-items:center;justify-content:space-between;padding:14px 0 8px;font:700 var(--step-2)/1.3 var(--serif)}
 .sheet-head button{min-width:44px;padding:0 10px;border-color:var(--line)}
-.pearl-search{padding:10px 0 18px}
-.pearl-search label{display:block;margin-bottom:8px;font:500 15px/22px var(--sans)}
-.search-row{display:flex;gap:8px}
-.search-row input{width:100%;min-width:0;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--sheet);color:var(--ink);font:400 16px/24px var(--sans)}
-.search-row input::placeholder{color:var(--muted);opacity:1}
-.search-row button{border-radius:14px;background:var(--lapis);color:var(--lapis-ink);border-color:var(--lapis)}
-.sheet h4{display:flex;align-items:center;gap:10px;font:500 var(--step-n1)/1.4 var(--sans);color:var(--muted);margin:var(--space-m) 0 var(--space-2xs)}
-.moods{display:flex;flex-wrap:wrap;gap:8px}
-.moods button{min-height:44px;padding:0 14px;border-color:var(--line);background:var(--sheet);font:400 15px/1.2 var(--sans)}
-.moods button[aria-pressed="true"]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
-.sheet .browse-extra{margin-top:var(--space-s);display:flex;gap:8px;flex-wrap:wrap}
- .sheet h4.sh-ch{margin:var(--space-m) 0 6px;color:var(--ink);font:700 24px/1.3 var(--serif);font-variant-numeric:lining-nums}
-.sh-ch small{font:500 14.5px/18px var(--sans);color:var(--muted);margin-inline-start:auto}
+.sheet{outline:0}
+@media (max-width:720px){.sheet{top:calc(8px + env(safe-area-inset-top,0px));max-height:none}}
+body.reading .sheet,body.reading .scrim{visibility:hidden}
+.sheet-head{flex-wrap:wrap;row-gap:8px;padding-bottom:12px}
+.pearl-search{position:relative;flex:1 0 100%;display:flex}
+.pearl-search input{width:100%;min-width:0;height:58px;padding:0 54px;border:2px solid var(--ink);border-radius:999px;background:var(--sheet);color:var(--ink);font:400 18px/1.3 var(--sans);-webkit-appearance:none;appearance:none}
+.pearl-search input::placeholder{color:var(--muted);opacity:1}.pearl-search input::-webkit-search-cancel-button{display:none}
+.pearl-search input:focus-visible{outline-offset:1px}
+.sheet-head .pearl-search button{position:absolute;top:7px;width:44px;height:44px;padding:0;border:0;border-radius:50%}
+.pearl-search [type=submit]{inset-inline-start:7px}.pearl-search [data-unq]{inset-inline-end:7px}
+.sheet.finding .browse{display:none}.sheet.finding.nothing .browse{display:block;margin-top:14px}
+.tps{display:grid;gap:12px;margin-top:4px}
+.tp{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;padding:18px 16px clamp(112px,31vw,150px);background:var(--fa);color:var(--fink)}
+.tp .paint{z-index:-1;top:auto;height:clamp(140px,40vw,190px)}.tp .paint img{-webkit-mask:linear-gradient(transparent,#000 30%);mask:linear-gradient(transparent,#000 30%)}
+.tp h3{margin:0 4px 12px;font:700 27px/1.15 var(--serif)}
+.tp-l{display:flex;flex-wrap:wrap;gap:8px}
+.tp-l button,.ask-l button{min-height:46px;padding:0 15px;border:0;background:#fffdf6;color:#12314a;font:600 16.5px/1.2 var(--sans);box-shadow:0 1px 0 rgba(10,36,56,.16)}
+.tp-l button[aria-pressed="true"]{background:#12314a;color:#fffdf6}
+.tp :focus-visible{outline-color:var(--fink)}
+.sheet .browse-extra{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+.sheet h3.sh-r{margin:34px 0 10px;font:700 27px/1.2 var(--serif)}
+.ys{margin-bottom:14px}.ys button{padding:0 18px;font-weight:600;font-variant-numeric:tabular-nums}
+.sheet .tlist[hidden]{display:none}
+mark{background:#f7d774;color:#12314a;border-radius:4px;padding:0 .12em;margin:0 -.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.subj{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;width:100%;min-height:92px;margin:0 0 10px;padding:10px 20px 10px 46%;border:0;border-radius:22px;background:var(--fa);color:var(--fink);text-align:start;white-space:normal}
+.subj .paint{z-index:-1;right:auto;width:46%;-webkit-mask:linear-gradient(90deg,#000 60%,transparent);mask:linear-gradient(90deg,#000 60%,transparent)}
+.sj-k{font:500 14px/1.3 var(--sans);color:var(--fmut)}.sj-t{font:700 23px/1.15 var(--serif)}.subj:focus-visible{outline-color:var(--fink)}
+.subjs{display:grid;gap:10px;margin:14px 0 6px}.subjs .subj{margin:0}
+.l-h{margin:34px 0 4px;font:700 var(--step-2)/1.2 var(--serif)}.l-h+.subjs{margin-bottom:var(--space-2xl)}
+.help{margin:12px 0;padding:14px 18px;border-radius:18px;background:var(--raise);font:500 16px/1.5 var(--sans)!important;color:var(--ink)!important}.help a{font-weight:700;color:inherit}
+.ask{padding:var(--space-2xl) 0 0}.ask h2{margin:0 0 16px;font:700 var(--step-3)/1.15 var(--serif)}
+.ask-l{display:flex;flex-wrap:wrap;gap:10px;max-width:46rem}.ask-l button{min-height:52px;padding:0 19px;background:var(--fa);color:var(--fink);font:700 19px/1.2 var(--serif);box-shadow:none}.ask-l .ask-all{background:none;color:var(--ink);border:1.5px solid var(--ink);font:600 16px/1.2 var(--sans)}
+.vtop-l{align-items:center}.vtop-l span{margin-inline-end:-8px}
 .tlist{display:grid;margin:0 calc(-1*max(20px,env(safe-area-inset-right,0px))) 0 calc(-1*max(20px,env(safe-area-inset-left,0px)))}
-.tlist button{position:relative;isolation:isolate;overflow:hidden;justify-content:flex-start;border:0;border-radius:0;min-height:74px;padding:0 22px 0 40%;background:var(--fa);color:var(--fink);font:700 18.5px/1.2 var(--serif);text-align:start}
+.tlist button{position:relative;isolation:isolate;overflow:hidden;justify-content:flex-start;border:0;border-radius:0;min-height:74px;white-space:normal;padding:0 22px 0 40%;background:var(--fa);color:var(--fink);font:700 18.5px/1.2 var(--serif);text-align:start}
 .tlist .paint{z-index:-1;right:auto;width:44%;-webkit-mask:linear-gradient(90deg,#000 62%,transparent);mask:linear-gradient(90deg,#000 62%,transparent)}
 .tlist button:active:not(:disabled){transform:none}.tlist :focus-visible{outline-color:var(--fink);outline-offset:-5px}
 .read-options{margin:var(--space-m) 0 4px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:var(--sheet)}
@@ -329,10 +349,12 @@ body.reading.playing .veil{padding-bottom:calc(var(--player-h,64px) + 6px)}
 body.reading.solo .player{display:none}
 body.reading.solo .veil{padding-bottom:0}
 .player.timed::before{content:"";position:absolute;top:0;inset-inline:26px;height:3px;border-radius:2px;background:linear-gradient(var(--verm),var(--verm)) right/calc(var(--pr,0)*1%) 100% no-repeat;opacity:1}
-.hits{margin-top:10px}
-.hits p{margin:0 0 4px;font:500 14.5px/20px var(--sans);color:var(--muted)}
-.hits button{display:flex;width:100%;min-height:48px;padding:6px 0;border:0;border-top:1px solid var(--line);border-radius:0;justify-content:flex-start;text-align:start;font:700 18px/1.3 var(--serif)}
-.hits button.all{font:600 15px/1.3 var(--sans);color:var(--lapis)}
+.hits:not(:empty){padding:4px 0 10px}
+.hits p{margin:6px 0 4px;font:500 15px/1.45 var(--sans);color:var(--muted)}
+.hit{position:relative;display:flex;align-items:center;justify-content:flex-start;gap:14px;width:100%;min-height:92px;padding:11px 0;border:0;border-top:1px solid var(--hair);border-radius:0;text-align:start;white-space:normal}
+.hit .paint{position:relative;inset:auto;flex:none;width:70px;height:70px;border-radius:18px;background:var(--fa)}
+.h-b{min-width:0;flex:1}.h-b b{display:block;font:700 20px/1.2 var(--serif)}.h-b>span{display:block;margin-top:3px;font:400 16px/1.4 var(--serif);color:var(--ink2)}
+.hits .all{width:100%;min-height:54px;margin-top:12px;background:var(--ink);color:var(--ground);border:0;font:600 16px/1.3 var(--sans)}
 
 
 /* ---------- reader: the pearl in the sky, its landscape below, the controls on one sheet of paper ---------- */
@@ -486,7 +508,7 @@ html.ts-xl .chapter p,html.ts-xl .intro p{font-size:21.5px}
   .player{left:50%;right:auto;transform:translateX(-50%);width:min(560px,calc(100% - 32px))}
   header{padding-top:clamp(40px,6vh,80px)}
 
-  .sheet{top:50%;bottom:auto;left:50%;right:auto;width:min(600px,calc(100% - 48px));max-height:min(86vh,820px);translate:-50% -50%;border-radius:28px;padding-bottom:22px;box-shadow:0 30px 80px -30px var(--shadow);animation:pop .22s var(--ease)}
+  .tps{grid-template-columns:1fr 1fr}.sheet{top:50%;bottom:auto;left:50%;right:auto;width:min(860px,calc(100% - 48px));height:min(88vh,860px);max-height:none;translate:-50% -50%;border-radius:28px;padding-bottom:22px;box-shadow:0 30px 80px -30px var(--shadow);animation:pop .22s var(--ease)}
   .para{grid-template-columns:64px 1fr}.para .ts{line-height:2.2;justify-content:flex-end}
   .both .tx{grid-template-columns:1fr 1fr;gap:20px}
   .today,.intro{font-size:20px}
@@ -525,6 +547,7 @@ html.ts-xl .chapter p,html.ts-xl .intro p{font-size:21.5px}
   <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
   <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
   <symbol id="i-img" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
   <symbol id="i-chev-d" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-chev-u" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
@@ -580,8 +603,9 @@ html.ts-xl .chapter p,html.ts-xl .intro p{font-size:21.5px}
 </nav>
 
 <div class="scrim" id="scrim" hidden></div>
-<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="חיפוש ונושאים">
-  <div class="sheet-head"><span>חיפוש ונושאים</span><button id="sheetX" aria-label="סגירה"><svg class="i"><use href="#i-x"/></svg></button></div>
+<div class="sheet" id="sheet" hidden tabindex="-1" role="dialog" aria-modal="true" aria-label="חיפוש ונושאים">
+  <div class="sheet-head"><span>חיפוש ונושאים</span><button id="sheetX" aria-label="סגירה"><svg class="i"><use href="#i-x"/></svg></button>
+    <form class="pearl-search" id="pearlSearch" role="search"><label class="vh" for="pearlQuery">מה פוגש אותך היום?</label><button type="submit" aria-label="חיפוש"><svg class="i"><use href="#i-search"/></svg></button><input id="pearlQuery" name="query" type="search" maxlength="100" placeholder="מה פוגש אותך היום?" autocomplete="off" enterkeyhint="search"><button type="button" id="qClear" data-unq hidden aria-label="ניקוי החיפוש"><svg class="i"><use href="#i-x"/></svg></button></form></div>
   <div id="sheetBody"></div>
 </div>
 
@@ -618,9 +642,41 @@ const D=ONLY?D_ALL.filter(y=>y.year===ONLY):[...D_ALL].reverse();   // the newes
 const FULL=false;
 const SHARE_BASE='https://dorcohen1one-rgb.github.io/tilmann-pearls/';
 const CH={'2024':{k:'הריטריט הראשון',season:'קיץ',door:'מפגש ראשון, בזמן מלחמה',tag:'קיץ. מפגש ראשון, בזמן מלחמה.'},'2025':{k:'הריטריט השני',season:'אביב',door:'חזרה, והעמקה',tag:'אביב. חזרה, והעמקה.'},'2026':{k:'הריטריט השלישי',season:'סתיו',door:'מסע אל הלא נודע',tag:'סתיו. מסע אל הלא נודע.'}};
-// moods: the tags every pearl carries (topics sheet → "מה פוגש אותך?")
-const TAGS=["כשהתודעה לא נרגעת","כשהתרגול נהיה מאמץ","כשיש כאב או פחד","כשרגש משתלט","כשקשה עם מישהו","כשהלב נסגר","בחיי היומיום","רגע של השראה"];
-const MOOD=['2024-4','2024-3','2026-5','2025-4','2026-6','2024-5','2024-6','2025-3'];   // the landscape of every mood
+/* the subject index: what people come with, across all the retreats. Chosen by reading every pearl, not by matching words.
+   [address, name, group, landscape, one line, pearls (year-number), words people may type for it] · tests/topics.js: every pearl has a subject, every id exists */
+const GROUPS=[['כשקשה','2024-4'],['כשהראש לא נח','2024-2'],['ביני לבין אחרים','2026-6'],['על הדרך','2025-1']];
+const TOPICS=[
+['fear','פחד וחרדה',0,'2026-5','להתקרב אליו צעד אחר צעד, ולגלות מה יש שם','24-29 25-24 26-36 25-4 24-28 26-41 26-6 25-20 24-11','פחד פחדים מפחד מפחדת לפחד פוחד פוחדת חרדה חרדות חרד חרדתי חרדתית בהלה פאניקה התקף_חרדה אימה סיוט סיוטים דאגה דאגות מודאג מודאגת לדאוג סכנה מבוהל ביטחון fear anxiety panic worry'],
+['feelings','רגשות חזקים',0,'2025-4','לתת להם לעלות, ולהפסיק ליצור אותם מחדש','24-25 26-31 25-22 26-29 26-35 26-33 26-30 25-21 25-4 24-9','רגש רגשות רגשי סערה סוער הצפה מוצף מוצפת מציף תשוקה קנאה קנא קנאי מקנא מקנאה שנאה לשנוא גאווה גועל emotion emotions feelings jealousy desire'],
+['anger','כעס',0,'2024-4','מה הוא בא ללמד, ולמה הוא כבר פחות משכנע','24-32 25-27 24-31 26-33 24-28 24-13 25-12','כעס כעסים כועס כועסת לכעוס עצבים עצבני עצבנית עצבנות זעם התפרצות מתפרץ תסכול מתוסכל מתוסכלת עלבון נעלב נעלבת anger angry rage'],
+['loss','עצב ואובדן',0,'2024-1','להיות עם הכאב, גם של מישהו אחר, בלי להיסגר','26-48 26-34 24-34 24-33 26-35 26-44 24-37','עצב עצוב עצובה עצבות אובדן אבדן אבל אבלות אבלים שכול יגון צער געגוע געגועים מתגעגע מתגעגעת פרידה בכי לבכות דמעות שבור grief sadness sad loss mourning'],
+['pain','כאב',0,'2026-5','הכאב נשאר לפעמים. הדרמה סביבו לא חייבת','24-30 24-26 26-39 24-24 24-33 26-40 26-13 25-13','כאב כאבים כואב כואבת לכאוב מחלה מחלות חולה חולי סרטן גוף ייסורים סבל לסבול סובל סובלת מיגרנה קושי pain illness suffering body'],
+['heal','שבר וריפוי',0,'2024-5','מתחת למה שנפצע יש משהו שלא נפגע','26-37 26-40 26-7 24-39 26-38 24-37 25-28 25-20','טראומה טראומות פוסט_טראומה דיכאון דכאון מדוכא מדוכאת ייאוש יאוש מיואש מיואשת חוסר_אונים משבר שבר נשבר נשברת ריפוי לרפא להירפא טיפול פסיכולוג תרפיה ילדות אין_לי_כוח trauma depression healing despair'],
+['guilt','אשמה וסליחה',0,'2025-6','להצטער, ללמוד, ולסיים את הסיפור','26-43 26-44 26-47 24-40 25-30 24-39','אשמה אשם אשמה_עצמית רגשות_אשם חרטה מתחרט מתחרטת להתחרט בושה מתבייש מתביישת סליחה לסלוח סולח התנצלות להתנצל פיוס guilt shame forgiveness forgive'],
+['thoughts','מחשבות',1,'2024-2','לא צריך להשתיק אותן','24-10 24-12 24-9 26-14 26-13 25-16 24-27 26-28 26-12 26-15 25-42 24-21','מחשבה מחשבות לחשוב חושב חושבת חשיבה ראש התודעה_לא_נרגעת טורדני טורדניות אובססיה רעש פטפוט הסחה הסחות_דעת ריכוז קשב להתרכז thoughts thinking mind'],
+['stress','לחץ ועומס',1,'2026-2','איפה נוצר המתח, ומה אפשר להוריד','25-13 24-47 24-45 26-52 24-21 26-21 24-16 25-44 26-25','לחץ לחוץ לחוצה סטרס עומס עמוס עמוסה מתח מתחים מתוח מתוחה עבודה עובד קריירה בוס כסף פרנסה כלכלי מטלות משימות דדליין שחיקה שחוק שחוקה מייל מיילים טלפון stress pressure work money burnout'],
+['restless','אי־שקט ושעמום',1,'2026-4','כשיושבים, וכל הגוף רוצה כבר לקום','25-23 26-20 26-38 26-4 25-9 26-12 26-26','אי_שקט חוסר_מנוחה חסר_מנוחה שעמום משעמם משועמם משועממת חוסר_סבלנות סבלנות לברוח בריחה למהר ממהר ממהרת מיהור התמכרות התמכרויות מכור מכורה גמילה restless boredom bored addiction'],
+['rest','עייפות ושינה',1,'2024-3','להרפות עד הסוף, בלי להתנצל','26-22 24-18 24-22 24-24 24-15 26-52','עייף עייפה עייפות שינה לישון ישן ישנה להירדם נרדם נרדמת נדודי_שינה אינסומניה מנוחה לנוח נח תשישות מותש מותשת הפסקה חופש חופשה sleep tired rest insomnia'],
+['critic','ביקורת עצמית',1,'2025-1','הטוב שבכם לא דורש שיפור','26-25 26-37 25-41 24-42 26-29 26-12 26-26 24-39','ביקורת ביקורת_עצמית ביקורתי ביקורתית שיפוט שיפוטי שיפוטיות שופט שופטת ערך_עצמי דימוי_עצמי ביטחון_עצמי לא_מספיק לא_מספיק_טוב פגום פגומה כישלון כשלון נכשל נכשלת טעות טעויות פרפקציוניזם מושלם self_criticism failure'],
+['letgo','לשחרר',1,'2025-2','לפתוח את האגרוף, ולגלות שלא אבד דבר','25-7 24-8 24-17 24-23 25-19 26-14 26-16 26-30 25-25 25-5 26-23 25-2','לשחרר שחרור משחרר משחררת להרפות הרפיה הרפייה מרפה היאחזות נאחז נאחזת להיאחז אחיזה לאחוז שליטה לשלוט אובססיבי letting_go release attachment control'],
+['parents','אמא ואבא',2,'2024-6','לפגוש אותם מחדש, גם אחרי שנים','24-44 25-30 26-45 26-46','הורים הורה אמא אבא אימא אבי אמי להורים דמנציה אלצהיימר זקנה הזדקנות זקן זקנים מבוגרים parents mother father dementia aging'],
+['couple','זוגיות',2,'2026-3','קרובים, ולא מחזיקים חזק מדי','26-47 25-43 25-31 26-40 25-7 26-32','זוגיות זוג בן_זוג בת_זוג בעל בעלי אישה אשתי נישואין נישואים חתונה גירושים גירושין התאהבות מאוהב מאוהבת דייט יחסים מערכת_יחסים אינטימיות מין relationship marriage partner divorce'],
+['family','ילדים ומשפחה',2,'2026-6','הבית הוא מקום התרגול','26-54 25-12 25-31 26-20 25-7 26-32 25-40','ילד ילדים ילדה בן בת תינוק משפחה משפחתי הורות אמהות אבהות נכדים סבתא סבא אח אחות אחים בית children kids family parenting'],
+['conflict','כשקשה עם מישהו',2,'2025-3','לשמור על גבול, ולא לגרש מהלב','25-27 26-50 25-29 25-40 25-43 26-49 24-40 26-47 24-35','ריב ריבים מריבה מריבות לריב סכסוך קונפליקט ויכוח ויכוחים גבול גבולות מישהו אנשים_קשים שכן שכנים פגיעה פגוע פגועה נפגע נפגעת פגעו_בי אכזבה מאוכזב תקשורת הקשבה להקשיב conflict fight boundaries argument'],
+['friends','חברות ובדידות',2,'2026-1','חבר אמיתי אחד לדרך','26-51 25-38 26-48 26-1 25-23','בדידות בודד בודדה לבד לבדי חבר חברה חברים חברות סנגהה קהילה ביחד שייכות זר זרים loneliness lonely alone friend friends'],
+['love','אהבה וחמלה',2,'2024-5','אהבה שלא כופה את עצמה, וגדלה כשמרחיבים אותה','24-35 25-31 25-32 25-28 24-38 24-36 24-37 25-33 26-50 25-41','אהבה אוהב אוהבת לאהוב חמלה חומלת לב נתינה לתת נדיבות טונגלן מטא אמפתיה חום רכות עדינות לעזור עזרה love compassion kindness heart giving'],
+['war','מלחמה והעולם',2,'2025-5','לשמור על לב פתוח בתוך מציאות קשה','26-42 26-41 26-8 26-9 24-48 25-17 25-32 25-35','מלחמה מלחמות עזה ישראל ישראלי פלסטינים חטופים שביעי_באוקטובר 7_באוקטובר מצב המצב פוליטיקה פוליטי שלום ארץ מדינה חברה_ישראלית עולם אזעקה אזעקות טילים מילואים חדשות war peace israel gaza politics'],
+['meditate','איך מודטים',3,'2025-1','הרבה פחות ממה שחשבתם','25-3 24-4 26-2 26-3 26-11 25-9 24-19 25-11 25-10 26-26 24-43','מדיטציה מודט מודטת למדוט מדיטציות תרגול לתרגל מתרגל מתחיל מתחילים מתחילה להתחיל נשימה נשימות לנשום ישיבה לשבת הליכה ויפאסנה שמאתה מיינדפולנס קשיבות מהאמודרה איך_מתחילים meditation practice breath breathing mindfulness'],
+['effort','כשמתאמצים מדי',3,'2026-3','להוריד את הרגל מהבלם','26-18 24-20 26-19 24-17 25-8 26-21 26-25 24-16 25-10','מאמץ מאמצים להתאמץ מתאמץ מתאמצת התאמצות מתאמצים משמעת הישג הישגיות הישגי להצליח הצלחה תקוע תקועה לא_מצליח effort trying stuck'],
+['daily','בתוך היום',3,'2025-6','מיילים, כוס תה, ארוחת ערב','25-39 24-46 26-52 24-45 26-23 25-6 25-42 24-41 26-54 25-44','יומיום יום יום_יום שגרה חיים בוקר ערב הרגל הרגלים אוכל אכילה תה קפה הליכה_ביום זמן אין_לי_זמן ריטריט חזרה_הביתה daily everyday routine'],
+['joy','שמחה והודיה',3,'2025-3','גם כשעצוב','26-24 25-34 26-34 24-41 24-42 26-53 26-23 24-34','שמחה שמח שמחה_פנימית לשמוח אושר מאושר מאושרת הודיה הכרת_תודה תודה להודות אסיר_תודה צחוק לצחוק הומור יופי קלילות הנאה ליהנות joy happiness happy gratitude'],
+['trust','אמון',3,'2026-2','התודעה מכירה את הדרך הביתה','26-10 24-14 25-24 26-21 24-20 26-30 25-37','אמון לסמוך סומך סומכת אמונה להאמין מאמין תקווה ספק ספקות ודאות אי_ודאות חוסר_ודאות החלטה החלטות להחליט בחירה trust faith hope doubt uncertainty'],
+['change','הכול משתנה',3,'2024-2','מה שפורח וחולף, ומה שנשאר','24-14 24-7 25-14 24-43 24-23 26-16 24-13 24-44 26-42','שינוי שינויים להשתנות משתנה ארעיות ארעי חולף זמני מעבר עתיד עבר change impermanence'],
+['empty','ריקות ועצמי',3,'2024-1','חיפשתם אותי, ואין שם אף אחד','26-17 25-18 25-16 25-17 26-6 25-26 24-3 26-49 24-2 25-15 26-16','ריקות ריק ריקה עצמי אני אגו זהות מי_אני אי_עצמיות סמסרה מציאות אשליה דואליות השקפה השקפות חשיבות_עצמית נרקיסיזם emptiness self ego identity'],
+['awake','התעוררות',3,'2025-2','לא דבר מיוחד, ולא רחוק','26-5 26-7 24-5 25-33 24-31 25-2 25-1 24-7 24-3 26-1 26-18','התעוררות להתעורר ער הארה מואר נירוונה שחרור_רוחני טבע_הבודהה בודהה חופש_פנימי חירות רוחניות awakening enlightenment buddha freedom'],
+['teacher','מורה ותפילה',3,'2025-5','האצבע, הירח, והמורה שבפנים','24-6 26-48 25-37 26-27 24-1 26-18 24-15 24-32 26-46','מורה מורים גורו לאמה גנדון רינפוצ׳ה מילרפה גמפופה מסירות תפילה תפילות להתפלל מתפלל ברכה אלוהים דת אמונה_דתית נזיר teacher guru prayer god devotion'],
+['death','חיים ומוות',3,'2024-6','לדעת שהזמן קצר, ולצאת מהבית בשלום','25-40 24-41 24-34 26-48 25-36 24-47','מוות למות מת מתה מתים גוסס גסיסה סוף_החיים קבר לוויה משמעות תכלית חיים_קצרים death dying meaning'],
+].map(([k,name,g,s,say,ids,w])=>({k,name,g,s,say,ids:ids.split(' ').map(x=>'y20'+x),w:w.split(' ').map(x=>x.replace(/_/g,' '))}));
 const ch=y=>CH[y]||{k:'ריטריט',season:'',tag:''};const yn=Y=>Y.themes.reduce((a,t)=>a+t.p.length,0);const pad2=n=>String(n).padStart(2,'0');
 // Hebrew count: a single pearl reads "פנינה אחת"; any other number takes the plural.
 const countP=n=>n===1?'פנינה אחת':`${n} פנינים`;
@@ -642,6 +698,8 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.
 const ALL=[];
 D.forEach(Y=>Y.themes.forEach((t,ti)=>t.p.forEach(p=>{Object.assign(p,{year:Y.year,label:Y.label,tn:ti+1,theme:t.name,id:`y${Y.year}-${p.n}`});ALL.push(p)})));
 const byId=id=>ALL.find(p=>p.id===id);
+TOPICS.forEach(t=>{t.p=t.ids.map(byId).filter(Boolean)});const LIVE_T=TOPICS.filter(t=>t.p.length),topicOf=k=>LIVE_T.find(t=>t.k===k),topicsOf=p=>LIVE_T.filter(t=>t.p.includes(p)).sort((a,b)=>a.p.indexOf(p)-b.p.indexOf(p));
+const onPage=()=>['theme','topic','search'].includes(mode.kind);   // pages with an address of their own
 let year=D[0].year, showEn=store.get('pearls-en',false), kept=new Set(store.get('pearls-kept',[])), mode={kind:'themes'};
 // Appearance: automatic (follows the phone), light or dark. A new key, so the old forced-light value does not stick.
 let look=store.get('pearls-look','auto');if(!['auto','light','dark'].includes(look))look='auto';
@@ -810,7 +868,7 @@ function pearlHTML(p,withYear){
     <div class="rt">${withYear||FULL?`<div class="meta">${withYear?`<span>${esc(hdate(p,true))}</span>`:''}${FULL?`<a href="#talk-${p.tid}-${p.sec}">בשיחה המלאה</a>`:''}</div>`:''}
     <${H} class="p-title"><button class="p-open" data-stay="${p.id}">${tset(p.title)}</button><svg class="kp${k&&mode.kind!=='mine'?' kept':''}" data-kp="${p.id}" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg></${H}>
     ${p.who==='lila'?'<div class="who">לילה קמחי</div>':''}
-    <blockquote data-stay="${p.id}">${tset(excerpt(p.he,isPhone()?64:110))}</blockquote>
+    <blockquote data-stay="${p.id}">${mode.kind==='search'?snippet(p,mode.mark||mode.query,isPhone()?72:110):tset(excerpt(p.he,isPhone()?64:110))}</blockquote>
     <div class="en" ${showEn?'':'hidden'}><span class="lbl">במקור, באנגלית</span><q lang="en">${esc(excerpt(p.en,110))}</q></div></div>
     <div class="acts">
       <button class="act lis" data-listen="${p.id}" aria-label="האזנה: ${esc(p.title)}">${icon('play')}</button>
@@ -825,7 +883,7 @@ function renderHeader(){
   const h=TODAY;
   $('heroOpening').innerHTML=`<section class="today" aria-labelledby="tdK"><div><p class="td-k">פנינת היום</p><h2 class="td-t" id="tdK"><button class="p-open" data-stay="${h.id}">${tset(h.title)}</button></h2></div>
       <blockquote data-stay="${h.id}">${tset(h.he)}</blockquote>
-      <div class="td-a"><button class="lis" id="tdListen" data-listen="${h.id}" aria-label="האזנה לפנינת היום">${icon('play')}האזנה</button><button data-share="${h.id}">${icon('share')}שיתוף</button></div></section>`;
+      <div class="td-a"><button class="lis" id="tdListen" data-listen="${h.id}" aria-label="האזנה לפנינת היום">${icon('play')}האזנה</button><button data-share="${h.id}">${icon('share')}שיתוף</button></div></section><section class="ask" aria-labelledby="askH"><h2 id="askH">מה פוגש אותך היום?</h2><div class="ask-l">${['fear','anger','parents','rest','critic','letgo','joy'].map(topicOf).filter(Boolean).map(t=>`<button class="f${t.s}" data-topic="${t.k}">${esc(t.name)}</button>`).join('')}<button class="ask-all" data-sheet>${icon('search')}כל הנושאים והחיפוש</button></div></section>`;
   if(ONLY){const Y1=D[0];document.title=`פנינים · ריטריט ${Y1.label} · לאמה טילמן`;
     $('heroDoors').innerHTML=`<a class="door-all" href="${SHARE_BASE}">${D_ALL.reduce((a,y)=>a+yn(y),0)} הפנינים מכל הריטריטים<svg class="i" aria-hidden="true" focusable="false"><use href="#i-chev-l"/></svg></a>`}
 }
@@ -840,30 +898,59 @@ const stems=w=>{const o=[w];if(!/[א-ת]/.test(w))return w.length>4?[w,w.replace
   return o};
 // a short word must be the whole word (with its prefixes and endings): "ישו" is not "ישות"
 const wordRe=v=>/[א-ת]/.test(v)?new RegExp(` [והבלכמש]{0,3}${v}${v.length<=3?'(ימ|ות|יות|ה|י|ימ|ו|מ|נו|כמ)?( |$)':''}`):new RegExp(` ${v}`);
-let sIdx=null;
-function searchPearls(query){
-  const words=searchText(query).split(/\s+/).filter(Boolean);if(!words.length)return [];
-  if(!sIdx)sIdx=ALL.map(p=>({p,t:' '+searchText(p.title),a:' '+searchText([p.title,p.he,p.en,p.theme,who(p),p.label,...(p.tags||[])].join(' '))}));
-  const run=(f,g=t=>t)=>sIdx.map(o=>{const x={p:o.p,t:g(o.t),a:g(o.a)};let n=0;for(const w of words){const k=f(w);const R=k.map(wordRe);if(R.some(q=>q.test(x.t)))n+=3;else if(R.some(q=>q.test(x.a)))n+=2;else return null}return {p:x.p,n}}).filter(Boolean).sort((a,b)=>b.n-a.n).map(x=>x.p);
-  const exact=run(w=>[w]),seen=new Set(exact);const L=exact.concat(run(stems).filter(p=>!seen.has(p)));
-  // nothing at all: forgive a missing or extra א/ו/י inside a word (מהמודרה, חכמה)
-  const bone=t=>t.replace(/([א-ת])[אוי]+(?=[א-ת])/g,'$1');return L.length||words.some(w=>bone(w).length<4)?L:run(w=>[bone(w)],bone)}
-function liveHits(){const box=$('hits'),q=$('pearlQuery').value.trim();if(q.length<2){box.innerHTML='';return}
-  const L=searchPearls(q);box.innerHTML=`<p role="status">${L.length?countP(L.length):'לא נמצאו פנינים. אפשר לנסות מילה אחרת.'}</p>${L.slice(0,4).map(p=>`<button type="button" data-hit="${p.id}">${tset(p.title)}</button>`).join('')}${L.length>4?`<button type="submit" class="all">כל ${L.length} התוצאות</button>`:''}`}
-document.addEventListener('input',e=>{if(e.target.id==='pearlQuery')liveHits()});
+/* what a search gives: T subjects · A pearls that say the word · B pearls that are near it in meaning (from the subjects) · fix: the spelling it was read as */
+const STOP=new Set('אבל אני את אתה אתם אנחנו הוא היא הם זה זאת זו של על עם אל לא כן גם רק כל מה מי איך למה כי אם או יש אין לי לך לו לה שלי שלך כש כשאני כשיש מאוד כבר עוד היה להיות the and is my to of in am how'.split(' ').map(searchText));
+let sIdx=null,sVoc=null;
+const sWords=q=>{const W=searchText(q).split(/\s+/).filter(Boolean),k=W.filter(w=>!STOP.has(w));return k.length?k:[]};
+function topicHits(q,typing){const t=searchText(q);if(t.length<2)return [];const W=t.split(' '),S=W.map(w=>STOP.has(w)&&W.length>1?[]:stems(w));
+  return LIVE_T.map(x=>{if(!x.n)x.n=[x.name,...x.w].map(searchText);let n=0;
+    x.n.forEach((a,i)=>{if(a===t)n=Math.max(n,9-i*.01);else if(a.includes(' ')){if((' '+t+' ').includes(' '+a+' '))n=Math.max(n,8)}else if(S.some(o=>o.includes(a)))n+=n?0:5-i*.01;else if(typing&&W.length===1&&a.startsWith(t))n=Math.max(n,3-i*.01)});return{x,n}}).filter(o=>o.n).sort((a,b)=>b.n-a.n).map(o=>o.x)}
+function near(w){if(w.length<4)return null;   // one slip of the finger: a letter more, less, other, or two that changed places
+  if(!sVoc){sVoc=new Map();LIVE_T.forEach(t=>t.w.forEach(o=>{if(!o.includes(' '))sVoc.set(searchText(o),[o,99])}));ALL.forEach(p=>(p.title+' '+p.he).split(/[^\p{L}׳'״]+/u).forEach(o=>{const k=searchText(o);if(k.length>3){const v=sVoc.get(k);v?v[1]++:sVoc.set(k,[o,1])}}))}
+  const one=(a,b)=>{if(Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;const A=a.slice(i),B=b.slice(i);return A.slice(1)===B||A===B.slice(1)||A.slice(1)===B.slice(1)||(A.length>1&&A[0]===B[1]&&A[1]===B[0]&&A.slice(2)===B.slice(2))};
+  let best=null;for(const [k,v] of sVoc)if(one(w,k)&&(!best||v[1]>best[1]))best=v;return best&&best[0]}
+function find(query,typing){
+  const lat=/[a-z]/i.test(query);
+  if(!sIdx)sIdx=ALL.map(p=>({p,t:' '+searchText(p.title)+' ',a:' '+searchText([p.he,who(p),p.label].join(' '))+' ',e:' '+searchText(p.en)+' ',m:' '+searchText(p.theme)+' '}));
+  const words=sWords(query),run=(f,g=t=>t,all=true,th=false)=>!words.length?[]:sIdx.map(o=>{let n=0,c=0;for(const w of words){const R=f(w).map(wordRe),is=t=>R.some(q=>q.test(g(t)));if(is(o.t)){n+=3;c++}else if(is(o.a)||(lat&&is(o.e))){n+=2;c++}else if(th&&is(o.m)){n+=.5;c++}else if(all)return null}return c?{p:o.p,n:n+c*9}:null}).filter(Boolean).sort((a,b)=>b.n-a.n).map(x=>x.p);
+  const T=topicHits(query,typing),exact=run(w=>[w]),seen=new Set(exact);let A=exact.concat(run(stems).filter(p=>!seen.has(p)));
+  // forgive a missing or extra א/ו/י inside a word (מהמודרה, חכמה)
+  const bone=t=>t.replace(/([א-ת])[אוי]+(?=[א-ת])/g,'$1');if(!A.length&&!T.length&&words.length&&!words.some(w=>bone(w).length<4))A=run(w=>[bone(w)],bone);
+  const C=!A.length&&!T.length?run(stems,undefined,true,true):[];   // only the name of its chapter says it
+  if(!A.length&&!C.length&&words.length>1)A=run(stems,undefined,false).slice(0,12);   // a whole sentence: whoever answers most of it
+  if(!A.length&&!C.length&&!T.length&&typing&&words.length===1)A=sIdx.filter(o=>o.t.includes(' '+words[0])||o.a.includes(' '+words[0])).map(o=>o.p);
+  if(!A.length&&!C.length&&!T.length&&!find.in){const fixed=words.map(w=>near(w)||w),q=fixed.join(' ');if(words.length&&fixed.some((w,i)=>w!==words[i])){find.in=1;const r=find(q);find.in=0;if(r.A.length||r.T.length)return{...r,fix:q}}}
+  const has=new Set([...A,...C]),B=[...C];T.slice(0,typing?2:3).forEach(t=>t.p.forEach(p=>{if(!has.has(p)){has.add(p);B.push(p)}}));
+  return{T,A,B,fix:''}}
+const searchPearls=q=>{const r=find(q);return r.A.concat(r.B)};
+/* the sentence in which the word is said, with the word marked */
+function markText(t,q){const V=sWords(q).flatMap(stems).map(wordRe);return tset(t.split(/([^\p{L}\p{M}'׳״"]+)/u).map((x,i)=>!(i%2)&&x&&V.some(r=>r.test(' '+searchText(x)+' '))?'\ue000'+x+'\ue001':x).join('')).replace(/\ue000/g,'<mark>').replace(/\ue001/g,'</mark>')}
+function snippet(p,q,max){const V=sWords(q).flatMap(stems).map(wordRe);let at=0,k=-1;for(const x of p.he.split(/([^\p{L}\p{M}'׳״"]+)/u)){if(x&&V.some(r=>r.test(' '+searchText(x)+' '))){k=at;break}at+=x.length}
+  if(k<0)return tset(excerpt(p.he,max));let a=0;p.he.slice(0,k).replace(/[.?!…]״? /g,(m,i)=>{a=i+m.length});let pre='';if(k-a>max*.6){a=p.he.lastIndexOf(' ',k-max*.3)+1;pre='…'}
+  let x=p.he.slice(a);const o=x.search(/(^|[\s(־–—])[א-ת]{0,2}[־-]?״(?=[^\s.,;:?!…)])/),c=x.search(/[^\s(]״(?=$|[\s.,;:?!…)–—])/);if(c>=0&&(o<0||o>c))x='״'+x;   // the sentence began inside a quotation
+  return pre+markText(excerpt(x,max),q)}
+const topicCard=t=>{const [y,n]=t.s.split('-'),c=sceneOf(y,+n);return `<button type="button" class="subj f${t.s}" data-topic="${t.k}">${paint(c,true,c.x)}<span class="sj-k">נושא · ${countP(t.p.length)}</span><span class="sj-t">${esc(t.name)}</span></button>`};
+const hitRow=(p,q)=>{const c=sceneOf(p.year,p.tn);return `<button type="button" class="hit f${p.year}-${p.tn}" data-hit="${p.id}">${paint(c,true,c.x)}<span class="h-b"><b>${markText(p.title,q)}</b><span>${snippet(p,q,72)}</span></span></button>`};
+const helpLine=q=>/להתאבד|התאבד|אובדנ|למות בא לי|בא לי למות|רוצה למות|לא רוצה לחיות|לפגוע בעצמי|suicid|kill myself/i.test(q)?`<p class="help">אם קשה לך עכשיו, לא צריך להישאר עם זה לבד. ער״ן, עזרה ראשונה נפשית, בכל שעה: <a href="tel:1201">1201</a></p>`:'';
+function foundLine(r,q){const w=esc(r.fix||q);return (r.fix?`לא מצאתי ״${esc(q)}״. מוצגות תוצאות עבור ״${w}״. `:'')+(r.A.length?`${countP(r.A.length)}${r.B.length?`, ועוד ${r.B.length===1?'אחת קרובה':r.B.length+' קרובות'} בנושא`:''}`:r.B.length?`המילה עצמה לא נאמרה, אבל ${r.B.length===1?'פנינה אחת קרובה':countP(r.B.length)+' קרובות'} אליה`:'לא נמצאו פנינים. אפשר לנסות מילה אחרת, או לבחור נושא.')}
+function liveHits(){const box=$('hits'),q=$('pearlQuery').value.trim(),on=searchText(q).length>1;$('sheet').classList.toggle('finding',on);$('qClear').hidden=!q;if(!on){box.innerHTML='';return}
+  const r=find(q,true),n=r.A.length+r.B.length,u=r.fix||q;let left=24;const take=L=>{const x=L.slice(0,left);left-=x.length;return x.map(p=>hitRow(p,u)).join('')};
+  box.innerHTML=`${helpLine(q)}${r.T.slice(0,2).map(topicCard).join('')}<p role="status">${foundLine(r,q)}</p>${take(r.A)}${r.A.length&&r.B.length&&left?'<p>קרובות בנושא</p>':''}${take(r.B)}${n>1?`<button type="submit" form="pearlSearch" class="all">${icon('list')}כל ${n} הפנינים ברשימה, עם האזנה ברצף</button>`:''}`;
+  $('sheet').classList.toggle('nothing',!n&&!r.T.length)}
+document.addEventListener('input',e=>{if(e.target.id==='pearlQuery'){liveHits();$('sheet').scrollTop=0}});
 function currentList(){
   if(mode.kind==='mine')return ALL.filter(p=>kept.has(p.id));
   if(mode.kind==='search')return searchPearls(mode.query);
-  if(mode.kind==='tag')return ALL.filter(p=>(p.tags||[]).includes(mode.tag));
+  if(mode.kind==='topic')return mode.t.p;
   return ALL;   // the home page and a theme's page both lead into the whole path of pearls
 }
-function scopeLabel(){return mode.kind==='tag'?mode.tag:mode.kind==='mine'?'השמורות שלי':mode.kind==='search'?'חיפוש: '+mode.query:'כל הפנינים'}
+function scopeLabel(){return mode.kind==='topic'?mode.t.name:mode.kind==='mine'?'השמורות שלי':mode.kind==='search'?'חיפוש: '+mode.query:'כל הפנינים'}
 const inTheme=()=>mode.kind==='theme';
 function renderMain(){
   const home=mode.kind==='themes';
   $('hero').hidden=$('heroDoors').hidden=!home;document.querySelector('header').hidden=!home;document.querySelector('footer').hidden=inTheme();$('promo').hidden=!FULL||!home;
   document.querySelectorAll('.tabbar [data-mine]').forEach(b=>b.setAttribute('aria-current',mode.kind==='mine'));
-  $('tabBrowse').setAttribute('aria-current',mode.kind==='search'||mode.kind==='tag'||inTheme());
+  $('tabBrowse').setAttribute('aria-current',onPage());
   $('banner').innerHTML='';
   if(home){
     $('main').innerHTML=(D.length>1?`<nav class="yb" aria-label="הריטריטים">${D.map((Y,i)=>`<button data-chap="${Y.year}" aria-current="${!i}">${Y.year}</button>`).join('')}</nav>`:'')+D.map(Y=>{const c=ch(Y.year),[m,y]=Y.label.split(' ');return `<section class="chapter y${Y.year}" id="ch${Y.year}" aria-labelledby="cht${Y.year}">
@@ -879,11 +966,12 @@ function renderMain(){
       <div class="th-list">${seqBar(t.p)}<div class="pearls">${t.p.map(p=>pearlHTML(p,false)).join('')}</div></div></div>${nx?`<div class="th-next">${landHTML(nx[0],nx[1],false,nx[0]===Y?'הנושא הבא':`הנושא הבא · ${nx[0].label}`)}</div>`:''}`;
     $('topbar').className='topbar f'+Y.year+'-'+i;$('tbName').textContent=t.name;$('tbYear').textContent=Y.label;fitHero();
   } else {
-    const L=currentList();
-    const key=mode.kind==='mine'?'2025-6':mode.kind==='tag'?MOOD[TAGS.indexOf(mode.tag)]||'2024-2':'2025-2',[sy,sn]=key.split('-'),sc=sceneOf(sy,+sn),none=!L.length;
-    const say=!none?countP(L.length):mode.kind==='mine'?'עוד אין כאן פנינים שמורות. פותחים פנינה, לוחצים ״שמירה״, והיא תחכה כאן.':mode.kind==='search'?'לא נמצאו פנינים. אפשר לנסות מילה אחרת או חיפוש קצר יותר.':'אין פנינים ברגע הזה.';
-    $('banner').innerHTML=`<div class="banner f${key}"><section class="th-hero slim${none?' none':''}" id="thHero" data-s="${key}">${paint(sc,false,sc.x)}<button class="th-back" data-clear>${icon('chev-r')}חזרה</button><h2 role="heading" aria-level="1">${esc(scopeLabel())}</h2><p role="status">${say}</p></section></div>`;
-    $('main').innerHTML=none?'':`${seqBar(L)}<div class="list">${L.map(p=>pearlHTML(p,true)).join('')}</div>`+(mode.kind==='mine'?`<div class="saved-tools"><p>השמורות נשמרות בדפדפן הזה, במכשיר הזה. כדי לשמור עותק או להעביר למכשיר אחר, אפשר להעתיק אותן עם הקישורים.</p><button data-copy-saved>העתקת כל השמורות</button></div>`:'');
+    const L=currentList(),r=mode.kind==='search'?find(mode.query):null,u=r&&(r.fix||mode.query),tp=mode.kind==='topic'?mode.t:null;
+    const key=mode.kind==='mine'?'2025-6':tp?tp.s:'2025-2',[sy,sn]=key.split('-'),sc=sceneOf(sy,+sn),none=!L.length;
+    const say=tp?`${tset(tp.say)}`:r?foundLine(r,mode.query):none?'עוד אין כאן פנינים שמורות. פותחים פנינה, לוחצים ״שמירה״, והיא תחכה כאן.':countP(L.length);
+    $('banner').innerHTML=`<div class="banner f${key}"><section class="th-hero slim${none?' none':''}" id="thHero" data-s="${key}">${paint(sc,false,sc.x)}<button class="th-back" ${mode.kind==='mine'?'data-clear':'data-home'}>${icon('chev-r')}${mode.kind==='mine'?'חזרה':'לעמוד הראשי'}</button><h2 role="heading" aria-level="1">${esc(tp?tp.name:r?'״'+mode.query+'״':scopeLabel())}</h2><p role="status">${say}</p></section></div>`;
+    mode.mark=u;const rows=X=>`<div class="list">${X.map(p=>pearlHTML(p,true)).join('')}</div>`,near=tp?LIVE_T.filter(t=>t!==tp).map(t=>[t,t.p.filter(p=>tp.p.includes(p)).length+(t.g===tp.g?.5:0)]).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x[0]):[];
+    $('main').innerHTML=(r?helpLine(mode.query)+(r.T.length?`<div class="subjs">${r.T.slice(0,2).map(topicCard).join('')}</div>`:''):'')+(none?'':`${seqBar(L)}${r&&r.A.length&&r.B.length?rows(r.A)+'<h2 class="l-h">קרובות בנושא</h2>'+rows(r.B):rows(L)}`)+(near.length?`<h2 class="l-h">נושאים קרובים</h2><div class="subjs">${near.map(topicCard).join('')}</div>`:'')+(mode.kind==='mine'&&!none?`<div class="saved-tools"><p>השמורות נשמרות בדפדפן הזה, במכשיר הזה. כדי לשמור עותק או להעביר למכשיר אחר, אפשר להעתיק אותן עם הקישורים.</p><button data-copy-saved>העתקת כל השמורות</button></div>`:'');
     $('topbar').className='topbar f'+key;$('tbName').textContent=scopeLabel();$('tbYear').textContent=none?'':countP(L.length);fitHero();
   }
   if(home)$('topbar').className='topbar';liveScan();onScroll();
@@ -898,13 +986,14 @@ addEventListener('resize',()=>{fitHero()});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitHero()},()=>{});
 /* a theme is a page of its own: #t2024-3. Back leads to the place on the path it was opened from. */
 let homeY=0;
-const themeHash=()=>inTheme()?`#t${mode.year}-${mode.tn}`:'';
-function openTheme(key){if(mode.kind==='themes'&&!locks)homeY=scrollY;else if(mode.kind==='themes')homeY=savedY;
+const themeHash=()=>inTheme()?`#t${mode.year}-${mode.tn}`:mode.kind==='topic'?'#s-'+mode.t.k:mode.kind==='search'?'#q-'+encodeURIComponent(mode.query):'';
+const openTheme=key=>openPage('#t'+key),openTopic=k=>openPage('#s-'+k);
+function openPage(hash){if(mode.kind==='themes'&&!locks)homeY=scrollY;else if(mode.kind==='themes')homeY=savedY;
   const sheet=!$('sheet').hidden&&isModal('sheet');_closeSheet();
-  try{history.scrollRestoration='manual';history[sheet||inTheme()?'replaceState':'pushState'](sheet?null:inTheme()?history.state:{home:1},'','#t'+key)}catch(e){}
+  try{history.scrollRestoration='manual';history[sheet||onPage()?'replaceState':'pushState'](sheet?null:onPage()?history.state:{home:1},'',hash)}catch(e){}
   go();window.scrollTo(0,0)}
 const calm=()=>typeof matchMedia!=='function'||matchMedia('(prefers-reduced-motion: reduce)').matches;
-function setMode(m){if(mode.kind==='themes'&&m.kind!=='themes')homeY=locks?savedY:scrollY;if(inTheme()||(m.kind!=='themes'&&/^#t/.test(location.hash))){try{if(!isModal('sheet'))history.replaceState(null,'',location.pathname+location.search)}catch(e){}}mode=m;renderMain();closeSheet();window.scrollTo(0,m.kind==='themes'?homeY:0)}
+function setMode(m){if(mode.kind==='themes'&&m.kind!=='themes')homeY=locks?savedY:scrollY;if(onPage()||(m.kind!=='themes'&&/^#[tsq]/.test(location.hash))){try{if(!isModal('sheet'))history.replaceState(null,'',location.pathname+location.search)}catch(e){}}mode=m;renderMain();closeSheet();window.scrollTo(0,m.kind==='themes'?homeY:0)}
 
 /* ---------- the paintings come alive ----------
    Only while in sight, never when the visitor asked for less motion or less data. The whole painting is always there first. */
@@ -939,37 +1028,38 @@ function onScroll(){document.body.classList.toggle('at-top',mode.kind==='themes'
 addEventListener('scroll',()=>{cancelAnimationFrame(onScroll.r);onScroll.r=requestAnimationFrame(onScroll)},{passive:true});
 
 /* ---------- bottom sheet ---------- */
+const topicPanel=(g,i)=>{const L=LIVE_T.filter(t=>t.g===i),[y,n]=g[1].split('-'),c=sceneOf(y,+n);return L.length?`<section class="tp f${g[1]}" aria-labelledby="tp${i}">${paint(c,false,c.x)}<h3 id="tp${i}">${esc(g[0])}</h3><div class="tp-l">${L.map(t=>`<button data-topic="${t.k}" aria-pressed="${mode.t===t}">${esc(t.name)}</button>`).join('')}</div></section>`:''};
 function openSheet(){
-  $('sheetBody').innerHTML=`
-    <form class="pearl-search" id="pearlSearch" role="search"><label for="pearlQuery">איזו פנינה מחפשים?</label><div class="search-row"><input id="pearlQuery" name="query" type="search" maxlength="100" placeholder="למשל: פחד, חמלה, מנוחה" autocomplete="off" enterkeyhint="search" value="${esc(mode.kind==='search'?mode.query:'')}"><button type="submit">חיפוש</button></div><div class="hits" id="hits"></div></form>
-    <h4>מה פוגש אותך היום?</h4><div class="moods">${TAGS.map(t=>`<button data-tag="${esc(t)}" aria-pressed="${mode.kind==='tag'&&mode.tag===t}">${esc(t)}</button>`).join('')}</div>
+  const yr=inTheme()?mode.year:D[0].year;
+  $('sheetBody').innerHTML=`<div class="hits" id="hits"></div><div class="browse">
+    <div class="tps">${GROUPS.map(topicPanel).join('')}</div>
     <div class="browse-extra"><button data-random>פנינה אקראית</button>${FULL?'<button data-talks>כל השיחות המלאות</button>':''}</div>
-    ${D.map(Y=>`<h4 class="sh-ch">${esc(Y.year)}<small>${esc(ch(Y.year).season)} · ${countP(yn(Y))}</small></h4><div class="tlist">${Y.themes.map((t,i)=>{const c=sceneOf(Y.year,i+1);return `<button class="f${Y.year}-${i+1}" data-theme="${themeKey(Y.year,i+1)}">${paint(c,true,c.x)}${esc(t.name)}</button>`}).join('')}</div>`).join('')}
+    <h3 class="sh-r">לפי הריטריטים</h3>${D.length>1?`<div class="seg ys" role="group" aria-label="שנה">${D.map(Y=>`<button data-ys="${Y.year}" aria-pressed="${Y.year===yr}">${esc(Y.year)}</button>`).join('')}</div>`:''}
+    ${D.map(Y=>`<div class="tlist" data-y="${Y.year}"${Y.year===yr?'':' hidden'}>${Y.themes.map((t,i)=>{const c=sceneOf(Y.year,i+1);return `<button class="f${Y.year}-${i+1}" data-theme="${themeKey(Y.year,i+1)}">${paint(c,true,c.x)}${esc(t.name)}</button>`}).join('')}</div>`).join('')}
     <details class="read-options"><summary>אפשרויות קריאה</summary>
     <div class="opt"><span>גודל טקסט</span><div class="seg" role="group" aria-label="גודל טקסט"><button data-ts="m" aria-label="גודל טקסט רגיל" aria-pressed="${tsize==='m'}">רגיל</button><button data-ts="l" aria-label="גודל טקסט גדול" aria-pressed="${tsize==='l'}">גדול</button><button data-ts="xl" aria-label="גודל טקסט גדול מאוד" aria-pressed="${tsize==='xl'}">גדול מאוד</button></div></div>
     <div class="opt"><span>מראה</span><div class="seg" role="group" aria-label="מראה"><button data-look="auto" aria-pressed="${look==='auto'}">אוטומטי</button><button data-look="light" aria-pressed="${look==='light'}">בהיר</button><button data-look="dark" aria-pressed="${look==='dark'}">כהה</button></div></div>
     <div class="opt"><span>שפה</span><div class="seg" role="group" aria-label="שפה"><button data-lang="he" aria-pressed="${!showEn}">עברית</button><button data-lang="both" aria-pressed="${showEn}">+ אנגלית</button></div></div>
-    </details>
-`;
-  $('toast').hidden=true;
+    </details></div>`;
+  $('pearlQuery').value='';liveHits();$('toast').hidden=true;
   if($('sheet').hidden){openSheet.from=document.activeElement;$('scrim').hidden=false;$('sheet').hidden=false;lock();pushModal('sheet')}
-  $('sheet').scrollTop=0;$('sheetX').focus({preventScroll:true});
+  $('sheet').scrollTop=0;(matchMedia('(hover:hover) and (pointer:fine)').matches?$('pearlQuery'):$('sheet')).focus({preventScroll:true});
 }
 let ignorePop=0;/* the page puts itself back after a dialog; the browser's own restoring would fight it (it used to throw search results 2000px down) */
 const pushModal=k=>{try{history.scrollRestoration='manual';history.pushState({modal:k},'',location.href)}catch(e){}};const isModal=k=>{try{return history.state&&history.state.modal===k}catch(e){return false}};
 function _closeSheet(){if($('sheet').hidden)return;$('scrim').hidden=true;$('sheet').hidden=true;unlock();const f=openSheet.from;if(f&&f.isConnected&&$('veil').hidden)f.focus({preventScroll:true})}
 function closeSheet(){if($('sheet').hidden)return;_closeSheet();if(isModal('sheet')){ignorePop++;history.back()}}
 $('scrim').onclick=closeSheet;$('tabBrowse').onclick=openSheet;$('sheetX').onclick=closeSheet;
-document.addEventListener('submit',e=>{if(e.target.id!=='pearlSearch')return;e.preventDefault();const query=$('pearlQuery').value.trim().slice(0,100);if(query)setMode({kind:'search',query});else $('pearlQuery').focus()});
+document.addEventListener('submit',e=>{if(e.target.id!=='pearlSearch')return;e.preventDefault();const query=$('pearlQuery').value.trim().slice(0,100);if(query)openPage('#q-'+encodeURIComponent(query));else $('pearlQuery').focus()});
 
 /* ---------- reader (one at a time) ---------- */
 let vList=[],vIdx=0,lastFocus=null,vEn=false;
 const enHere=()=>showEn||vEn;
 const veilP=()=>$('veil').hidden?null:vList[vIdx];
-function openReader(id,list){
+function openReader(id,list,over){
   vList=list&&list.length?list:currentList();
   vIdx=Math.max(0,vList.findIndex(p=>p.id===id));
-  const fromSheet=!$('sheet').hidden;_closeSheet();lastFocus=document.activeElement;
+  const fromSheet=!over&&!$('sheet').hidden;if(over){lastFocus=document.querySelector(`#hits [data-hit="${id}"]`);$('sheet').inert=true}else{_closeSheet();lastFocus=document.activeElement}openReader.q=over?$('pearlQuery').value.trim():'';
   if($('veil').hidden){$('veil').hidden=false;document.body.classList.add('reading');lock();
     if(fromSheet&&isModal('sheet')){try{history.replaceState({modal:'reader'},'',location.href)}catch(e){}}else if(!isModal('reader'))pushModal('reader');vEn=false}
   showReader();$('vClose').focus({preventScroll:true});
@@ -986,7 +1076,7 @@ addEventListener('resize',queueMore);
 if('ResizeObserver' in window)new ResizeObserver(queueMore).observe($('vBody'));
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(queueMore,()=>{});
 // the run of pearls around this one that share its retreat and theme: the reader's progress bars
-function vGroup(){const p=vList[vIdx];if(mode.kind!=='themes'&&!inTheme())return [0,vList.length];let a=vIdx,b=vIdx+1;
+function vGroup(){const p=vList[vIdx];if(openReader.q||(mode.kind!=='themes'&&!inTheme()))return [0,vList.length];let a=vIdx,b=vIdx+1;
   while(a>0&&vList[a-1].year===p.year&&vList[a-1].theme===p.theme)a--;while(b<vList.length&&vList[b].year===p.year&&vList[b].theme===p.theme)b++;return [a,b]}
 function setField(el,p){el.className=el.className.replace(/\s*\bf\d{4}-\d\b/g,'');if(p)el.classList.add(fieldCls(p))}
 function syncListen(){
@@ -1022,11 +1112,11 @@ function showReader(){
   const p=vList[vIdx];if(!p)return;
   rememberPearl(p.id);
   if(isModal('reader')){try{history.replaceState({modal:'reader'},'','#'+p.id)}catch(e){}}   // the address bar names the pearl on screen
-  const [g0,g1]=vGroup();$('vScope').textContent=mode.kind==='themes'||inTheme()?p.label+' ·':scopeLabel()+' ·';$('vCtr').textContent=`${vIdx-g0+1} מתוך ${g1-g0}`;
+  const [g0,g1]=vGroup();$('vScope').textContent=openReader.q?`חיפוש: ${openReader.q} ·`:mode.kind==='themes'||inTheme()?p.label+' ·':scopeLabel()+' ·';$('vCtr').textContent=`${vIdx-g0+1} מתוך ${g1-g0}`;
   yearOf($('veil'),p.year);setField($('veil'),p);
   $('vInner').innerHTML=`<div class="vtheme">${tset(p.theme)}</div>
     <h2 class="vtitle">${tset(p.title)}</h2>${p.who==='lila'?'<div class="vwho">לילה קמחי</div>':''}<p class="vtext${p.he.length>230?' long':''}">${tset(p.he)}</p><p class="ven" lang="en" dir="ltr"${enHere()?'':' hidden'}>${esc(p.en)}</p>
-    <div class="vsrc">${who(p)} · ${esc(hdate(p,true))}<div class="vlinks"><button data-ven aria-expanded="${enHere()}">${enHere()?'להסתיר את האנגלית':'המקור באנגלית'}</button><a href="${esc(p.url)}" target="_blank" rel="noopener">ההקלטה המלאה</a>${p.end&&vGroup()[1]-vGroup()[0]>1?`<button data-vseq="${p.id}" aria-pressed="false">האזנה ברצף</button>`:''}</div></div>`;
+    <div class="vsrc">${who(p)} · ${esc(hdate(p,true))}<div class="vlinks"><button data-ven aria-expanded="${enHere()}">${enHere()?'להסתיר את האנגלית':'המקור באנגלית'}</button><a href="${esc(p.url)}" target="_blank" rel="noopener">ההקלטה המלאה</a>${p.end&&vGroup()[1]-vGroup()[0]>1?`<button data-vseq="${p.id}" aria-pressed="false">האזנה ברצף</button>`:''}</div>${(L=>L.length?`<div class="vlinks vtop-l"><span>עוד על</span>${L.map(t=>`<button data-topic="${t.k}">${esc(t.name)}</button>`).join('')}</div>`:'')(topicsOf(p).filter(t=>t!==mode.t).slice(0,2))}</div>`;
   $('vBody').scrollTop=0;stepLand(p);updateMore();queueMore();
   const on=kept.has(p.id);$('vKeep').classList.toggle('kept',on);$('vKeep').setAttribute('aria-pressed',on);$('vKeep').lastChild.textContent=on?'נשמרה':'שמירה';
   const n=vList[vIdx+1],nt=n&&vIdx+1===g1&&g1<vList.length;
@@ -1035,7 +1125,7 @@ function showReader(){
   $('vPrev').disabled=vIdx===0;$('vNext').disabled=!n;
   syncListen();readerThemeColor();
 }
-function _closeReader(){if($('veil').hidden)return;_closeImage();$('veil').hidden=true;document.body.classList.remove('reading');const lv=$('vLand').querySelector('.live');if(lv)lv.remove();applyLook();unlock();syncListen();
+function _closeReader(){if($('veil').hidden)return;_closeImage();$('veil').hidden=true;document.body.classList.remove('reading');$('sheet').inert=false;const lv=$('vLand').querySelector('.live');if(lv)lv.remove();applyLook();unlock();syncListen();
   if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true})}
 function closeReader(){if($('veil').hidden)return;_closeReader();if(isModal('reader')){ignorePop++;history.back()}}
 let skipHash=0;
@@ -1094,7 +1184,7 @@ async function shareImage(p){
 $('vListen').onclick=()=>{const p=veilP();if(playing&&playing.id===p.id&&!$('player').hidden){audio.paused?resume():audio.pause()}else listen(p);syncListen()};
 document.addEventListener('keydown',e=>{
   if(e.key==='Tab'){
-    const dialog=!$('imgView').hidden?$('imgView'):!$('sheet').hidden?$('sheet'):!$('veil').hidden?$('veil'):null;
+    const dialog=!$('imgView').hidden?$('imgView'):!$('veil').hidden?$('veil'):!$('sheet').hidden?$('sheet'):null;
     if(dialog){
       const roots=[dialog];if(dialog===$('veil')&&!$('player').hidden)roots.push($('player'));
       const items=[...document.querySelectorAll('button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),textarea:not(:disabled),summary,[tabindex]:not([tabindex="-1"])')]
@@ -1124,7 +1214,7 @@ document.addEventListener('click',e=>{
   if(d.share){sharePearl(byId(d.share));return}
   if(d.listen){const q=byId(d.listen);if(playing&&playing.id===q.id&&!$('player').hidden&&!audio.error){audio.paused?resume():audio.pause()}else listen(q);return}
   if('ven' in d){const on=!enHere();vEn=on;if(!on&&showEn){showEn=false;store.set('pearls-en',false);document.querySelectorAll('.en').forEach(x=>x.hidden=true)}const v=$('vInner').querySelector('.ven');v.hidden=!on;b.textContent=on?'להסתיר את האנגלית':'המקור באנגלית';b.setAttribute('aria-expanded',on);stepLand(veilP());if(on)v.scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'});queueMore();return}
-  if(d.hit){openReader(d.hit,searchPearls($('pearlQuery').value));return}
+  if(d.hit){$('pearlQuery').blur();openReader(d.hit,searchPearls($('pearlQuery').value),true);return}
   if('mine' in d){setMode(mode.kind==='mine'?{kind:'themes'}:{kind:'mine'});return}
   if('copySaved' in d){copySaved();return}
   if('clear' in d){setMode({kind:'themes'});return}
@@ -1132,7 +1222,9 @@ document.addEventListener('click',e=>{
   if('read' in d){let L=currentList();if(!L.length)L=ALL;const pos=store.get('pearls-pos',null);openReader(L.some(p=>p.id===pos)?pos:L.some(p=>p.id===TODAY.id)?TODAY.id:L[0].id,L);return}
   if('all' in d){const el=$('main');window.scrollTo({top:el.getBoundingClientRect().top+scrollY,behavior:calm()?'auto':'smooth'});return}
   if('random' in d){const L=currentList().length?currentList():ALL;openReader(L[Math.floor(Math.random()*L.length)].id,L);return}
-  if(d.tag!==undefined){setMode(mode.kind==='tag'&&mode.tag===d.tag?{kind:'themes'}:{kind:'tag',tag:d.tag});return}
+  if(d.topic){const v=!$('veil').hidden;if(v){_closeReader();if(isModal('reader'))try{history.replaceState(null,'','#s-'+d.topic)}catch(e){}if(!$('sheet').hidden)_closeSheet();go();window.scrollTo(0,0)}else openTopic(d.topic);return}
+  if(d.ys){document.querySelectorAll('[data-ys]').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('#sheet .tlist').forEach(x=>x.hidden=x.dataset.y!==d.ys);return}
+  if('unq' in d){$('pearlQuery').value='';liveHits();$('pearlQuery').focus();return}
   if(d.look){look=d.look;store.set('pearls-look',look);applyLook();relight();document.querySelectorAll('[data-look]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.look===look));return}
   if(d.ts){tsize=d.ts;store.set('tsize',tsize);applyTs();document.querySelectorAll('[data-ts]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.ts===tsize));return}
   if(d.lang){showEn=d.lang==='both';store.set('pearls-en',showEn);document.querySelectorAll('.en').forEach(x=>x.hidden=!showEn);
@@ -1203,6 +1295,8 @@ function go(){
   // #t2024-3 a theme · #y2024-17 a pearl (behind it, its theme) · #y2025 a retreat on the path · nothing: the path
   m=h.match(/^#t(\d{4})-(\d)$/);const T=m&&D.find(x=>x.year===m[1]);
   if(T&&T.themes[m[2]-1]){if(!(inTheme()&&mode.year===m[1]&&mode.tn===+m[2])){mode={kind:'theme',year:m[1],tn:+m[2]};renderMain();window.scrollTo(0,0)}first=false;return}
+  m=h.match(/^#s-([a-z]+)$/);const tp=m&&topicOf(m[1]);let sq='';if(/^#q-/.test(h))try{sq=decodeURIComponent(h.slice(3)).trim().slice(0,100)}catch(e){}
+  if(tp||sq){if(tp?mode.t!==tp:mode.query!==sq){mode=tp?{kind:'topic',t:tp}:{kind:'search',query:sq};renderMain();window.scrollTo(0,0)}first=false;return}
   m=h.match(/^#y(\d{4})(?:-(\d+))?$/);const p=m&&m[2]&&byId(`y${m[1]}-${m[2]}`);
   if(p){if(!(inTheme()&&mode.year===p.year&&mode.tn===p.tn)){mode={kind:'theme',year:p.year,tn:p.tn};renderMain()}
     if($('veil').hidden)$(p.id).scrollIntoView({block:'center'});openReader(p.id,ALL);first=false;return}
@@ -1215,7 +1309,7 @@ addEventListener('hashchange',()=>{if(performance.now()<skipHash)return;go()});
 if(FULL){$('views').hidden=false;$('promo').hidden=mode.kind!=='themes'}
 document.body.classList.add('has-tabbar');
 updateBadge();go();
-function relight(){applyArt();document.querySelectorAll('.live').forEach(e=>e.remove());liveScan();document.querySelectorAll('.land img,.th-hero img,.tlist img').forEach(i=>{const s=i.getAttribute('src').replace('-n','');i.src=isNight()?s.replace(/(-s)?\.webp$/,'-n$1.webp'):s});const p=veilP();if(p)stepLand(p)}
+function relight(){applyArt();document.querySelectorAll('.live').forEach(e=>e.remove());liveScan();document.querySelectorAll('.land img,.th-hero img,.tlist img,.tp img,.hit img,.subj img').forEach(i=>{const s=i.getAttribute('src').replace('-n','');i.src=isNight()?s.replace(/(-s)?\.webp$/,'-n$1.webp'):s});const p=veilP();if(p)stepLand(p)}
 try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{if(look==='auto')relight()})}catch(e){}
 try{matchMedia('(min-aspect-ratio:69/100)').addEventListener('change',applyArt)}catch(e){}
 if(look!=='auto')applyArt();
