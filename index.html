@@ -1,8 +1,8 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hfjyen+C2OVFU2ZALtAkzWS6EERlcb4OBCKZMnd6oAA=' 'sha256-upu0EZ0sYPJ1g6TkwX8odxz2D3h6Hu/3FrF1oWwv0jk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src https://tovana.org.il https://*.tovana.org.il; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SdoHhvmP9ge/DDxNK6mU1tCOvbEVQEymJUSK++PaM5s=' 'sha256-upu0EZ0sYPJ1g6TkwX8odxz2D3h6Hu/3FrF1oWwv0jk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src https://tovana.org.il https://*.tovana.org.il; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="display-build" content="f2a6a95546">
+<meta name="display-build" content="47d64695c0">
 <meta name="theme-color" content="#f9dc97" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2a3e55" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="art/cover-tall.webp" as="image" type="image/webp" media="(max-aspect-ratio:689/1000) and (prefers-color-scheme:light)" fetchpriority="high">
@@ -171,7 +171,7 @@ header :focus-visible{outline-color:#12314a;outline-offset:3px;box-shadow:0 0 0 
 .ch-more{padding-bottom:18px;max-width:42rem}
 .lands{display:grid;margin:0 calc(-1*var(--gut))}
 .yb{position:sticky;top:calc(10px + env(safe-area-inset-top,0px));z-index:20;display:flex;width:max-content;margin:0 auto -54px 0;padding:4px;gap:2px;border-radius:999px;background:var(--paper);box-shadow:0 14px 34px -12px var(--shadow),0 0 0 1px var(--paper-line)}
-.yb{transition:translate .45s var(--ease),opacity .3s}.yb.away{translate:0 -84px;opacity:0;pointer-events:none}
+.yb{transition:translate .45s var(--ease),opacity .3s}.yb.away,.yb.off:not(:focus-within){translate:0 -84px;opacity:0;pointer-events:none}
 .yb button{min-height:46px;padding:0 13px;border:0;font:600 16px/1 var(--sans);font-variant-numeric:tabular-nums}
 .yb button[aria-current="true"]{background:var(--ink);color:var(--paper)}
 .land{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:3px;min-height:clamp(296px,80vw,360px);padding:20px max(24px,env(safe-area-inset-right,0px)) 0 24px;border:0;border-radius:0;overflow:hidden;background:var(--fa);color:var(--fink);font:inherit;text-align:start;isolation:isolate}
@@ -190,7 +190,7 @@ header :focus-visible{outline-color:#12314a;outline-offset:3px;box-shadow:0 0 0 
 .th-hero .paint img{-webkit-mask:linear-gradient(transparent,#000 9%);mask:linear-gradient(transparent,#000 9%)}
 .th-back{margin-inline-start:-6px;padding:0 6px;border:0;color:var(--fink);font:600 15.5px/1 var(--sans)}
 .th-hero h2{margin:10px 0 0;max-width:15em;font:700 clamp(34px,9.6vw,60px)/1.06 var(--serif);text-wrap:balance}
-.th-hero p{margin:10px 0 0;max-width:30em;font:400 clamp(18px,4.9vw,21px)/1.45 var(--serif);text-wrap:pretty}
+.th-hero p{margin:10px 0 0;max-width:30em;font:400 clamp(18px,4.9vw,21px)/1.45 var(--serif);text-wrap:balance}
 .th-list{margin:0 calc(-1*var(--gut));padding:10px var(--gut) var(--space-xl);background:var(--fg)}
 .th-next{margin:0 calc(-1*var(--gut));display:block}
 .th-next .land{width:100%}
@@ -305,7 +305,7 @@ body.has-tabbar .wrap{--wp:calc(var(--bar-h) + 12px + env(safe-area-inset-bottom
 .player .pt b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .player .pt .pl2{display:block;color:var(--pl-soft);font-size:14px;line-height:19px;margin-top:2px}
 .player .pt .pl2 a{display:inline-block}
-@media (max-width:720px){.pl-x{display:none}}
+@media (max-width:720px){.pl-x{display:none}body:not(.reading).playing .player{left:50%;right:auto;translate:-50% 0;animation:none;width:min(430px,calc(100% - 24px));bottom:calc(69px + env(safe-area-inset-bottom,0px));border-radius:28px 28px 0 0;border-bottom:0;box-shadow:0 -8px 30px -14px var(--shadow)}body:not(.reading).playing .tabbar{border-radius:0 0 30px 30px}}
 @media (max-width:419px){#pWhere{display:none}}
 .player .pt span{color:var(--pl-soft);font-variant-numeric:tabular-nums}
 .player.p-err #pTime{font-weight:700}
@@ -343,9 +343,11 @@ body.reading.solo .veil{padding-bottom:0}
 .vtop #vScope{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .vtop .ctr{flex:none;font-variant-numeric:tabular-nums}
 .vtop button{min-width:46px;padding:0;border:0;color:var(--fink)}
+.vtop button:focus-visible{outline-offset:-5px}
 .vtop button svg{width:23px;height:23px}
+.vtop #vImg{gap:6px;padding:0 10px;font:600 14.5px/1 var(--sans)}
 .vbody{flex:1;min-height:0;margin-bottom:var(--vb,0px);overflow-y:auto;overscroll-behavior:contain;padding:0 max(24px,env(safe-area-inset-right,0px)) 0 max(24px,env(safe-area-inset-left,0px))}
-.veil.has-more .vbody,.veil.cut .vbody{-webkit-mask:linear-gradient(#000 calc(100% - 44px),transparent);mask:linear-gradient(#000 calc(100% - 44px),transparent)}
+.veil.has-more .vbody,.veil.cut .vbody{-webkit-mask:linear-gradient(#000 calc(100% - 14px),transparent);mask:linear-gradient(#000 calc(100% - 14px),transparent)}
 .vinner{margin:clamp(6px,2.4vh,30px) auto 0;max-width:700px;width:100%;text-align:start;padding:0 0 12px}
 .vtheme{font:600 15px/1.4 var(--sans);color:var(--fmut)}
 .vtitle{font:700 clamp(30px,8.4vw,46px)/1.1 var(--serif);margin:4px 0 0;text-wrap:balance;animation:fade .7s ease-out both}
@@ -354,7 +356,7 @@ body.reading.solo .veil{padding-bottom:0}
 .vtext.long{font-size:clamp(20px,5.4vw,26px)}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.ven{direction:ltr;text-align:left;margin:14px 0 0;font:400 17px/1.55 var(--serif);color:var(--fink)}
+.ven{direction:ltr;text-align:left;margin:16px 0 0;font:400 19px/1.5 var(--serif);color:var(--fink)}html.ts-l .ven{font-size:21px}html.ts-xl .ven{font-size:24px}
 .vsrc{margin-top:12px;font:500 15px/1.5 var(--sans);color:var(--fmut)}
 .vlinks{display:flex;flex-wrap:wrap;gap:0 22px}
 .vlinks button,.vlinks a{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;border-radius:4px;color:var(--fink);font:600 15px/1.5 var(--sans);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
@@ -365,8 +367,9 @@ body.reading.solo .veil{padding-bottom:0}
 /* the controls */
 .vdock{flex:none;width:min(560px,calc(100% - 24px));margin:0 auto calc(12px + env(safe-area-inset-bottom,0px));padding:0 8px;background:var(--paper);color:var(--ink);border-radius:30px;box-shadow:0 18px 44px -16px var(--shadow),0 0 0 1px var(--paper-line)}
 .vdock :focus-visible{outline-color:var(--lapis);outline-offset:-3px}
-.vacts{display:grid;grid-template-columns:1fr 1fr 1.35fr 1fr 1fr;align-items:end;gap:0;padding:8px 0 7px}
-body.solo .vacts{grid-template-columns:repeat(6,1fr)}
+.vacts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) 1.3fr repeat(6,minmax(0,1fr));align-items:end;gap:0;padding:8px 0 7px}
+#vPrev,#vKeep{grid-column:span 3}#vListen{grid-column:7}#vShare,#vNext{grid-column:span 3}
+body.solo .vacts{grid-template-columns:minmax(0,1.28fr) minmax(0,1.06fr) minmax(0,.86fr) minmax(0,1.25fr) minmax(0,1.6fr) minmax(0,1.6fr)}@media (max-width:359px){body.solo .vacts .va{font-size:11.5px;padding-inline:0}}body.solo #vNav>.va{grid-column:auto}
 .va{flex-direction:column;gap:3px;min-height:58px;padding:4px 2px;border:0;border-radius:20px;font:600 14.5px/18px var(--sans);color:var(--ink)}
 .va .vc{display:grid;place-items:center;height:26px}
 .va .vc svg{width:23px;height:23px}
@@ -378,8 +381,8 @@ body.solo .vacts{grid-template-columns:repeat(6,1fr)}
 #vTs{font-variant-numeric:tabular-nums}
 #vScope:empty,#vBack{display:none}
 body.solo #vBack{display:inline-flex}
-body.solo .va{font-size:13.5px}@media (max-width:359px){.va{font-size:13px}body.solo .va{font-size:12.5px}}
-#vBack .vc{font:700 16px/1 var(--sans)}
+body.solo .va{font-size:13px}@media (max-width:359px){.va{font-size:13px}body.solo .va{font-size:12.5px}}
+#vBack .vc{font:700 16px/1 var(--sans)}#vBack .vl{visibility:hidden;width:0}   /* −15 speaks for itself; its name stays for screen readers */
 .va.kept{color:var(--heart)}.va.kept .vc svg{fill:currentColor}
 .va[aria-busy="true"]{opacity:.55}
 body.solo .va.pl.timed .vc::after{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(var(--verm) calc(var(--pr,0)*1%),var(--paper-line) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px))}
@@ -389,9 +392,9 @@ body.solo .va.pl.timed .vc::after{content:"";position:absolute;inset:-5px;border
 @media (max-height:480px) and (min-width:560px){
   .veil{display:grid;grid-template-columns:minmax(0,1fr) 292px;grid-template-rows:auto minmax(0,1fr) auto}
   .vtop{grid-column:1;width:100%}.vbody{grid-column:1;grid-row:2/4;margin-bottom:0}.vinner{margin-top:0;max-width:none}
-  .vmore{grid-column:1;grid-row:3;align-self:end}.vmore span{bottom:8px}
+  .vmore{grid-column:1;grid-row:3;align-self:end}.vmore span{bottom:5px}.veil.overflows .vbody{margin-bottom:36px}
   .vdock{grid-column:2;grid-row:1/4;align-self:end;width:auto;margin:0 0 10px 12px}
-  .vdock .va{min-height:46px}.vdock .va:not(.pl) .vl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.vacts,body.solo .vacts{align-items:center}
+  .vdock .va{min-height:46px}#vKeep .vl,#vBack .vl,#vShare .vl{visibility:hidden;width:0}.va,body.solo .va{font-size:13px}
   .vland{right:auto;width:330px;height:100%;-webkit-mask:linear-gradient(90deg,#000 80%,transparent);mask:linear-gradient(90deg,#000 80%,transparent)}
 }
 /* the cover on short screens: keep the sky whole for the words and let the water be cut instead */
@@ -485,6 +488,7 @@ html.ts-xl .chapter p,html.ts-xl .intro p{font-size:21.5px}
   .intro{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);column-gap:72px}.intro h2{font-size:clamp(40px,3.8vw,60px);grid-row:1/3}
   .today{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);column-gap:72px}.today blockquote{margin-top:0}.td-a{grid-column:2}
   .th-next .land{min-height:clamp(430px,36vw,640px)}
+  .vlinks button,.vlinks a{font-size:17px}
   .vtop{width:min(808px,100%)}.vinner{max-width:760px}.vtext{font-size:clamp(28px,2.1vw,38px)}.vtext.long{font-size:clamp(25px,1.8vw,33px)}
   .vdock{width:460px;margin-inline:auto clamp(24px,3vw,56px);margin-bottom:28px}
   .th-hero{min-height:max(66svh,calc(26.5vw + 270px))}
@@ -579,13 +583,13 @@ html.ts-xl .chapter p,html.ts-xl .intro p{font-size:21.5px}
 
 <div class="veil" id="veil" hidden role="dialog" aria-modal="true" aria-label="קריאת פנינה אחר פנינה">
   <div class="vland" id="vLand" aria-hidden="true"><img id="vPaint" alt=""></div>
-  <div class="vtop"><span class="scope"><span id="vScope"></span><span class="ctr" id="vCtr"></span></span><button id="vImg" aria-label="שיתוף כתמונה"><svg class="i"><use href="#i-img"/></svg></button><button id="vClose" aria-label="סגירה"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="vtop"><span class="scope"><span id="vScope"></span><span class="ctr" id="vCtr"></span></span><button id="vImg" aria-label="שיתוף כתמונה"><svg class="i"><use href="#i-img"/></svg><span>תמונה</span></button><button id="vClose" aria-label="סגירה"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div class="vbody" id="vBody" tabindex="0"><div class="vinner" id="vInner" aria-live="polite"></div></div>
   <div class="vmore" id="vMore" aria-hidden="true"><span><svg class="i"><use href="#i-chev-d"/></svg>הפנינה נמשכת למטה</span></div>
   <div class="vdock" id="vDock"><div class="vacts" id="vNav">
     <button id="vPrev" class="va"><span class="vc"><svg class="i"><use href="#i-chev-r"/></svg></span><span class="vl">הקודמת</span></button>
     <button id="vKeep" class="va"><span class="vc"><svg class="i"><use href="#i-heart"/></svg></span><span class="vl">שמירה</span></button>
-    <button id="vBack" class="va"><span class="vc" dir="ltr" aria-hidden="true">−15</span><span class="vl">אחורה</span><span class="vh">15 שניות</span></button>
+    <button id="vBack" class="va"><span class="vc" dir="ltr" aria-hidden="true">−15</span><span class="vl" aria-hidden="true"> </span><span class="vh">15 שניות אחורה</span></button>
     <button id="vListen" class="va pl"><span class="vc"><svg class="i"><use href="#i-play"/></svg></span><span class="vl" id="vTs">האזנה</span></button>
     <button id="vShare" class="va"><span class="vc"><svg class="i"><use href="#i-share"/></svg></span><span class="vl">שיתוף</span></button>
     <button id="vNext" class="va"><span class="vc"><svg class="i"><use href="#i-chev-l"/></svg></span><span class="vl" id="vNextK">הבאה</span><span class="vh" id="vNextT"></span></button>
@@ -709,7 +713,8 @@ if(MS)[['play',()=>{if(playing)resume()}],['pause',()=>audio.pause()],
 function pState(s){const pl=$('player');pl.classList.toggle('p-loading',s==='loading');pl.classList.toggle('p-err',s==='err');
   if(s==='loading')$('pPlay').setAttribute('aria-busy','true');else $('pPlay').removeAttribute('aria-busy')}
 function markOnAir(){document.querySelectorAll('.pearl.on-air').forEach(a=>a.classList.remove('on-air'));if(playing&&playing.id){const a=$(playing.id);if(a)a.classList.add('on-air')}}
-const say=t=>{$('pTime').textContent=t;if(document.body.classList.contains('solo'))$('vTs').textContent=t};
+const brief=t=>t.replace(/^(\S+) מתוך (\S+)$/,'\u2066$1 / $2\u2069');
+const say=t=>{$('pTime').textContent=t;if(document.body.classList.contains('solo'))$('vTs').textContent=brief(t)};
 // A pearl plays from its first word to its last, then fades out; whoever wants more goes on with the recording.
 const span=p=>p&&p.end?p.end-p.sec:0;
 const timed=()=>!!(playing&&playing.end&&!listen.free);
@@ -817,7 +822,7 @@ function renderMain(){
   const home=mode.kind==='themes';
   $('hero').hidden=$('heroDoors').hidden=!home;document.querySelector('header').hidden=!home;document.querySelector('footer').hidden=inTheme();$('promo').hidden=!FULL||!home;
   document.querySelectorAll('.tabbar [data-mine]').forEach(b=>b.setAttribute('aria-current',mode.kind==='mine'));
-  $('tabBrowse').setAttribute('aria-current',mode.kind==='search'||mode.kind==='tag');
+  $('tabBrowse').setAttribute('aria-current',mode.kind==='search'||mode.kind==='tag'||inTheme());
   $('banner').innerHTML='';
   if(home){
     $('main').innerHTML=(D.length>1?`<nav class="yb" aria-label="הריטריטים">${D.map((Y,i)=>`<button data-chap="${Y.year}" aria-current="${!i}">${Y.year}</button>`).join('')}</nav>`:'')+D.map(Y=>{const c=ch(Y.year),[m,y]=Y.label.split(' ');return `<section class="chapter y${Y.year}" id="ch${Y.year}" aria-labelledby="cht${Y.year}">
@@ -883,6 +888,8 @@ function liveScan(){if(!liveIO)return;liveIO.disconnect();document.querySelector
 function onScroll(){document.body.classList.toggle('at-top',mode.kind==='themes'&&!$('vPearls').hidden&&scrollY<innerHeight*.55);
   const yb=document.querySelector('.yb');if(yb){let c=null;document.querySelectorAll('.chapter').forEach(e=>{if(!c||e.getBoundingClientRect().top<innerHeight*.4)c=e});yb.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',!!c&&c.id==='ch'+b.dataset.chap))
     // it steps aside while the page is read downwards, and returns at the head of a year or on the way back up
+    // and never lies on the name of a landscape
+    const R=yb.getBoundingClientRect(),g=document.createRange(),names=[...document.querySelectorAll('.land .l-t,.ch-open h2')].some(e=>{const q=e.getBoundingClientRect();if(q.bottom<0||q.top>90)return false;g.selectNodeContents(e);return[...(g.getClientRects?g.getClientRects():[])].some(t=>t.left<R.right+6&&t.right>R.left-6&&t.top<72&&t.bottom>4)});yb.classList.toggle('off',names);
     const y=scrollY,d=y-(onScroll.y||0);if(Math.abs(d)>6||!c){onScroll.y=y;const near=c&&Math.abs(c.getBoundingClientRect().top)<260;yb.classList.toggle('away',d>0&&!near&&!yb.contains(document.activeElement))}}
   const h=$('thHero');$('topbar').classList.toggle('on',!!h&&!locks&&!$('vPearls').hidden&&h.getBoundingClientRect().bottom<60)}
 addEventListener('scroll',()=>{cancelAnimationFrame(onScroll.r);onScroll.r=requestAnimationFrame(onScroll)},{passive:true});
@@ -943,11 +950,11 @@ function syncListen(){
   document.querySelectorAll('.pearl .act.lis use').forEach(u=>{const on=run&&u.closest('.pearl').id===playing.id;u.setAttribute('href',on?'#i-pause':'#i-play')});
   const over=live&&ended()&&audio.paused;if(over)$('pTime').textContent='הפנינה הסתיימה';
   $('pBack').textContent=over?'המשך':'15−';$('pBack').setAttribute('aria-label',over?'המשך ההקלטה':'15 שניות אחורה');
-  $('vBack').innerHTML=over?`<span class="vc" aria-hidden="true">${icon('chev-l')}</span><span class="vl">להמשיך</span><span class="vh">את ההקלטה</span>`:'<span class="vc" dir="ltr" aria-hidden="true">−15</span><span class="vl">אחורה</span><span class="vh">15 שניות</span>';
+  $('vBack').innerHTML=over?`<span class="vc" aria-hidden="true">${icon('chev-l')}</span><span class="vl" aria-hidden="true"> </span><span class="vh">להמשיך את ההקלטה</span>`:'<span class="vc" dir="ltr" aria-hidden="true">−15</span><span class="vl" aria-hidden="true"> </span><span class="vh">15 שניות אחורה</span>';
   const p=veilP(),solo=!!(p&&live&&playing.id===p.id),on=solo&&!audio.paused;
   document.body.classList.toggle('solo',solo);if(!p)return;
   $('vListen').classList.toggle('on',on);$('vListen').querySelector('use').setAttribute('href',on?'#i-pause':'#i-play');$('vListen').setAttribute('aria-pressed',on);
-  $('vTs').textContent=solo?(over?'שוב':$('pTime').textContent.replace(/^(\S+) מתוך (\S+)$/,'\u2066$1 / $2\u2069')):`האזנה${p.end?' · '+clock(span(p)):''}`;
+  $('vTs').textContent=solo?(over?'שוב':brief($('pTime').textContent)):`האזנה${p.end?' · '+clock(span(p)):''}`;
   if(on)$('vListen').setAttribute('aria-label','השהיה');else $('vListen').removeAttribute('aria-label');queueMore()}
 /* one landscape per theme; each pearl stands one step further along it (right to left, the way Hebrew walks).
    The picture grows or shrinks so that its mountains begin under the last line of the pearl. */
@@ -955,15 +962,15 @@ function stepLand(p){const v=$('veil'),img=$('vPaint'),c=sceneOf(p.year,p.tn),sr
   if(img.getAttribute('src')!==src){img.style.transition='none';img.src=src;requestAnimationFrame(()=>requestAnimationFrame(()=>img.style.transition=''))}
   const T=ALL.filter(q=>q.year===p.year&&q.tn===p.tn),i=T.findIndex(q=>q.id===p.id),f=T.length>1?i/(T.length-1):.5;
   const W=v.clientWidth,H=v.clientHeight,L=$('vLand'),side=matchMedia('(max-height:480px) and (min-width:560px)').matches;let ih,box,dy=0,vb=0;
-  if(side){box=ih=H;L.style.setProperty('--ph',H+'px')}
+  if(side){box=H;ih=H*1.35;L.style.setProperty('--ph',H+'px')}
   else{const dock=H-$('vDock').getBoundingClientRect().top,top=$('vBody').getBoundingClientRect().top,text=$('vInner').scrollHeight+18+parseFloat(getComputedStyle($('vInner')).marginTop);
     const free=H-top-text;                                     // what the words leave open
-    ih=Math.max(W/2.5*1.12,Math.min(H*.66,free/c.top),(dock+34)/c.top);
+    ih=Math.max(W/2.5*(W>1099?1.02:1.12),Math.min(H*.66,free/c.top),(dock+34)/c.top);
     const seen=Math.max(dock+34,Math.min(ih*c.top,Math.max(free,H*.4)));   // a wide screen sinks the picture rather than cover the words
     dy=Math.max(0,Math.min(ih*.3,ih*c.top-seen));vb=Math.max(0,Math.min(ih*c.top-dy-dock-6,H-top-dock-H*.3));box=ih-dy}
   v.style.setProperty('--vb',Math.round(vb)+'px');L.style.setProperty('--ph',Math.round(box)+'px');L.style.setProperty('--ih',Math.round(ih)+'px');L.style.setProperty('--dy',Math.round(dy)+'px');
   // the figure of the painting stays in sight; every pearl is one step along the path around it
-  const vw=side?330:W,room=Math.max(0,ih*2.5-vw);L.style.setProperty('--px',Math.round(-Math.max(0,Math.min(room,room*c.x/100+(.5-f)*vw*.62)))+'px');bring(L,c.k,true)}
+  const vw=side?330:W,room=Math.max(0,ih*2.5-vw);L.style.setProperty('--px',Math.round(-Math.max(0,Math.min(room,room*c.x/100+(.5-f)*vw*(vw>700?.3:.62))))+'px');bring(L,c.k,true)}
 addEventListener('resize',()=>{const p=veilP();if(p)stepLand(p)});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{const p=veilP();if(p)stepLand(p)},()=>{});
 function readerThemeColor(){const fa=getComputedStyle($('veil')).getPropertyValue('--fa').trim();if(fa)document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute('content',fa))}
