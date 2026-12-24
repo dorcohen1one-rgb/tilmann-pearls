@@ -1,8 +1,8 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wIGenYLtj6lmbIxbUyLGeNhpjDxupXyu9UITmqNS2HI=' 'sha256-upu0EZ0sYPJ1g6TkwX8odxz2D3h6Hu/3FrF1oWwv0jk=' 'sha256-d0R3M+Io8xK+TpxcUy8fZ1n2TcgoCJaXJ0xJxyJpEWc=' 'sha256-/PVelboORV55ImgIiUcLGq2xloMEyng+DydkKEmcfms='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src https://tovana.org.il https://*.tovana.org.il; font-src 'self'; connect-src 'self' https://abacus.jasoncameron.dev; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-iVQP42aPjF4bdOWk0vgNWCHhadsi5IVYJj2j22QfUpo=' 'sha256-upu0EZ0sYPJ1g6TkwX8odxz2D3h6Hu/3FrF1oWwv0jk=' 'sha256-d0R3M+Io8xK+TpxcUy8fZ1n2TcgoCJaXJ0xJxyJpEWc=' 'sha256-/PVelboORV55ImgIiUcLGq2xloMEyng+DydkKEmcfms='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src https://tovana.org.il https://*.tovana.org.il; font-src 'self'; connect-src 'self' https://abacus.jasoncameron.dev; base-uri 'none'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="display-build" content="33c81b27b9">
+<meta name="display-build" content="89c45fee9a">
 <meta name="theme-color" content="#f9dc97" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2a3e55" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="art/cover-tall.webp" as="image" type="image/webp" media="(max-aspect-ratio:689/1000) and (prefers-color-scheme:light)" fetchpriority="high">
@@ -252,6 +252,7 @@ header :focus-visible{outline-color:#12314a;outline-offset:3px;box-shadow:0 0 0 
 .meta a{font-weight:600}
 .kp{width:16px;height:16px;margin-inline-start:8px;color:var(--heart);fill:currentColor}
 .kp:not(.kept){display:none}
+.rd{display:inline-block;vertical-align:.12em;margin-inline-start:4px;font:500 14px/1 var(--sans);color:var(--muted);white-space:nowrap}
 .p-open{position:relative;display:inline;min-height:0;padding:0;border:0;border-radius:4px;background:none;color:inherit;font:inherit;text-align:start;white-space:normal;text-wrap:balance}
 .p-open:active:not(:disabled){transform:none}
 .p-open::after{content:"";position:absolute;inset:-9px -4px}
@@ -830,8 +831,17 @@ function syncKeep(id){const on=kept.has(id);document.querySelectorAll(`[data-kee
 function updateBadge(){const c=document.querySelector('.tabbar .cnt');c.hidden=!kept.size;c.innerHTML=kept.size+'<span class="vh"> פנינים</span>'}
 /* where am I: the path, the subjects (their page, a subject, a search) or the saved */
 function syncTabs(){const i=!$('sheet').hidden||['topic','search'].includes(mode.kind)?1:mode.kind==='mine'?2:0;$('tabbar').style.setProperty('--i',i);[...$('tabbar').querySelectorAll('button')].forEach((b,n)=>b.setAttribute('aria-current',n===i));document.body.classList.toggle('browsing',!$('sheet').hidden)}
-function syncGo(){const p=byId(store.get('pearls-pos',null));$('goOn').innerHTML=`<span>${p?'להמשיך':'להתחיל'}: ${esc((p||TODAY).title)}</span>`+icon('chev-l')}
-function rememberPearl(id){
+function syncGo(){const p=goNext();$('goOn').innerHTML=`<span>${byId(store.get('pearls-pos',null))?'להמשיך':'להתחיל'}: ${esc(p.title)}</span>`+icon('chev-l')}
+/* what was already read, kept in this browser only. A pearl counts once it stayed open for a few seconds or was heard to its end. */
+const readIds=new Set(store.get('pearls-read',[]));
+const seenOf=L=>L.filter(p=>readIds.has(p.id)).length,seenNote=L=>{const n=seenOf(L);return !n?'':n===L.length?' · קראת את כולן':` · קראת ${n}`};
+const RD=' <span class="rd">נקראה</span>';
+function markRead(id){if(readIds.has(id)||!byId(id))return;readIds.add(id);store.set('pearls-read',[...readIds]);syncGo();
+  const a=$(id);if(a&&!a.querySelector('.rd'))a.querySelector('.p-open').insertAdjacentHTML('beforeend',RD);
+  document.querySelectorAll('.land').forEach(l=>{const [y,i]=l.dataset.theme.split('-'),t=D_ALL.find(d=>String(d.year)===y).themes[i-1];l.querySelector('.l-r').textContent=seenNote(t.p)})}
+/* going on: the pearl one stopped at, or, if it was read, the next one that was not */
+function goNext(){const p=byId(store.get('pearls-pos',null));if(!p)return TODAY;if(!readIds.has(p.id))return p;const i=ALL.indexOf(p);return ALL.slice(i+1).concat(ALL.slice(0,i)).find(x=>!readIds.has(x.id))||TODAY}
+function rememberPearl(id){clearTimeout(rememberPearl.t);rememberPearl.t=setTimeout(()=>{const v=veilP();if(v&&v.id===id&&!document.hidden)markRead(id)},5000);
   if(!byId(id)||store.get('pearls-pos',null)===id)return;
   store.set('pearls-pos',id);
 }
@@ -864,7 +874,7 @@ const timed=()=>!!(playing&&playing.end&&!listen.free);
 function progress(){const on=timed(),pr=on?Math.min(100,Math.max(0,(audio.currentTime-playing.sec)/span(playing)*100)):0;
   [$('vListen'),$('player')].forEach(e=>{e.classList.toggle('timed',on);e.style.setProperty('--pr',(listen.done?100:pr).toFixed(1))})}
 function noFade(){clearInterval(noFade.t);try{audio.volume=1}catch(e){}}
-function finish(){listen.done=true;let v=1;clearInterval(noFade.t);noFade.t=setInterval(()=>{v-=.12;if(v>0){try{audio.volume=v}catch(e){}return}const nx=seqNext(1);listen.gap=!!nx;audio.pause();noFade();progress();syncListen();
+function finish(){listen.done=true;if(playing)markRead(playing.id);let v=1;clearInterval(noFade.t);noFade.t=setInterval(()=>{v-=.12;if(v>0){try{audio.volume=v}catch(e){}return}const nx=seqNext(1);listen.gap=!!nx;audio.pause();noFade();progress();syncListen();
   if(nx){clearTimeout(seq.t);seq.t=setTimeout(()=>step(1),900)}},90)}
 /* listening in a row: the pearls of one theme (or of a list), a breath between them. If the reader is open on the
    pearl that is heard, it turns the page too. A pearl chosen by hand outside the row ends the row. */
@@ -943,7 +953,7 @@ function pearlHTML(p,withYear){
   const air=playing&&playing.id===p.id&&!$('player').hidden;
   return `<article class="pearl y${p.year}${air?' on-air':''}" id="${p.id}">
     <div class="rt">${withYear||FULL?`<div class="meta">${withYear?`<span>${esc(hdate(p,true))}</span>`:''}${FULL?`<a href="#talk-${p.tid}-${p.sec}">בשיחה המלאה</a>`:''}</div>`:''}
-    <${H} class="p-title"><button class="p-open" data-stay="${p.id}">${tset(p.title)}</button><svg class="kp${k&&mode.kind!=='mine'?' kept':''}" data-kp="${p.id}" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg></${H}>
+    <${H} class="p-title"><button class="p-open" data-stay="${p.id}">${tset(p.title)}${readIds.has(p.id)?RD:''}</button><svg class="kp${k&&mode.kind!=='mine'?' kept':''}" data-kp="${p.id}" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg></${H}>
     ${p.who==='lila'?'<div class="who">לילה קמחי</div>':''}
     <blockquote data-stay="${p.id}">${mode.kind==='search'?snippet(p,mode.mark||mode.query,isPhone()?72:110):tset(excerpt(p.he,isPhone()?64:110))}</blockquote>
     <div class="en" ${showEn?'':'hidden'}><span class="lbl">במקור, באנגלית</span><q lang="en">${esc(excerpt(p.en,110))}</q></div></div>
@@ -959,7 +969,7 @@ const bank=n=>`<i class="bank b${n%3}" aria-hidden="true"></i>`;
 const CROSS={desert:'gulls',lion:'leaf',dance:'ribbons',cave:'embers',fire:'pine',eagle:'feather',rainbow:'petals',sea:'gulls',flags:'flagrope',home:'leaf',water:'pine',spring:'blossom',storm:'windleaves',lotus:'petals',day:'gulls'};
 const melt=(Y,i)=>{const c=sceneOf(Y.year,i),k=CROSS[c.k];return `<i class="melt f${Y.year}-${i}${k?' m-'+k:''}" aria-hidden="true"><b></b>${k?`<img src="${ART}x-${k}.webp" alt="" loading="lazy" decoding="async">`:''}</i>`};
 const meltTo=c=>`<i class="melt" style="--mc:${c}" aria-hidden="true"><b></b></i>`;
-const landHTML=(Y,i,small=true,lead='')=>{const t=Y.themes[i-1],c=sceneOf(Y.year,i);return `<button class="land f${Y.year}-${i}" data-theme="${themeKey(Y.year,i)}">${paint(c,small,c.x)}${lead?`<span class="l-n">${lead}</span>`:''}<span class="l-t">${tset(t.name)}</span><span class="l-n">${countP(t.p.length)}</span></button>`};
+const landHTML=(Y,i,small=true,lead='')=>{const t=Y.themes[i-1],c=sceneOf(Y.year,i);return `<button class="land f${Y.year}-${i}" data-theme="${themeKey(Y.year,i)}">${paint(c,small,c.x)}${lead?`<span class="l-n">${lead}</span>`:''}<span class="l-t">${tset(t.name)}</span><span class="l-n">${countP(t.p.length)}<span class="l-r">${seenNote(t.p)}</span></span></button>`};
 function renderHeader(){
   $('cvS').textContent=`${ALL.length} קטעים קצרים, לקריאה ולהאזנה`;
   const h=TODAY;
@@ -1343,9 +1353,9 @@ document.addEventListener('click',e=>{
   if('copySaved' in d){copySaved();return}
   if('clear' in d){setMode({kind:'themes'});return}
   if('top' in d){window.scrollTo({top:0,behavior:calm()?'auto':'smooth'});return}
-  if('read' in d){let L=currentList();if(!L.length)L=ALL;const pos=store.get('pearls-pos',null);openReader(L.some(p=>p.id===pos)?pos:L.some(p=>p.id===TODAY.id)?TODAY.id:L[0].id,L);return}
+  if('read' in d){let L=currentList();const p=goNext();if(!L.includes(p))L=ALL;openReader(p.id,L);return}
   if('all' in d){const el=$('main');window.scrollTo({top:el.getBoundingClientRect().top+scrollY,behavior:calm()?'auto':'smooth'});return}
-  if('random' in d){const L=currentList().length?currentList():ALL;openReader(L[Math.floor(Math.random()*L.length)].id,L);return}
+  if('random' in d){const L=currentList().length?currentList():ALL,N=L.filter(p=>!readIds.has(p.id)),R=N.length?N:L;openReader(R[Math.floor(Math.random()*R.length)].id,L);return}
   if(d.topic){const v=!$('veil').hidden;if(v){_closeReader();if(isModal('reader'))try{history.replaceState(null,'','#s-'+d.topic)}catch(e){}if(!$('sheet').hidden)_closeSheet();go();window.scrollTo(0,0)}else openTopic(d.topic,b);return}
   if('unq' in d){$('pearlQuery').value='';liveHits();$('pearlQuery').focus();return}
   if(d.look){look=d.look;store.set('pearls-look',look);applyLook();relight();document.querySelectorAll('[data-look]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.look===look));return}
