@@ -1,8 +1,8 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Pdlbyw40OPXV9nrRuhO35gy/dqbbqfLm9Xa1sNpeXI8=' 'sha256-upu0EZ0sYPJ1g6TkwX8odxz2D3h6Hu/3FrF1oWwv0jk=' 'sha256-d0R3M+Io8xK+TpxcUy8fZ1n2TcgoCJaXJ0xJxyJpEWc=' 'sha256-/PVelboORV55ImgIiUcLGq2xloMEyng+DydkKEmcfms='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src https://tovana.org.il https://*.tovana.org.il; font-src 'self'; connect-src 'self' https://abacus.jasoncameron.dev; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-P6T1e7n0KuZ2x66UOyKDhn9ulof6Ll5eRgvZ0PDKNF0=' 'sha256-upu0EZ0sYPJ1g6TkwX8odxz2D3h6Hu/3FrF1oWwv0jk=' 'sha256-d0R3M+Io8xK+TpxcUy8fZ1n2TcgoCJaXJ0xJxyJpEWc=' 'sha256-/PVelboORV55ImgIiUcLGq2xloMEyng+DydkKEmcfms='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src https://tovana.org.il https://*.tovana.org.il; font-src 'self'; connect-src 'self' https://abacus.jasoncameron.dev; base-uri 'none'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="display-build" content="fe0aa0121f">
+<meta name="display-build" content="61e31b08dc">
 <meta name="theme-color" content="#f9dc97" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2a3e55" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="art/cover-tall.webp" as="image" type="image/webp" media="(max-aspect-ratio:689/1000) and (prefers-color-scheme:light)" fetchpriority="high">
@@ -420,6 +420,8 @@ body.reading.solo .veil{padding-bottom:0}
 .vtop button{min-width:46px;padding:0;border:0;color:var(--fink)}
 .vtop button:focus-visible{outline-offset:-5px}
 .vtop button svg{width:23px;height:23px}
+.vtop #vSize{font:600 17px/1 var(--sans)}#vSize b{font-size:25px;font-weight:600}#vSize span{display:inline-flex;align-items:baseline;gap:1px}
+@media (max-width:380px){.vtop #vScope{display:none}}
 .vtop #vImg{gap:6px;padding:0 10px;font:600 14.5px/1 var(--sans)}
 .veil{touch-action:pan-y pinch-zoom}.vbody{overflow-x:hidden;flex:1;min-height:0;margin-bottom:var(--vb,0px);overflow-y:auto;overscroll-behavior:contain;padding:0 max(24px,env(safe-area-inset-right,0px)) 0 max(24px,env(safe-area-inset-left,0px))}
 .veil.has-more .vbody,.veil.cut .vbody{-webkit-mask:linear-gradient(#000 calc(100% - 14px),transparent);mask:linear-gradient(#000 calc(100% - 14px),transparent)}
@@ -673,7 +675,7 @@ html.ts-xl .chapter p,html.ts-xl .intro p{font-size:21.5px}
 
 <div class="veil" id="veil" hidden role="dialog" aria-modal="true" aria-label="קריאת פנינה אחר פנינה">
   <div class="vland" id="vLand" aria-hidden="true"><img id="vPaint" alt=""></div>
-  <div class="vtop"><span class="scope"><span id="vScope"></span><span class="ctr" id="vCtr"></span></span><button id="vImg" aria-label="שיתוף כתמונה"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><span>תמונה</span></button><button id="vClose" aria-label="סגירה"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="vtop"><span class="scope"><span id="vScope"></span><span class="ctr" id="vCtr"></span></span><button id="vSize" data-size><span aria-hidden="true">א<b>א</b></span></button><button id="vImg" aria-label="שיתוף כתמונה"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><span>תמונה</span></button><button id="vClose" aria-label="סגירה"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <div class="vbody" id="vBody" tabindex="0"><div class="vinner" id="vInner" aria-live="polite"></div></div>
   <div class="vmore" id="vMore" aria-hidden="true"><span><svg class="i" aria-hidden="true"><use href="#i-chev-d"/></svg>הפנינה נמשכת למטה</span></div>
   <div class="vdock" id="vDock"><div class="vacts" id="vNav">
@@ -788,8 +790,8 @@ function applyArt(){const n=isNight()?'-n':'',p=document.querySelector('header .
 function scrollArt(){const n=isNight()?'-n':'',r=document.documentElement.style;for(const k of 'abc')r.setProperty('--bk-'+k,`url(${ART}bank-${k}${n}.webp)`);r.setProperty('--xf',n?'brightness(.62) saturate(.85)':'none');r.setProperty('--bk-m',`url(${ART}melt.webp)`);
   const f=$('cvF'),src=`${ART}cover-${matchMedia('(min-aspect-ratio:69/100)').matches?'wide':'tall'}-f${n}.webp`;if(f.getAttribute('src')===src||calm())return;f.hidden=true;const im=new Image();im.src=src;im.decode().then(()=>{f.src=src;f.hidden=false}).catch(()=>{})}
 applyLook();
-let tsize=store.get('tsize','m');
-const applyTs=()=>{const r=document.documentElement;r.classList.toggle('ts-l',tsize==='l');r.classList.toggle('ts-xl',tsize==='xl')};applyTs();
+const TSN={m:'רגיל',l:'גדול',xl:'גדול מאוד'};let tsize=store.get('tsize','m');if(!TSN[tsize])tsize='m';
+const applyTs=()=>{const r=document.documentElement;r.classList.toggle('ts-l',tsize==='l');r.classList.toggle('ts-xl',tsize==='xl');$('vSize').setAttribute('aria-label','גודל אותיות: '+TSN[tsize]);document.querySelectorAll('[data-ts]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.ts===tsize))};applyTs();
 const isPhone=()=>matchMedia('(max-width:720px)').matches;
 // The "where am I" strip serves every width below the magazine spread (phones and tablets alike).
 
@@ -1314,7 +1316,8 @@ document.addEventListener('click',e=>{
   if(d.topic){const v=!$('veil').hidden;if(v){_closeReader();if(isModal('reader'))try{history.replaceState(null,'','#s-'+d.topic)}catch(e){}if(!$('sheet').hidden)_closeSheet();go();window.scrollTo(0,0)}else openTopic(d.topic,b);return}
   if('unq' in d){$('pearlQuery').value='';liveHits();$('pearlQuery').focus();return}
   if(d.look){look=d.look;store.set('pearls-look',look);applyLook();relight();document.querySelectorAll('[data-look]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.look===look));return}
-  if(d.ts){tsize=d.ts;store.set('tsize',tsize);applyTs();document.querySelectorAll('[data-ts]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.ts===tsize));return}
+  if(d.ts){tsize=d.ts;store.set('tsize',tsize);applyTs();return}
+  if('size' in d){tsize={m:'l',l:'xl',xl:'m'}[tsize];store.set('tsize',tsize);applyTs();stepLand(veilP());queueMore();return}
   if(d.lang){showEn=d.lang==='both';store.set('pearls-en',showEn);document.querySelectorAll('.en').forEach(x=>x.hidden=!showEn);
     document.querySelectorAll('[data-lang]').forEach(x=>x.setAttribute('aria-pressed',(x.dataset.lang==='both')===showEn));return}
   if(d.theme){openTheme(d.theme,b);return}
