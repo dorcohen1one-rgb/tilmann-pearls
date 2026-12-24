@@ -1,8 +1,8 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-q2XNtcbZ3KMoIPEAwX/S3zT08GrowAHBRxmhPNytQfI=' 'sha256-upu0EZ0sYPJ1g6TkwX8odxz2D3h6Hu/3FrF1oWwv0jk=' 'sha256-d0R3M+Io8xK+TpxcUy8fZ1n2TcgoCJaXJ0xJxyJpEWc=' 'sha256-/PVelboORV55ImgIiUcLGq2xloMEyng+DydkKEmcfms='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src https://tovana.org.il https://*.tovana.org.il; font-src 'self'; connect-src 'self' https://abacus.jasoncameron.dev; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-H6uWqFxsQQoVS7yI/GJdk2Ba9j6iCO9imq4+ZssgUWI=' 'sha256-upu0EZ0sYPJ1g6TkwX8odxz2D3h6Hu/3FrF1oWwv0jk=' 'sha256-d0R3M+Io8xK+TpxcUy8fZ1n2TcgoCJaXJ0xJxyJpEWc=' 'sha256-/PVelboORV55ImgIiUcLGq2xloMEyng+DydkKEmcfms='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src https://tovana.org.il https://*.tovana.org.il; font-src 'self'; connect-src 'self' https://abacus.jasoncameron.dev; base-uri 'none'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="display-build" content="2457ba5c63">
+<meta name="display-build" content="adc3434a6c">
 <meta name="theme-color" content="#f9dc97" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2a3e55" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="art/cover-tall.webp" as="image" type="image/webp" media="(max-aspect-ratio:689/1000) and (prefers-color-scheme:light)" fetchpriority="high">
@@ -802,7 +802,7 @@ function lock(){if(locks++===0){BG().forEach(e=>e&&(e.inert=true));savedY=scroll
 let restoreScrollUntil=0;
 function unlock(){if(locks===0)return;if(--locks===0){BG().forEach(e=>e&&(e.inert=false));const b=document.body.style;b.position=b.top=b.left=b.right=b.width='';restoreScrollUntil=performance.now()+500;window.scrollTo(0,savedY)}}
 /* ---------- toast / share ---------- */
-function toast(t){const el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2200)}
+function toast(t,ms=2200){const el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,ms)}
 function copyText(text,okMsg){const ok=()=>toast(okMsg||'הועתק');
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,()=>fallbackCopy(text,ok))}else fallbackCopy(text,ok)}
 function fallbackCopy(text,ok){const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();
@@ -884,7 +884,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   const p=veilP();if(!p)return;if(b.getAttribute('aria-pressed')==='true'){endSeq();return}
   const [g0,g1]=vGroup(),L=vList.slice(g0,g1).filter(x=>x.end);if(playing&&playing.id===p.id&&!audio.paused){seq.ids=L.map(x=>x.id);syncListen()}else startSeq(L,p.id)});
 const ended=()=>listen.done&&!listen.free;
-function resume(){if(listen.gap&&seqNext(1)){step(1);return}if(ended()){listen(playing);return}audio.play().catch(()=>{})}
+function resume(){if(listen.gap&&seqNext(1)){step(1);return}if(ended()){listen(playing);return}if(audio.error){reload();return}audio.play().catch(()=>{})}
 function goOn(){noFade();listen.free=true;listen.done=false;progress();audio.play().catch(()=>{});syncListen()}
 const back15=()=>{if(ended()){goOn();return}try{audio.currentTime=Math.max(0,audio.currentTime-15)}catch(e){}};
 function listen(p){
@@ -895,26 +895,33 @@ function listen(p){
   document.body.classList.add('playing');markOnAir();msMeta(p);
   syncListen();
   const start=p.sec||0;const base=p.url.split('#')[0];const tok=++listen.tok;listen.at=start;listen.tries=0;listen.free=!p.end;listen.done=false;noFade();progress();
-  if(audio.dataset.src!==base){audio.src=base;audio.dataset.src=base}
+  listen.lost=0;if(audio.dataset.src!==base||audio.error){audio.src=base;audio.dataset.src=base}
   pState(audio.readyState>=3?'':'loading');
   if(audio.readyState>=1){try{audio.currentTime=start}catch(e){}}
   else audio.onloadedmetadata=()=>{if(tok===listen.tok){try{audio.currentTime=start}catch(e){}}};
-  const pr=audio.play();if(pr&&pr.catch)pr.catch(()=>{if(tok!==listen.tok)return;setPP(false);pState('');say('לחצו ▶ לנגינה')});
+  const pr=audio.play();if(pr&&pr.catch)pr.catch(()=>{if(tok!==listen.tok||audio.error||listen.lost)return;setPP(false);pState('');say('לחצו ▶ לנגינה')});
 }
 function setPP(on){$('pPlay').innerHTML=icon(on?'pause':'play');$('pPlay').setAttribute('aria-label',on?'השהיה':'נגינה')}
 audio.addEventListener('play',()=>{setPP(true);msState('playing');syncListen()});audio.addEventListener('pause',()=>{setPP(false);msState('paused');if(!audio.error)pState('');syncListen()});
 audio.addEventListener('waiting',()=>{if(playing)pState('loading')});
 audio.addEventListener('playing',()=>pState(''));
-audio.addEventListener('timeupdate',()=>{if(!playing)return;if(!audio.error&&!audio.seeking&&audio.readyState>=3&&(!listen.tries||audio.currentTime>listen.at+1)){listen.at=audio.currentTime;listen.tries=0}const s=Math.floor(audio.currentTime);
+audio.addEventListener('timeupdate',()=>{if(!playing||listen.lost)return;if(!audio.error&&!audio.seeking&&audio.readyState>=3&&(!listen.tries||audio.currentTime>listen.at+1)){listen.at=audio.currentTime;listen.tries=0}const s=Math.floor(audio.currentTime);
   if(ended()){return}
   progress();const at=clock(playing.id?Math.max(0,s-playing.sec):s);say(timed()?`${at} מתוך ${clock(span(playing))}`:at);
   if(timed()&&!audio.seeking&&audio.currentTime>=playing.end)finish()});
 /* Chrome now and then fails to decode right after a jump into the middle of an mp3. The file is fine: reload it and
    land a fraction earlier. Up to 4 quiet retries before telling the listener. */
-function recover(){const tok=listen.tok,at=Math.max(0,listen.at-.37*++listen.tries);pState('loading');
+function recover(){load(Math.max(0,listen.at-.37*++listen.tries))}
+/* No signal: say so, remember the place, and go on from it - by itself if the signal is back within two minutes
+   (later a voice starting on its own would startle), otherwise at the next touch. */
+function reload(){listen.tries=0;listen.lost=0;say('טוען…');load(listen.at)}
+function lost(){const off=navigator.onLine===false;if(!listen.lost){listen.lost=Date.now();toast(off?'אין רשת כרגע. אפשר להמשיך לקרוא, וההאזנה תחכה באותו מקום':'ההקלטה לא נטענה. אפשר לנסות שוב בעוד רגע',5000)}
+  pState('err');setPP(false);say(off?'אין רשת':'לא נטען')}
+addEventListener('online',()=>{if(playing&&listen.lost&&audio.error&&Date.now()-listen.lost<12e4)reload()});
+function load(at){const tok=listen.tok;pState('loading');
   audio.onloadedmetadata=()=>{if(tok===listen.tok){try{audio.currentTime=at}catch(e){}}};
   audio.load();const pr=audio.play();if(pr&&pr.catch)pr.catch(()=>{})}
-audio.addEventListener('error',()=>{if(playing&&audio.error&&audio.error.code!==4&&listen.tries<4){recover();return}if(playing){pState('err');say('אי אפשר לנגן כאן');}});
+audio.addEventListener('error',()=>{if(playing&&audio.error&&audio.error.code!==4&&listen.tries<4){recover();return}if(playing){audio.pause();lost();syncListen()}});
 $('pPlay').onclick=()=>audio.paused?resume():audio.pause();
 $('pBack').onclick=back15;
 $('pNext').onclick=()=>step(1);
