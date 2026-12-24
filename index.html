@@ -1,8 +1,8 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-n0GZqThlq5PkOhxUwB9AyWmUH6hGZR3iC0vpUlO9C8A=' 'sha256-upu0EZ0sYPJ1g6TkwX8odxz2D3h6Hu/3FrF1oWwv0jk=' 'sha256-d0R3M+Io8xK+TpxcUy8fZ1n2TcgoCJaXJ0xJxyJpEWc=' 'sha256-/PVelboORV55ImgIiUcLGq2xloMEyng+DydkKEmcfms='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src https://tovana.org.il https://*.tovana.org.il; font-src 'self'; connect-src 'self' https://abacus.jasoncameron.dev; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-mWJm2BlvJLmK2Mo08RBlI+DX7DYnfggnp259a2nHE/g=' 'sha256-upu0EZ0sYPJ1g6TkwX8odxz2D3h6Hu/3FrF1oWwv0jk=' 'sha256-d0R3M+Io8xK+TpxcUy8fZ1n2TcgoCJaXJ0xJxyJpEWc=' 'sha256-/PVelboORV55ImgIiUcLGq2xloMEyng+DydkKEmcfms='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src https://tovana.org.il https://*.tovana.org.il; font-src 'self'; connect-src 'self' https://abacus.jasoncameron.dev; base-uri 'none'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="display-build" content="935af93513">
+<meta name="display-build" content="23537a8042">
 <meta name="theme-color" content="#f9dc97" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2a3e55" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="art/cover-tall.webp" as="image" type="image/webp" media="(max-aspect-ratio:689/1000) and (prefers-color-scheme:light)" fetchpriority="high">
@@ -433,6 +433,7 @@ body.reading.solo .veil{padding-bottom:0}
 @keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .ven{margin:16px 0 0;font:400 19px/1.5 var(--serif);color:var(--fink)}.ven p{margin:0;direction:ltr;text-align:left}.ven a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font:600 15px/1.5 var(--sans);text-underline-offset:4px}html.ts-l .ven{font-size:21px}html.ts-xl .ven{font-size:24px}
 .vsrc{margin-top:12px;font:500 15px/1.5 var(--sans);color:var(--fmut)}
+.whois{display:inline-flex;align-items:center;min-height:44px;margin:-12px 6px -12px 0;padding:0 4px;border:0;border-radius:4px;background:none;color:inherit;font:600 15px/1.5 var(--sans);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}#whoT{margin:8px 0 4px;max-width:34em;color:var(--fink);font:400 17px/1.5 var(--sans)}
 .vlinks{display:flex;flex-wrap:wrap;gap:0 18px}@media (max-width:480px){.vlinks{gap:0 15px;margin-inline-end:-8px}}
 .vlinks button,.vlinks a{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;border-radius:4px;color:var(--fink);font:600 15px/1.5 var(--sans);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .vmore{height:0;opacity:0;pointer-events:none;transition:opacity .3s var(--ease)}
@@ -578,7 +579,7 @@ html.ts-xl .chapter p,html.ts-xl .intro p{font-size:21.5px}
 .door-all{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin:0 0 var(--space-l);border-radius:18px;background:var(--raise);font:600 16px/1.3 var(--sans);color:var(--ink);text-decoration:none}
 @media (forced-colors:active){.land,.vdock,.tabbar,.tabbar button[aria-current="true"],.va.pl .vc{border:1px solid ButtonText}}
 @media print{
-  .tabbar,.go-on,.yb,.player,.topbar,.toast,.acts,.td-a,.vdock,.vtop,.vmore,.f-links,.vlinks,.paint,.vland{display:none!important}
+  .tabbar,.go-on,.yb,.player,.topbar,.toast,.acts,.td-a,.vdock,.vtop,.vmore,.f-links,.vlinks,.whois,.paint,.vland{display:none!important}
   body.reading{position:static!important}body.reading .wrap{display:none}
   header,.today,.land,.th-hero,.th-list,.veil{background:none!important;color:#000!important;min-height:0}.today *,.land *,.th-hero *,.veil *{color:#000!important}
   .veil{position:static;height:auto}.vbody{overflow:visible}.vtext,.vtitle{animation:none}.pearl,.land{break-inside:avoid}
@@ -1192,7 +1193,7 @@ function showReader(){
   yearOf($('veil'),p.year);setField($('veil'),p);
   $('vInner').innerHTML=`<div class="vtheme">${tset(p.theme)}</div>
     <h2 class="vtitle">${tset(p.title)}</h2>${p.who==='lila'?'<div class="vwho">לילה קמחי</div>':''}<p class="vtext${p.he.length>230?' long':''}">${tset(p.he)}</p><div class="ven"${enHere()?'':' hidden'}><p lang="en" dir="ltr">${esc(p.en)}</p><a href="${esc(p.url)}" target="_blank" rel="noopener">להקלטה המלאה באתר תובנה</a></div>
-    <div class="vsrc">${who(p)} · ${esc(hdate(p,true))}<div class="vlinks">${p.end&&vGroup()[1]-vGroup()[0]>1?`<button data-vseq="${p.id}" aria-pressed="false">האזנה ברצף</button>`:''}${(t=>t?`<button data-topic="${t.k}">עוד: ${esc(t.name)}</button>`:'')(topicsOf(p).find(t=>t!==mode.t))}<button data-ven aria-expanded="${enHere()}">${enHere()?'להסתיר אנגלית':'באנגלית'}</button></div></div>`;
+    <div class="vsrc">${who(p)} · ${esc(hdate(p,true))}${go.guest&&p.who!=='lila'?` <button class="whois" data-whois aria-expanded="false" aria-controls="whoT">מי זה?</button><p id="whoT" hidden>מורה למדיטציה מהמסורת הטיבטית, ולפני כן רופא ומטפל. זה קטע קצר משיעור שלו בישראל, בתרגום לעברית. יש כאן ${ALL.length} כאלה, לקריאה ולהאזנה.</p>`:''}<div class="vlinks">${p.end&&vGroup()[1]-vGroup()[0]>1?`<button data-vseq="${p.id}" aria-pressed="false">האזנה ברצף</button>`:''}${(t=>t?`<button data-topic="${t.k}">עוד: ${esc(t.name)}</button>`:'')(topicsOf(p).find(t=>t!==mode.t))}<button data-ven aria-expanded="${enHere()}">${enHere()?'להסתיר אנגלית':'באנגלית'}</button></div></div>`;
   $('vBody').scrollTop=0;stepLand(p);updateMore();queueMore();
   const on=kept.has(p.id);$('vKeep').classList.toggle('kept',on);$('vKeep').setAttribute('aria-pressed',on);$('vKeep').lastChild.textContent=on?'נשמרה':'שמירה';
   const n=vList[vIdx+1],nt=n&&vIdx+1===g1&&g1<vList.length;
@@ -1299,6 +1300,7 @@ document.addEventListener('click',e=>{
   if(d.listen){const q=byId(d.listen);if(playing&&playing.id===q.id&&!$('player').hidden&&!audio.error){audio.paused?resume():audio.pause()}else listen(q);return}
   if('ven' in d){const on=!enHere();vEn=on;if(!on&&showEn){showEn=false;store.set('pearls-en',false);document.querySelectorAll('.en').forEach(x=>x.hidden=true)}const v=$('vInner').querySelector('.ven');v.hidden=!on;b.textContent=on?'להסתיר אנגלית':'באנגלית';b.setAttribute('aria-expanded',on);stepLand(veilP());if(on)v.scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'});queueMore();return}
   if(d.hit){$('pearlQuery').blur();openReader(d.hit,searchPearls($('pearlQuery').value),true);return}
+  if('whois' in d){const t=$('whoT'),on=t.hidden;t.hidden=!on;b.setAttribute('aria-expanded',on);stepLand(veilP());queueMore();return}
   if('mine' in d){if(mode.kind==='mine'&&$('sheet').hidden)toTop();else openPage('#mine');return}
   if('path' in d){if(!$('sheet').hidden){if(mode.kind==='themes')closeSheet();else afterSheet(goHome)}else if(mode.kind==='themes'&&$('vTalks').hidden)toTop();else goHome();return}
   if('copySaved' in d){copySaved();return}
@@ -1384,6 +1386,7 @@ function go(){
   if(tp||sq){if(tp?mode.t!==tp:mode.query!==sq){mode=tp?{kind:'topic',t:tp}:{kind:'search',query:sq};renderMain();window.scrollTo(0,0)}first=false;return}
   m=h.match(/^#y(\d{4})(?:-(\d+))?$/);const p=m&&m[2]&&byId(`y${m[1]}-${m[2]}`);
   if(p){if(!(inTheme()&&mode.year===p.year&&mode.tn===p.tn)){mode={kind:'theme',year:p.year,tn:p.tn};renderMain()}
+    if(first&&!store.get('pearls-pos',null))go.guest=true;   // someone was sent a pearl and has never been here: the reader offers to say who is speaking
     if($('veil').hidden)$(p.id).scrollIntoView({block:'center'});openReader(p.id,ALL);first=false;return}
   const was=mode.kind;if(was!=='themes'||!$('main').children.length){mode={kind:'themes'};renderMain()}
   if(m&&$('ch'+m[1])){const el=$('ch'+m[1]);window.scrollTo({top:el.getBoundingClientRect().top+scrollY})}
