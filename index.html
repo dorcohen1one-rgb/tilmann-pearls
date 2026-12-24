@@ -1,8 +1,8 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9kstrjzPoxypECQboBx/NlEm9t9qvN19iooql6Blc2A=' 'sha256-upu0EZ0sYPJ1g6TkwX8odxz2D3h6Hu/3FrF1oWwv0jk=' 'sha256-d0R3M+Io8xK+TpxcUy8fZ1n2TcgoCJaXJ0xJxyJpEWc=' 'sha256-/PVelboORV55ImgIiUcLGq2xloMEyng+DydkKEmcfms='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src https://tovana.org.il https://*.tovana.org.il; font-src 'self'; connect-src 'self' https://abacus.jasoncameron.dev; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-n0GZqThlq5PkOhxUwB9AyWmUH6hGZR3iC0vpUlO9C8A=' 'sha256-upu0EZ0sYPJ1g6TkwX8odxz2D3h6Hu/3FrF1oWwv0jk=' 'sha256-d0R3M+Io8xK+TpxcUy8fZ1n2TcgoCJaXJ0xJxyJpEWc=' 'sha256-/PVelboORV55ImgIiUcLGq2xloMEyng+DydkKEmcfms='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src https://tovana.org.il https://*.tovana.org.il; font-src 'self'; connect-src 'self' https://abacus.jasoncameron.dev; base-uri 'none'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="display-build" content="948721ece5">
+<meta name="display-build" content="935af93513">
 <meta name="theme-color" content="#f9dc97" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2a3e55" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="art/cover-tall.webp" as="image" type="image/webp" media="(max-aspect-ratio:689/1000) and (prefers-color-scheme:light)" fetchpriority="high">
@@ -297,58 +297,64 @@ footer .f-links a,footer .f-links button{color:#fbfaf0;border-color:rgba(255,255
 .topbar.on{transform:none}
 #tbName{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #tbYear{margin-inline-start:auto;font:600 15px/1.6 var(--sans);color:var(--muted);white-space:nowrap}
-.tabbar{position:fixed;z-index:30;left:50%;translate:-50% 0;bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(430px,calc(100% - 24px));display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:5px;background:var(--paper);border-radius:999px;box-shadow:0 14px 34px -12px var(--shadow),0 0 0 1px var(--paper-line)}
-.tabbar button{border:0;min-height:50px;padding:0 6px;gap:7px;font:600 15.5px/18px var(--sans);white-space:nowrap}
-.tabbar button svg{width:21px;height:21px}
-.tabbar button[aria-current="true"]{background:var(--ink);color:var(--paper)}
-.tabbar button{transition:background-color .5s var(--ease),color .5s var(--ease)}
-body.at-top .tabbar [data-read]{background:var(--verm);color:var(--verm-ink)}
-@media (hover:hover){.tabbar button:not([aria-current="true"]):hover{background:var(--raise)}}
-.tabbar :focus-visible{outline-offset:-3px}
+/* three places and one pearl: it rolls to the place one is in */
+.tabbar{--w:calc((100% - 12px)/3);position:fixed;z-index:30;left:50%;translate:-50% 0;bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(400px,calc(100% - 24px));display:grid;grid-template-columns:repeat(3,1fr);padding:0 6px;background:#12314a;color:#fffdf6;border-radius:32px;box-shadow:0 14px 34px -12px var(--shadow),0 0 0 1px rgba(255,253,246,.2)}
+.tabbar button{position:relative;z-index:1;flex-direction:column;border:0;border-radius:26px;height:64px;min-height:64px;padding:5px 4px 0;gap:4px;justify-content:flex-start;background:none;color:inherit;font:600 14.5px/18px var(--sans);white-space:nowrap}
+.tabbar button svg{box-sizing:content-box;width:22px;height:22px;padding:6px;transition:color .3s var(--ease)}
+.tabbar button[aria-current="true"] svg{color:#12314a}
+.tabbar .prl{position:absolute;z-index:0;top:4px;right:calc(6px + var(--w)*(var(--i,0) + .5) - 18px);width:36px;height:36px;border-radius:50%;transition:right .55s cubic-bezier(.3,1.25,.5,1)}
+.prl::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0 12%,rgba(255,255,255,0) 40%),radial-gradient(circle at 70% 78%,#f8c9cf,rgba(248,201,207,0) 55%),radial-gradient(circle at 26% 80%,#bfe3ea,rgba(191,227,234,0) 55%),#fbf3e2;box-shadow:inset -3px -4px 7px rgba(120,90,120,.3),0 2px 8px rgba(0,0,0,.35);animation:none}
+.tabbar .cnt{position:absolute;top:2px;left:calc(50% - 36px);min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#c23a22;color:#fff;font:700 13px/20px var(--sans);text-align:center}
+@media (hover:hover){.tabbar button:not([aria-current="true"]):hover{background:rgba(255,253,246,.1)}}
+.tabbar :focus-visible{outline-color:#fffdf6;outline-offset:-4px}
+/* one tap into a pearl, from the cover: today's, or where one stopped */
+.go-on{position:fixed;z-index:29;left:50%;translate:-50% 0;bottom:calc(86px + env(safe-area-inset-bottom,0px));max-width:min(400px,calc(100% - 24px));min-height:50px;padding:0 20px 0 22px;gap:9px;border:0;border-radius:25px;background:var(--verm);color:var(--verm-ink);font:600 16.5px/1.25 var(--sans);box-shadow:0 12px 28px -12px var(--shadow);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .3s,transform .4s var(--ease),visibility 0s .3s}
+.go-on span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.go-on svg{flex:none}
+body.at-top:not(.playing):not(.reading):not(.browsing) .go-on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 body.has-tabbar .wrap{--wp:calc(var(--bar-h) + 12px + env(safe-area-inset-bottom,0px))}
 /* ---------- topics sheet ---------- */
 .scrim{position:fixed;inset:0;z-index:56;background:var(--scrim)}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:57;background:var(--ground);border-radius:28px 28px 0 0;max-height:86vh;max-height:86dvh;overflow-y:auto;overscroll-behavior:contain;
-  padding:0 max(20px,env(safe-area-inset-right,0px)) calc(22px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));animation:up .25s ease-out}
+.sheet{position:fixed;inset:0;z-index:57;background:var(--fa);color:var(--fink);overflow-y:auto;overscroll-behavior:contain;--sp:max(24px,var(--gut),env(safe-area-inset-right,0px));padding:0 var(--sp);animation:up .3s var(--ease)}
+.sheet.finding{background:var(--ground);color:var(--ink);padding-bottom:calc(var(--bar-h) + 24px + env(safe-area-inset-bottom,0px))}
+body.browsing:not(.reading) .tabbar{z-index:58}body.browsing .player{visibility:hidden}body.browsing .tabbar{border-radius:32px!important}
 @keyframes up{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
 @keyframes pop{from{transform:translateY(10px);opacity:0}}
-.sheet-head{position:sticky;top:0;z-index:2;background:var(--ground);display:flex;align-items:center;justify-content:space-between;padding:14px 0 8px;font:700 var(--step-2)/1.3 var(--serif)}
-.sheet-head button{min-width:44px;padding:0 10px;border-color:var(--line)}
+.sheet-head{padding:calc(16px + env(safe-area-inset-top,0px)) 0 12px}.sheet-head h2{margin:10px 0 0;font:700 clamp(38px,10.4vw,68px)/1.05 var(--serif)}.sheet .th-back{color:inherit}
 .sheet{outline:0}
-@media (max-width:720px){.sheet{top:calc(8px + env(safe-area-inset-top,0px));max-height:none}}
 body.reading .sheet,body.reading .scrim{visibility:hidden}
-.sheet-head{flex-wrap:wrap;row-gap:8px;padding-bottom:12px}
-.pearl-search{position:relative;flex:1 0 100%;display:flex}
+.pearl-search{position:sticky;top:calc(10px + env(safe-area-inset-top,0px));z-index:3;display:flex;max-width:620px}
 .pearl-search input{width:100%;min-width:0;height:58px;padding:0 54px;border:2px solid var(--ink);border-radius:999px;background:var(--sheet);color:var(--ink);font:400 18px/1.3 var(--sans);-webkit-appearance:none;appearance:none}
 .pearl-search input::placeholder{color:var(--muted);opacity:1}.pearl-search input::-webkit-search-cancel-button{display:none}
 .pearl-search input:focus-visible{outline-offset:1px}
-.sheet-head .pearl-search button{position:absolute;top:7px;width:44px;height:44px;padding:0;border:0;border-radius:50%}
+.pearl-search button{color:var(--ink);background:none;position:absolute;top:7px;width:44px;height:44px;padding:0;border:0;border-radius:50%}
 .pearl-search [type=submit]{inset-inline-start:7px}.pearl-search [data-unq]{inset-inline-end:7px}
 .sheet.finding .browse{display:none}.sheet.finding.nothing .browse{display:block;margin-top:14px}
-.tps{display:grid;gap:12px;margin-top:4px}
-.tp{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;padding:18px 16px clamp(112px,31vw,150px);background:var(--fa);color:var(--fink)}
-.tp .paint{z-index:-1;top:auto;height:clamp(140px,40vw,190px)}.tp .paint img{-webkit-mask:linear-gradient(transparent,#000 30%);mask:linear-gradient(transparent,#000 30%)}
-.tp h3{margin:0 4px 12px;font:700 27px/1.15 var(--serif)}
-.tp-l{display:flex;flex-wrap:wrap;gap:8px}
-.tp-l button{min-height:46px;padding:0 15px;border:0;background:#fffdf6;color:#12314a;font:600 16.5px/1.2 var(--sans);box-shadow:0 1px 0 rgba(10,36,56,.16)}
-.tp-l button[aria-pressed="true"]{background:#12314a;color:#fffdf6}
+/* the names of the subjects are written in the sky; one landscape turns into the next, as on the path */
+.tps{margin:18px calc(-1*var(--sp)) 0}.browse>.melt{margin-inline:calc(-1*var(--sp))}
+.tp{--ph:clamp(168px,46vw,46vh);position:relative;isolation:isolate;overflow:hidden;padding:26px var(--sp) calc(var(--ph)*.86);background:var(--fa);color:var(--fink)}
+.tp:first-child{padding-top:6px}.melt+.tp{padding-top:52px}
+.tp .paint{z-index:-1;top:auto;bottom:0;height:var(--ph)}.tp .paint img{-webkit-mask:linear-gradient(transparent,#000 34%);mask:linear-gradient(transparent,#000 34%)}
+.tp h3{margin:0 0 4px;font:600 17px/1.4 var(--sans);color:var(--fmut)}
+.tp-l{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+.tp-l button{justify-content:space-between;gap:8px;min-height:56px;padding:6px 0;border:0;border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent);border-radius:0;background:none;color:inherit;font:700 21px/1.15 var(--serif);text-align:start;white-space:normal}
+.tp-l button small{font:500 15px/1 var(--sans);color:var(--fmut)}
+.tp-l button[aria-pressed="true"]{text-decoration:underline;text-underline-offset:5px}
+@media (hover:hover){.tp-l button:hover{border-bottom-color:currentColor}}
 .tp :focus-visible{outline-color:var(--fink)}
+.browse-end{position:relative;margin:0 calc(-1*var(--sp));padding:34px var(--sp) calc(var(--bar-h) + 30px + env(safe-area-inset-bottom,0px));background:var(--ground);color:var(--ink)}.browse-end>*{max-width:620px}
+.browse-end .rnd{min-height:58px;padding:0 24px;border:0;border-radius:29px;background:var(--verm);color:var(--verm-ink);font:600 17.5px/1.2 var(--sans)}
 .sheet .browse-extra{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
-.sheet h3.sh-r{margin:34px 0 10px;font:700 27px/1.2 var(--serif)}
 .ys{margin-bottom:14px}.ys button{padding:0 18px;font-weight:600;font-variant-numeric:tabular-nums}
-.sheet .tlist[hidden]{display:none}
 mark{background:#f7d774;color:#12314a;border-radius:4px;padding:0 .12em;margin:0 -.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .subj{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;width:100%;min-height:92px;margin:0 0 10px;padding:10px 20px 10px 46%;border:0;border-radius:22px;background:var(--fa);color:var(--fink);text-align:start;white-space:normal}
 .subj .paint{z-index:-1;right:auto;width:46%;-webkit-mask:linear-gradient(90deg,#000 60%,transparent);mask:linear-gradient(90deg,#000 60%,transparent)}
 .sj-k{font:500 14px/1.3 var(--sans);color:var(--fmut)}.sj-t{font:700 23px/1.15 var(--serif)}.subj:focus-visible{outline-color:var(--fink)}
 .subjs{display:grid;gap:10px;margin:14px 0 6px}.subjs .subj{margin:0}
 .l-h{margin:34px 0 4px;font:700 var(--step-2)/1.2 var(--serif)}.l-h+.subjs{margin-bottom:var(--space-2xl)}
-.first{position:absolute;top:calc(250px + env(safe-area-inset-top,0px));inset-inline-start:max(24px,var(--gut))}.first button{min-height:52px;padding:0 24px;border:0;background:#12314a;color:#fffdf6;font-weight:600;font-size:16.5px}
+.th-hero.slim.mine{min-height:clamp(430px,60svh,560px)}
+.strand{display:block;width:min(400px,100%);margin:14px 0 0;overflow:visible}.strand .new{animation:thread .7s var(--ease) both}@keyframes thread{from{transform:translateY(-46px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.strand .new{animation:none}.tabbar .prl{transition:none}}
 .help{margin:12px 0;padding:14px 18px;border-radius:18px;background:var(--raise);font:500 16px/1.5 var(--sans)!important;color:var(--ink)!important}.help a{font-weight:700;color:inherit}
-.tlist{display:grid;margin:0 calc(-1*max(20px,env(safe-area-inset-right,0px))) 0 calc(-1*max(20px,env(safe-area-inset-left,0px)))}
-.tlist button{position:relative;isolation:isolate;overflow:hidden;justify-content:flex-start;border:0;border-radius:0;min-height:74px;white-space:normal;padding:0 22px 0 40%;background:var(--fa);color:var(--fink);font:700 18.5px/1.2 var(--serif);text-align:start}
-.tlist .paint{z-index:-1;right:auto;width:44%;-webkit-mask:linear-gradient(90deg,#000 62%,transparent);mask:linear-gradient(90deg,#000 62%,transparent)}
-.tlist button:active:not(:disabled){transform:none}.tlist :focus-visible{outline-color:var(--fink);outline-offset:-5px}
 .read-options{margin:var(--space-m) 0 4px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:var(--sheet)}
 .read-options summary{display:flex;align-items:center;justify-content:space-between;list-style:none;padding-inline-end:6px!important;min-height:52px;padding:14px 0;cursor:pointer;font:500 16px/24px var(--sans)}
 .read-options[open] summary{border-bottom:1px solid var(--line);margin-bottom:6px}
@@ -359,7 +365,6 @@ mark{background:#f7d774;color:#12314a;border-radius:4px;padding:0 .12em;margin:0
 .tools{justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
 
 
-.sheet-head{margin-inline:calc(-1*max(20px,env(safe-area-inset-right,0px))) calc(-1*max(20px,env(safe-area-inset-left,0px)));padding-inline:max(20px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-left,0px))!important}
 /* ---------- mini player: the season's night in the list, the pearl's own field in the reader ---------- */
 .player{position:fixed;z-index:55;left:10px;right:10px;bottom:calc(var(--bar-h) + 10px + env(safe-area-inset-bottom,0px));background:var(--paper);color:var(--ink);
   --pl-soft:var(--muted);--pl-btn:var(--verm);--pl-btn-ink:var(--verm-ink);--pl-line:var(--paper-line);
@@ -552,12 +557,13 @@ html.ts-xl .chapter p,html.ts-xl .intro p{font-size:21.5px}
   .player{left:50%;right:auto;transform:translateX(-50%);width:min(560px,calc(100% - 32px))}
   header{padding-top:clamp(40px,6vh,80px)}
 
-  .tps{grid-template-columns:1fr 1fr}.sheet{top:50%;bottom:auto;left:50%;right:auto;width:min(860px,calc(100% - 48px));height:min(88vh,860px);max-height:none;translate:-50% -50%;border-radius:28px;padding-bottom:22px;box-shadow:0 30px 80px -30px var(--shadow);animation:pop .22s var(--ease)}
+  .tp{--ph:clamp(230px,30vw,58vh);padding-bottom:calc(var(--ph)*.98)}.tp-l{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));column-gap:36px}.tp-l button{font-size:24px;min-height:64px}.tp h3{font-size:19px}
   .para{grid-template-columns:64px 1fr}.para .ts{line-height:2.2;justify-content:flex-end}
   .both .tx{grid-template-columns:1fr 1fr;gap:20px}
   .today,.intro{font-size:20px}
 }
 @media (min-width:1000px){
+  .go-on{left:auto;right:max(24px,var(--gut));translate:none;bottom:20px}
   .land{min-height:clamp(600px,49vw,940px);padding-top:max(120px,10.5vw)}.melt+.land{padding-top:max(80px,5.6vw);min-height:clamp(540px,42vw,840px)}.l-t{font-size:clamp(44px,3.9vw,66px)}.l-n{font-size:17px}
   .l-t{font-size:clamp(27px,2.3vw,40px)}
   .th-list .pearls{display:grid;grid-template-columns:1fr 1fr;column-gap:72px}.th-list .pearl:nth-child(2){border-top:0}
@@ -572,7 +578,7 @@ html.ts-xl .chapter p,html.ts-xl .intro p{font-size:21.5px}
 .door-all{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin:0 0 var(--space-l);border-radius:18px;background:var(--raise);font:600 16px/1.3 var(--sans);color:var(--ink);text-decoration:none}
 @media (forced-colors:active){.land,.vdock,.tabbar,.tabbar button[aria-current="true"],.va.pl .vc{border:1px solid ButtonText}}
 @media print{
-  .tabbar,.yb,.player,.topbar,.toast,.acts,.td-a,.vdock,.vtop,.vmore,.f-links,.vlinks,.paint,.vland{display:none!important}
+  .tabbar,.go-on,.yb,.player,.topbar,.toast,.acts,.td-a,.vdock,.vtop,.vmore,.f-links,.vlinks,.paint,.vland{display:none!important}
   body.reading{position:static!important}body.reading .wrap{display:none}
   header,.today,.land,.th-hero,.th-list,.veil{background:none!important;color:#000!important;min-height:0}.today *,.land *,.th-hero *,.veil *{color:#000!important}
   .veil{position:static;height:auto}.vbody{overflow:visible}.vtext,.vtitle{animation:none}.pearl,.land{break-inside:avoid}
@@ -642,15 +648,17 @@ html.ts-xl .chapter p,html.ts-xl .intro p{font-size:21.5px}
 </div>
 
 <nav class="tabbar" id="tabbar" aria-label="ניווט">
-  <button data-read><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>קריאה</button>
+  <i class="prl" aria-hidden="true"></i>
+  <button data-path><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>קריאה</button>
   <button id="tabBrowse"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>נושאים<span class="vh"> וחיפוש</span></button>
-  <button data-mine><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg><span>שמורות</span></button>
+  <button data-mine><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg>שמורות<span class="cnt" hidden></span></button>
 </nav>
+<button class="go-on" id="goOn" data-read></button>
 
 <div class="scrim" id="scrim" hidden></div>
-<div class="sheet" id="sheet" hidden tabindex="-1" role="dialog" aria-modal="true" aria-label="חיפוש ונושאים">
-  <div class="sheet-head"><span>חיפוש ונושאים</span><button id="sheetX" aria-label="סגירה"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
-    <form class="pearl-search" id="pearlSearch" role="search"><label class="vh" for="pearlQuery">מה פוגש אותך היום?</label><button type="submit" aria-label="חיפוש"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></button><input id="pearlQuery" name="query" type="search" maxlength="100" placeholder="מה פוגש אותך היום?" autocomplete="off" enterkeyhint="search"><button type="button" id="qClear" data-unq hidden aria-label="ניקוי החיפוש"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></form></div>
+<div class="sheet f2024-4" id="sheet" hidden tabindex="-1" role="dialog" aria-labelledby="shT">
+  <div class="sheet-head"><button id="sheetX" class="th-back"><svg class="i" aria-hidden="true"><use href="#i-chev-r"/></svg>חזרה</button><h2 id="shT">נושאים</h2></div>
+  <form class="pearl-search" id="pearlSearch" role="search"><label class="vh" for="pearlQuery">מה פוגש אותך היום?</label><button type="submit" aria-label="חיפוש"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></button><input id="pearlQuery" name="query" type="search" maxlength="100" placeholder="מה פוגש אותך היום?" autocomplete="off" enterkeyhint="search"><button type="button" id="qClear" data-unq hidden aria-label="ניקוי החיפוש"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></form>
   <div id="sheetBody"></div>
 </div>
 
@@ -744,7 +752,7 @@ const ALL=[];
 D.forEach(Y=>Y.themes.forEach((t,ti)=>t.p.forEach(p=>{Object.assign(p,{year:Y.year,label:Y.label,tn:ti+1,theme:t.name,id:`y${Y.year}-${p.n}`});ALL.push(p)})));
 const byId=id=>ALL.find(p=>p.id===id);
 TOPICS.forEach(t=>{t.p=t.ids.map(byId).filter(Boolean)});const LIVE_T=TOPICS.filter(t=>t.p.length),topicOf=k=>LIVE_T.find(t=>t.k===k),topicsOf=p=>LIVE_T.filter(t=>t.p.includes(p)).sort((a,b)=>a.p.indexOf(p)-b.p.indexOf(p));
-const onPage=()=>['theme','topic','search'].includes(mode.kind);   // pages with an address of their own
+const onPage=()=>['theme','topic','search','mine'].includes(mode.kind);   // pages with an address of their own
 let year=D[0].year, showEn=store.get('pearls-en',false), kept=new Set(store.get('pearls-kept',[])), mode={kind:'themes'};
 // Appearance: automatic (follows the phone), light or dark. A new key, so the old forced-light value does not stick.
 let look=store.get('pearls-look','auto');if(!['auto','light','dark'].includes(look))look='auto';
@@ -786,7 +794,7 @@ const isPhone=()=>matchMedia('(max-width:720px)').matches;
 
 /* ---------- scroll lock (iOS-safe) ---------- */
 let locks=0,savedY=0;
-const BG=()=>[document.querySelector('.wrap'),$('tabbar'),$('topbar')];
+const BG=()=>[document.querySelector('.wrap'),$('tabbar'),$('topbar'),$('goOn')];
 function lock(){if(locks++===0){BG().forEach(e=>e&&(e.inert=true));savedY=scrollY;const b=document.body.style;b.position='fixed';b.top=`-${savedY}px`;b.left='0';b.right='0';b.width='100%'}}
 let restoreScrollUntil=0;
 function unlock(){if(locks===0)return;if(--locks===0){BG().forEach(e=>e&&(e.inert=false));const b=document.body.style;b.position=b.top=b.left=b.right=b.width='';restoreScrollUntil=performance.now()+500;window.scrollTo(0,savedY)}}
@@ -810,7 +818,10 @@ function toggleKeep(id){kept.has(id)?kept.delete(id):kept.add(id);store.set('pea
 function syncKeep(id){const on=kept.has(id);document.querySelectorAll(`[data-keep="${id}"]`).forEach(b=>{b.classList.toggle('kept',on);b.setAttribute('aria-pressed',on);b.lastChild.textContent=on?'נשמרה':'שמירה'});
   document.querySelectorAll(`[data-kp="${id}"]`).forEach(b=>b.classList.toggle('kept',on));
   if(veilP()&&veilP().id===id){$('vKeep').classList.toggle('kept',on);$('vKeep').setAttribute('aria-pressed',on);$('vKeep').lastChild.textContent=on?'נשמרה':'שמירה'}}
-function updateBadge(){document.querySelectorAll('.tabbar [data-mine] span').forEach(s=>s.textContent=kept.size?`שמורות (${kept.size})`:'שמורות')}
+function updateBadge(){const c=document.querySelector('.tabbar .cnt');c.hidden=!kept.size;c.innerHTML=kept.size+'<span class="vh"> פנינים</span>'}
+/* where am I: the path, the subjects (their page, a subject, a search) or the saved */
+function syncTabs(){const i=!$('sheet').hidden||['topic','search'].includes(mode.kind)?1:mode.kind==='mine'?2:0;$('tabbar').style.setProperty('--i',i);[...$('tabbar').querySelectorAll('button')].forEach((b,n)=>b.setAttribute('aria-current',n===i));document.body.classList.toggle('browsing',!$('sheet').hidden)}
+function syncGo(){const p=byId(store.get('pearls-pos',null));$('goOn').innerHTML=icon('book')+`<span>${p?'להמשיך':'להתחיל'}: ${esc((p||TODAY).title)}</span>`}
 function rememberPearl(id){
   if(!byId(id)||store.get('pearls-pos',null)===id)return;
   store.set('pearls-pos',id);
@@ -922,7 +933,7 @@ function pearlHTML(p,withYear){
     <div class="en" ${showEn?'':'hidden'}><span class="lbl">במקור, באנגלית</span><q lang="en">${esc(excerpt(p.en,110))}</q></div></div>
     <div class="acts">
       <button class="act lis" data-listen="${p.id}" aria-label="האזנה: ${esc(p.title)}">${icon('play')}</button>
-      ${mode.kind==='mine'?`<button class="act kept" data-keep="${p.id}" aria-pressed="true">${icon('heart')}<span class="vh">נשמרה</span></button>`:''}
+      ${mode.kind==='mine'?`<button class="act${k?' kept':''}" data-keep="${p.id}" aria-pressed="${k}">${icon('heart')}<span class="vh">${k?'נשמרה':'שמירה'}: ${esc(p.title)}</span></button>`:''}
     </div></article>`;
 }
 const paint=(c,small,x)=>`<span class="paint" aria-hidden="true"${x==null?'':` style="--xn:${x};--lh:${Math.min(100,Math.round(53/(c.lt||c.top)))}%"`}><img src="${artOf(c,small)}" alt="" loading="lazy" decoding="async"></span>`;
@@ -993,6 +1004,10 @@ function liveHits(){const box=$('hits'),q=$('pearlQuery').value.trim(),on=search
   box.innerHTML=`${helpLine(q)}${r.T.slice(0,2).map(topicCard).join('')}<p role="status">${foundLine(r,q)}</p>${take(r.A)}${r.A.length&&r.B.length&&left?'<p>קרובות בנושא</p>':''}${take(r.B)}${n>1?`<button type="submit" form="pearlSearch" class="all">${icon('list')}כל ${n} הפנינים ברשימה, עם האזנה ברצף</button>`:''}`;
   $('sheet').classList.toggle('nothing',!n&&!r.T.length)}
 document.addEventListener('input',e=>{if(e.target.id==='pearlQuery'){liveHits();$('sheet').scrollTop=0}});
+/* the string on which the saved pearls hang */
+function strand(n){const N=Math.min(n,15),W=340,at=t=>[W*t,14+4*30*t*(1-t)],r=N>9?9:11.5,st=Math.min(.3,.9/Math.max(1,N));
+  const dot=(i,c)=>{const [x,y]=at(.5+(i-((n?N:3)-1)/2)*(n?st:.16));return c?`<circle class="pr${i===N-1?' new':''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="url(#prlG)"/>`:`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 4"/>`};
+  return `<svg class="strand" viewBox="0 0 ${W} 60" aria-hidden="true"><defs><radialGradient id="prlG" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fbf0e4"/><stop offset=".75" stop-color="#f1cfd6"/><stop offset="1" stop-color="#9fc3d2"/></radialGradient></defs><path d="M0 14Q${W/2} 74 ${W} 14" fill="none" stroke="currentColor" stroke-width="1.6"/>${Array.from({length:n?N:3},(_,i)=>dot(i,n)).join('')}</svg>`}
 function currentList(){
   if(mode.kind==='mine')return ALL.filter(p=>kept.has(p.id));
   if(mode.kind==='search')return searchPearls(mode.query);
@@ -1004,8 +1019,7 @@ const inTheme=()=>mode.kind==='theme';
 function renderMain(){
   const home=mode.kind==='themes';
   $('hero').hidden=$('heroDoors').hidden=!home;document.querySelector('header').hidden=!home;document.querySelector('footer').hidden=$('ftBank').hidden=inTheme();document.body.classList.toggle('home-on',home);$('promo').hidden=!FULL||!home;
-  document.querySelectorAll('.tabbar [data-mine]').forEach(b=>b.setAttribute('aria-current',mode.kind==='mine'));
-  $('tabBrowse').setAttribute('aria-current',onPage());
+  syncTabs();syncGo();
   $('banner').innerHTML='';
   if(home){
     $('main').innerHTML=(D.length>1?`<nav class="yb" aria-label="הריטריטים">${D.map((Y,i)=>`<button data-chap="${Y.year}" aria-current="${!i}">${Y.year}</button>`).join('')}</nav>`:'')+D.map(Y=>{const c=ch(Y.year),[m,y]=Y.label.split(' ');return `<section class="chapter y${Y.year}" id="ch${Y.year}" aria-labelledby="cht${Y.year}">
@@ -1017,23 +1031,23 @@ function renderMain(){
     const Y=D.find(x=>x.year===mode.year),i=mode.tn,t=Y.themes[i-1],c=sceneOf(Y.year,i);
     const flat=D.flatMap(y=>y.themes.map((_,j)=>[y,j+1])),n=flat.findIndex(f=>f[0]===Y&&f[1]===i),nx=flat[n+1];
     $('main').innerHTML=`<div class="f${Y.year}-${i}"><section class="th-hero" id="thHero">${paint(c,false,c.x)}
-      <button class="th-back" data-home>${icon('chev-r')}כל הנושאים</button><h2 role="heading" aria-level="1">${tset(t.name)}</h2><p>${tset(t.intro)}</p></section>${meltTo('var(--fg)')}
+      <button class="th-back" data-home>${icon('chev-r')}חזרה</button><h2 role="heading" aria-level="1">${tset(t.name)}</h2><p>${tset(t.intro)}</p></section>${meltTo('var(--fg)')}
       <div class="th-list">${seqBar(t.p)}<div class="pearls">${t.p.map(p=>pearlHTML(p,false)).join('')}</div></div></div>${nx?`<div class="th-next">${melt(nx[0],nx[1])}${landHTML(nx[0],nx[1],false,nx[0]===Y?'הנושא הבא':`הנושא הבא · ${nx[0].label}`)}</div>`:''}`;
     $('topbar').className='topbar f'+Y.year+'-'+i;$('tbName').textContent=t.name;$('tbYear').textContent=Y.label;fitHero();
   } else {
     const L=currentList(),r=mode.kind==='search'?find(mode.query):null,u=r&&(r.fix||mode.query),tp=mode.kind==='topic'?mode.t:null;
-    const key=mode.kind==='mine'?'2025-6':tp?tp.s:'2025-2',[sy,sn]=key.split('-'),sc=sceneOf(sy,+sn),none=!L.length;
-    const say=tp?`${tset(tp.say)}`:r?foundLine(r,mode.query):none?'עוד אין כאן פנינים שמורות. פותחים פנינה, לוחצים ״שמירה״, והיא תחכה כאן.':countP(L.length);
-    $('banner').innerHTML=`<div class="banner f${key}"><section class="th-hero slim${none?' none':''}" id="thHero" data-s="${key}">${paint(sc,false,sc.x)}<button class="th-back" ${mode.kind==='mine'?'data-clear':'data-home'}>${icon('chev-r')}${mode.kind==='mine'?'חזרה':'לעמוד הראשי'}</button><h2 role="heading" aria-level="1">${esc(tp?tp.name:r?'״'+mode.query+'״':scopeLabel())}</h2><p role="status">${say}</p></section>${none?'':meltTo('var(--ground)')}</div>`;
+    const key=mode.kind==='mine'?'2025-6':tp?tp.s:'2025-2',[sy,sn]=key.split('-'),sc=sceneOf(sy,+sn),mine=mode.kind==='mine',none=!L.length&&!mine;
+    const say=tp?`${tset(tp.say)}`:r?foundLine(r,mode.query):mine&&!L.length?'מה שנגע בך יכול לחכות לך כאן. לוחצים על הלב, והפנינה מצטרפת למחרוזת.':countP(L.length)+' במחרוזת';
+    $('banner').innerHTML=`<div class="banner f${key}"><section class="th-hero slim${none?' none':mine?' mine':''}" id="thHero" data-s="${key}">${paint(sc,false,sc.x)}<button class="th-back" ${tp?'data-sheet':'data-home'}>${icon('chev-r')}${tp?'כל הנושאים':'חזרה'}</button><h2 role="heading" aria-level="1">${esc(tp?tp.name:r?'״'+mode.query+'״':scopeLabel())}</h2><p role="status">${say}</p>${mine?strand(L.length):''}</section>${none?'':meltTo('var(--ground)')}</div>`;
     mode.mark=u;const rows=X=>`<div class="list">${X.map(p=>pearlHTML(p,true)).join('')}</div>`,near=tp?LIVE_T.filter(t=>t!==tp).map(t=>[t,t.p.filter(p=>tp.p.includes(p)).length+(t.g===tp.g?.5:0)]).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x[0]):[];
-    $('main').innerHTML=(r?helpLine(mode.query)+(r.T.length?`<div class="subjs">${r.T.slice(0,2).map(topicCard).join('')}</div>`:''):'')+(none?'':`${seqBar(L)}${r&&r.A.length&&r.B.length?rows(r.A)+'<h2 class="l-h">קרובות בנושא</h2>'+rows(r.B):rows(L)}`)+(near.length?`<h2 class="l-h">נושאים קרובים</h2><div class="subjs">${near.map(topicCard).join('')}</div>`:'')+(mode.kind==='mine'&&none?`<div class="first"><button data-stay="${TODAY.id}">לפתוח את פנינת היום</button></div>`:'')+(mode.kind==='mine'&&!none?`<div class="saved-tools"><p>השמורות נשמרות בדפדפן הזה, במכשיר הזה. כדי לשמור עותק או להעביר למכשיר אחר, אפשר להעתיק אותן עם הקישורים.</p><button data-copy-saved>העתקת כל השמורות</button></div>`:'');
+    $('main').innerHTML=(r?helpLine(mode.query)+(r.T.length?`<div class="subjs">${r.T.slice(0,2).map(topicCard).join('')}</div>`:''):'')+(!L.length?'':`${seqBar(L)}${r&&r.A.length&&r.B.length?rows(r.A)+'<h2 class="l-h">קרובות בנושא</h2>'+rows(r.B):rows(L)}`)+(near.length?`<h2 class="l-h">נושאים קרובים</h2><div class="subjs">${near.map(topicCard).join('')}</div>`:'')+(mine&&!L.length?`<h2 class="l-h">אפשר להתחיל מאחת מאלה</h2>${rows([TODAY,...OPENING.map(byId).filter(p=>p&&p!==TODAY)].slice(0,3))}`:'')+(mine&&L.length?`<div class="saved-tools"><p>השמורות נשמרות בדפדפן הזה, במכשיר הזה. כדי לשמור עותק או להעביר למכשיר אחר, אפשר להעתיק אותן עם הקישורים.</p><button data-copy-saved>העתקת כל השמורות</button></div>`:'');
     $('topbar').className='topbar f'+key;$('tbName').textContent=scopeLabel();$('tbYear').textContent=none?'':countP(L.length);fitHero();
   }
   if(home)$('topbar').className='topbar';liveScan();onScroll();
   document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.lang==='both')===showEn));syncListen();
 }
 /* the theme's landscape starts right under its words */
-function fitHero(){const h=$('thHero');if(!h)return;const [sy,sn]=(h.dataset.s||mode.year+'-'+mode.tn).split('-'),c=sceneOf(sy,+sn),p=h.querySelector('p').getBoundingClientRect(),b=h.getBoundingClientRect(),top=h.classList.contains('none')?1:['2025-6','2024-4'].includes(h.dataset.s)?.95:c.top;   // birds high in the sky stay below the words
+function fitHero(){const h=$('thHero');if(!h)return;const [sy,sn]=(h.dataset.s||mode.year+'-'+mode.tn).split('-'),c=sceneOf(sy,+sn),p=(h.querySelector('.strand')||h.querySelector('p')).getBoundingClientRect(),b=h.getBoundingClientRect(),top=h.classList.contains('none')?1:['2025-6','2024-4'].includes(h.dataset.s)?.95:c.top;   // birds high in the sky stay below the words
   // on a wide screen the picture has a least height (its width / 2.5); the page then grows until the subject clears the words
   const words=p.bottom-b.top,least=b.width/2.5;h.style.minHeight='';const H=Math.max(h.offsetHeight,Math.ceil(words+18+least*top));h.style.minHeight=H+'px';
   h.style.setProperty('--ph',Math.round(Math.max(least,Math.min(b.width*1.05,(H-words-6)/top)))+'px')}
@@ -1041,7 +1055,7 @@ addEventListener('resize',()=>{fitHero()});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitHero()},()=>{});
 /* a theme is a page of its own: #t2024-3. Back leads to the place on the path it was opened from. */
 let homeY=0;
-const themeHash=()=>inTheme()?`#t${mode.year}-${mode.tn}`:mode.kind==='topic'?'#s-'+mode.t.k:mode.kind==='search'?'#q-'+encodeURIComponent(mode.query):'';
+const themeHash=()=>inTheme()?`#t${mode.year}-${mode.tn}`:mode.kind==='topic'?'#s-'+mode.t.k:mode.kind==='search'?'#q-'+encodeURIComponent(mode.query):mode.kind==='mine'?'#mine':'';
 const openTheme=(key,src)=>openPage('#t'+key,src),openTopic=(k,src)=>openPage('#s-'+k,src);
 function openPage(hash,src){if(mode.kind==='themes'&&!locks)homeY=scrollY;else if(mode.kind==='themes')homeY=savedY;
   const sheet=!$('sheet').hidden&&isModal('sheet');_closeSheet();
@@ -1055,7 +1069,7 @@ function travel(change,a,b,to){a=seen(a);if(!a||!document.startViewTransition||c
   const go1=()=>{if(moved)return;moved=1;off(T);change();T=to();on(T)};
   try{const t=document.startViewTransition(go1);t.finished.finally(()=>off(T));t.ready.catch(()=>{})}catch(e){off(T);go1()}}
 const calm=()=>typeof matchMedia!=='function'||matchMedia('(prefers-reduced-motion: reduce)').matches;
-function setMode(m){if(mode.kind==='themes'&&m.kind!=='themes')homeY=locks?savedY:scrollY;if(onPage()||(m.kind!=='themes'&&/^#[tsq]/.test(location.hash))){try{if(!isModal('sheet'))history.replaceState(null,'',location.pathname+location.search)}catch(e){}}mode=m;renderMain();closeSheet();window.scrollTo(0,m.kind==='themes'?homeY:0)}
+function setMode(m){if(mode.kind==='themes'&&m.kind!=='themes')homeY=locks?savedY:scrollY;if(onPage()||(m.kind!=='themes'&&/^#([tsq]|mine)/.test(location.hash))){try{if(!isModal('sheet'))history.replaceState(null,'',location.pathname+location.search)}catch(e){}}mode=m;renderMain();closeSheet();window.scrollTo(0,m.kind==='themes'?homeY:0)}
 
 /* ---------- the paintings come alive ----------
    Only while in sight, never when the visitor asked for less motion or less data. The whole painting is always there first. */
@@ -1090,28 +1104,28 @@ function onScroll(){document.body.classList.toggle('at-top',mode.kind==='themes'
 addEventListener('scroll',()=>{cancelAnimationFrame(onScroll.r);onScroll.r=requestAnimationFrame(onScroll)},{passive:true});
 
 /* ---------- bottom sheet ---------- */
-const topicPanel=(g,i)=>{const L=LIVE_T.filter(t=>t.g===i),[y,n]=g[1].split('-'),c=sceneOf(y,+n);return L.length?`<section class="tp f${g[1]}" aria-labelledby="tp${i}">${paint(c,false,c.x)}<h3 id="tp${i}">${esc(g[0])}</h3><div class="tp-l">${L.map(t=>`<button data-topic="${t.k}" aria-pressed="${mode.t===t}">${esc(t.name)}</button>`).join('')}</div></section>`:''};
+const topicPanel=(g,i)=>{const L=LIVE_T.filter(t=>t.g===i),[y,n]=g[1].split('-'),c=sceneOf(y,+n);return L.length?`${i?`<i class="melt f${g[1]}" aria-hidden="true"><b></b></i>`:''}<section class="tp f${g[1]}" aria-labelledby="tp${i}">${paint(c,false,c.x)}<h3 id="tp${i}">${esc(g[0])}</h3><div class="tp-l">${L.map(t=>`<button data-topic="${t.k}" aria-pressed="${mode.t===t}">${esc(t.name)}<small>${t.p.length}<span class="vh"> פנינים</span></small></button>`).join('')}</div></section>`:''};
 function openSheet(){
-  const yr=inTheme()?mode.year:D[0].year;
   $('sheetBody').innerHTML=`<div class="hits" id="hits"></div><div class="browse">
     <div class="tps">${GROUPS.map(topicPanel).join('')}</div>
-    <div class="browse-extra"><button data-random>פנינה אקראית</button>${FULL?'<button data-talks>כל השיחות המלאות</button>':''}</div>
-    <h3 class="sh-r">לפי הריטריטים</h3>${D.length>1?`<div class="seg ys" role="group" aria-label="שנה">${D.map(Y=>`<button data-ys="${Y.year}" aria-pressed="${Y.year===yr}">${esc(Y.year)}</button>`).join('')}</div>`:''}
-    ${D.map(Y=>`<div class="tlist" data-y="${Y.year}"${Y.year===yr?'':' hidden'}>${Y.themes.map((t,i)=>{const c=sceneOf(Y.year,i+1);return `<button class="f${Y.year}-${i+1}" data-theme="${themeKey(Y.year,i+1)}">${paint(c,true,c.x)}${esc(t.name)}</button>`}).join('')}</div>`).join('')}
+    ${meltTo('var(--ground)')}<div class="browse-end"><div class="browse-extra"><button class="rnd" data-random>${icon('book')}שתבחר אותי פנינה</button>${FULL?'<button data-talks>כל השיחות המלאות</button>':''}</div>
     <details class="read-options"><summary>אפשרויות קריאה</summary>
     <div class="opt"><span>גודל טקסט</span><div class="seg" role="group" aria-label="גודל טקסט"><button data-ts="m" aria-label="גודל טקסט רגיל" aria-pressed="${tsize==='m'}">רגיל</button><button data-ts="l" aria-label="גודל טקסט גדול" aria-pressed="${tsize==='l'}">גדול</button><button data-ts="xl" aria-label="גודל טקסט גדול מאוד" aria-pressed="${tsize==='xl'}">גדול מאוד</button></div></div>
     <div class="opt"><span>מראה</span><div class="seg" role="group" aria-label="מראה"><button data-look="auto" aria-pressed="${look==='auto'}">אוטומטי</button><button data-look="light" aria-pressed="${look==='light'}">בהיר</button><button data-look="dark" aria-pressed="${look==='dark'}">כהה</button></div></div>
     <div class="opt"><span>שפה</span><div class="seg" role="group" aria-label="שפה"><button data-lang="he" aria-pressed="${!showEn}">עברית</button><button data-lang="both" aria-pressed="${showEn}">+ אנגלית</button></div></div>
-    </details></div>`;
+    </details></div></div>`;
   $('pearlQuery').value='';liveHits();$('toast').hidden=true;
-  if($('sheet').hidden){openSheet.from=document.activeElement;$('scrim').hidden=false;$('sheet').hidden=false;lock();pushModal('sheet')}
+  if($('sheet').hidden){openSheet.from=document.activeElement;$('scrim').hidden=false;$('sheet').hidden=false;lock();$('tabbar').inert=false;syncTabs();pushModal('sheet')}
   $('sheet').scrollTop=0;(matchMedia('(hover:hover) and (pointer:fine)').matches?$('pearlQuery'):$('sheet')).focus({preventScroll:true});
 }
 let ignorePop=0;/* the page puts itself back after a dialog; the browser's own restoring would fight it (it used to throw search results 2000px down) */
 const pushModal=k=>{try{history.scrollRestoration='manual';history.pushState({modal:k},'',location.href)}catch(e){}};const isModal=k=>{try{return history.state&&history.state.modal===k}catch(e){return false}};
-function _closeSheet(){if($('sheet').hidden)return;$('scrim').hidden=true;$('sheet').hidden=true;unlock();const f=openSheet.from;if(f&&f.isConnected&&$('veil').hidden)f.focus({preventScroll:true})}
+const toTop=()=>window.scrollTo({top:0,behavior:calm()?'auto':'smooth'});
+function goHome(){skipHash=0;if(history.state&&history.state.home)history.back();else{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}go()}}
+let popNext=null;function afterSheet(f){if(isModal('sheet')){popNext=f;closeSheet()}else{_closeSheet();f()}}
+function _closeSheet(){if($('sheet').hidden)return;$('scrim').hidden=true;$('sheet').hidden=true;unlock();syncTabs();const f=openSheet.from;if(f&&f.isConnected&&$('veil').hidden)f.focus({preventScroll:true})}
 function closeSheet(){if($('sheet').hidden)return;_closeSheet();if(isModal('sheet')){ignorePop++;history.back()}}
-$('scrim').onclick=closeSheet;$('tabBrowse').onclick=openSheet;$('sheetX').onclick=closeSheet;
+$('scrim').onclick=closeSheet;$('tabBrowse').onclick=()=>$('sheet').hidden?openSheet():$('sheet').scrollTo({top:0,behavior:calm()?'auto':'smooth'});$('sheetX').onclick=closeSheet;
 document.addEventListener('submit',e=>{if(e.target.id!=='pearlSearch')return;e.preventDefault();const query=$('pearlQuery').value.trim().slice(0,100);if(query)openPage('#q-'+encodeURIComponent(query));else $('pearlQuery').focus()});
 
 /* ---------- reader (one at a time) ---------- */
@@ -1121,7 +1135,7 @@ const veilP=()=>$('veil').hidden?null:vList[vIdx];
 function openReader(id,list,over){
   vList=list&&list.length?list:currentList();
   vIdx=Math.max(0,vList.findIndex(p=>p.id===id));
-  const fromSheet=!over&&!$('sheet').hidden;if(over){lastFocus=document.querySelector(`#hits [data-hit="${id}"]`);$('sheet').inert=true}else{_closeSheet();lastFocus=document.activeElement}openReader.q=over?$('pearlQuery').value.trim():'';
+  const fromSheet=!over&&!$('sheet').hidden;if(over){lastFocus=document.querySelector(`#hits [data-hit="${id}"]`);$('sheet').inert=$('tabbar').inert=true}else{_closeSheet();lastFocus=document.activeElement}openReader.q=over?$('pearlQuery').value.trim():'';
   if($('veil').hidden){$('veil').hidden=false;document.body.classList.add('reading');lock();
     if(fromSheet&&isModal('sheet')){try{history.replaceState({modal:'reader'},'',location.href)}catch(e){}}else if(!isModal('reader'))pushModal('reader');vEn=false}
   showReader();$('vClose').focus({preventScroll:true});
@@ -1187,12 +1201,12 @@ function showReader(){
   $('vPrev').disabled=vIdx===0;$('vNext').disabled=!n;
   syncListen();readerThemeColor();
 }
-function _closeReader(){if($('veil').hidden)return;_closeImage();$('veil').hidden=true;document.body.classList.remove('reading');$('sheet').inert=false;const lv=$('vLand').querySelector('.live');if(lv)lv.remove();applyLook();unlock();syncListen();
+function _closeReader(){if($('veil').hidden)return;_closeImage();$('veil').hidden=true;document.body.classList.remove('reading');$('sheet').inert=false;if(!$('sheet').hidden)$('tabbar').inert=false;syncGo();const lv=$('vLand').querySelector('.live');if(lv)lv.remove();applyLook();unlock();syncListen();
   if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true})}
 function closeReader(){if($('veil').hidden)return;_closeReader();if(isModal('reader')){ignorePop++;history.back()}}
 let skipHash=0;
 function dropPearlHash(){setTimeout(()=>{try{if(!isModal('sheet')&&!isModal('reader')&&!isModal('image'))history.scrollRestoration='auto'}catch(e){}},300);skipHash=performance.now()+400;if(/^#y\d{4}-\d+$/.test(location.hash)&&$('veil').hidden){try{history.replaceState(null,'',location.pathname+location.search+themeHash())}catch(e){}}}
-addEventListener('popstate',()=>{if(ignorePop>0){ignorePop--;dropPearlHash();return}if(!$('imgView').hidden){_closeImage();return}if(!$('veil').hidden){_closeReader();dropPearlHash();return}if(!$('sheet').hidden){_closeSheet()}});
+addEventListener('popstate',()=>{if(ignorePop>0){ignorePop--;dropPearlHash();const f=popNext;popNext=null;if(f)f();return}if(!$('imgView').hidden){_closeImage();return}if(!$('veil').hidden){_closeReader();dropPearlHash();return}if(!$('sheet').hidden){_closeSheet()}});
 $('vClose').onclick=closeReader;
 const turn=d=>{const p=veilP(),carry=p&&seqAt()>=0&&playing.id===p.id&&(!audio.paused||listen.gap);if(!vList[vIdx+d])return;vIdx+=d;const q=vList[vIdx];if(carry&&seq.ids.includes(q.id))listen(q);showReader()};
 $('vNext').onclick=()=>turn(1);
@@ -1248,7 +1262,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Tab'){
     const dialog=!$('imgView').hidden?$('imgView'):!$('veil').hidden?$('veil'):!$('sheet').hidden?$('sheet'):null;
     if(dialog){
-      const roots=[dialog];if(dialog===$('veil')&&!$('player').hidden)roots.push($('player'));
+      const roots=[dialog];if(dialog===$('veil')&&!$('player').hidden)roots.push($('player'));if(dialog===$('sheet'))roots.push($('tabbar'));
       const items=[...document.querySelectorAll('button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),textarea:not(:disabled),summary,[tabindex]:not([tabindex="-1"])')]
         .filter(el=>roots.some(root=>root.contains(el))&&!el.closest('[inert]')&&el.getClientRects().length);
       const first=items[0],last=items[items.length-1],active=document.activeElement;
@@ -1285,7 +1299,8 @@ document.addEventListener('click',e=>{
   if(d.listen){const q=byId(d.listen);if(playing&&playing.id===q.id&&!$('player').hidden&&!audio.error){audio.paused?resume():audio.pause()}else listen(q);return}
   if('ven' in d){const on=!enHere();vEn=on;if(!on&&showEn){showEn=false;store.set('pearls-en',false);document.querySelectorAll('.en').forEach(x=>x.hidden=true)}const v=$('vInner').querySelector('.ven');v.hidden=!on;b.textContent=on?'להסתיר אנגלית':'באנגלית';b.setAttribute('aria-expanded',on);stepLand(veilP());if(on)v.scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'});queueMore();return}
   if(d.hit){$('pearlQuery').blur();openReader(d.hit,searchPearls($('pearlQuery').value),true);return}
-  if('mine' in d){setMode(mode.kind==='mine'?{kind:'themes'}:{kind:'mine'});return}
+  if('mine' in d){if(mode.kind==='mine'&&$('sheet').hidden)toTop();else openPage('#mine');return}
+  if('path' in d){if(!$('sheet').hidden){if(mode.kind==='themes')closeSheet();else afterSheet(goHome)}else if(mode.kind==='themes'&&$('vTalks').hidden)toTop();else goHome();return}
   if('copySaved' in d){copySaved();return}
   if('clear' in d){setMode({kind:'themes'});return}
   if('top' in d){window.scrollTo({top:0,behavior:calm()?'auto':'smooth'});return}
@@ -1293,14 +1308,13 @@ document.addEventListener('click',e=>{
   if('all' in d){const el=$('main');window.scrollTo({top:el.getBoundingClientRect().top+scrollY,behavior:calm()?'auto':'smooth'});return}
   if('random' in d){const L=currentList().length?currentList():ALL;openReader(L[Math.floor(Math.random()*L.length)].id,L);return}
   if(d.topic){const v=!$('veil').hidden;if(v){_closeReader();if(isModal('reader'))try{history.replaceState(null,'','#s-'+d.topic)}catch(e){}if(!$('sheet').hidden)_closeSheet();go();window.scrollTo(0,0)}else openTopic(d.topic,b);return}
-  if(d.ys){document.querySelectorAll('[data-ys]').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('#sheet .tlist').forEach(x=>x.hidden=x.dataset.y!==d.ys);return}
   if('unq' in d){$('pearlQuery').value='';liveHits();$('pearlQuery').focus();return}
   if(d.look){look=d.look;store.set('pearls-look',look);applyLook();relight();document.querySelectorAll('[data-look]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.look===look));return}
   if(d.ts){tsize=d.ts;store.set('tsize',tsize);applyTs();document.querySelectorAll('[data-ts]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.ts===tsize));return}
   if(d.lang){showEn=d.lang==='both';store.set('pearls-en',showEn);document.querySelectorAll('.en').forEach(x=>x.hidden=!showEn);
     document.querySelectorAll('[data-lang]').forEach(x=>x.setAttribute('aria-pressed',(x.dataset.lang==='both')===showEn));return}
   if(d.theme){openTheme(d.theme,b);return}
-  if('home' in d){if(history.state&&history.state.home)history.back();else{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}go()}return}
+  if('home' in d){goHome();return}
   if(d.chap){const el=$('ch'+d.chap);if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY,behavior:calm()?'auto':'smooth'});return}
   if('talks' in d){closeSheet();location.hash='talks';return}
   if(b.id==='sheetClose'){closeSheet();return}
@@ -1365,6 +1379,7 @@ function go(){
   // #t2024-3 a theme · #y2024-17 a pearl (behind it, its theme) · #y2025 a retreat on the path · nothing: the path
   m=h.match(/^#t(\d{4})-(\d)$/);const T=m&&D.find(x=>x.year===m[1]);
   if(T&&T.themes[m[2]-1]){if(!(inTheme()&&mode.year===m[1]&&mode.tn===+m[2])){mode={kind:'theme',year:m[1],tn:+m[2]};renderMain();window.scrollTo(0,0)}first=false;return}
+  if(h==='#mine'){if(mode.kind!=='mine'){mode={kind:'mine'};renderMain();window.scrollTo(0,0)}first=false;return}
   m=h.match(/^#s-([a-z]+)$/);const tp=m&&topicOf(m[1]);let sq='';if(/^#q-/.test(h))try{sq=decodeURIComponent(h.slice(3)).trim().slice(0,100)}catch(e){}
   if(tp||sq){if(tp?mode.t!==tp:mode.query!==sq){mode=tp?{kind:'topic',t:tp}:{kind:'search',query:sq};renderMain();window.scrollTo(0,0)}first=false;return}
   m=h.match(/^#y(\d{4})(?:-(\d+))?$/);const p=m&&m[2]&&byId(`y${m[1]}-${m[2]}`);
@@ -1380,7 +1395,7 @@ addEventListener('hashchange',()=>{if(performance.now()<skipHash)return;const k=
 if(FULL){$('views').hidden=false;$('promo').hidden=mode.kind!=='themes'}
 document.body.classList.add('has-tabbar');
 updateBadge();go();
-function relight(){applyArt();document.querySelectorAll('.live').forEach(e=>e.remove());liveScan();document.querySelectorAll('.land img,.th-hero img,.tlist img,.tp img,.hit img,.subj img').forEach(i=>{const s=i.getAttribute('src').replace('-n','');i.src=isNight()?s.replace(/(-s)?\.webp$/,'-n$1.webp'):s});const p=veilP();if(p)stepLand(p)}
+function relight(){applyArt();document.querySelectorAll('.live').forEach(e=>e.remove());liveScan();document.querySelectorAll('.land img,.th-hero img,.tp img,.hit img,.subj img').forEach(i=>{const s=i.getAttribute('src').replace('-n','');i.src=isNight()?s.replace(/(-s)?\.webp$/,'-n$1.webp'):s});const p=veilP();if(p)stepLand(p)}
 try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{if(look==='auto')relight()})}catch(e){}
 try{matchMedia('(min-aspect-ratio:69/100)').addEventListener('change',applyArt);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>scrollArt())}catch(e){}
 if(look!=='auto')applyArt();else scrollArt();
