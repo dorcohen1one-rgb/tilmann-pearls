@@ -1,8 +1,8 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GyCm/e2OblSf03NBbk6F1hdsJwL9ZZPIt5J/Oo2KNug=' 'sha256-upu0EZ0sYPJ1g6TkwX8odxz2D3h6Hu/3FrF1oWwv0jk=' 'sha256-d0R3M+Io8xK+TpxcUy8fZ1n2TcgoCJaXJ0xJxyJpEWc=' 'sha256-/PVelboORV55ImgIiUcLGq2xloMEyng+DydkKEmcfms='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src https://tovana.org.il https://*.tovana.org.il; font-src 'self'; connect-src 'self' https://abacus.jasoncameron.dev; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-iNzNbYUNjHPLdGoh1wnkXOVfWqNQzvadlKyP8alIlOY=' 'sha256-upu0EZ0sYPJ1g6TkwX8odxz2D3h6Hu/3FrF1oWwv0jk=' 'sha256-d0R3M+Io8xK+TpxcUy8fZ1n2TcgoCJaXJ0xJxyJpEWc=' 'sha256-/PVelboORV55ImgIiUcLGq2xloMEyng+DydkKEmcfms='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src https://tovana.org.il https://*.tovana.org.il; font-src 'self'; connect-src 'self' https://abacus.jasoncameron.dev; base-uri 'none'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="display-build" content="5a4999aa9f">
+<meta name="display-build" content="4fc274ae8d">
 <meta name="theme-color" content="#f9dc97" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2a3e55" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="art/cover-tall.webp" as="image" type="image/webp" media="(max-aspect-ratio:689/1000) and (prefers-color-scheme:light)" fetchpriority="high">
@@ -133,7 +133,8 @@ body.reading .wrap .live b,body.browsing .wrap .live b{animation-play-state:paus
 /* ---------- cover: the open sky holds the name, the pearl stands over the mountains ---------- */
 header{position:relative;overflow:hidden;margin:0 calc(-1*var(--gut));padding:calc(34px + env(safe-area-inset-top,0px)) max(24px,var(--gut)) calc(var(--bar-h) + 20px + env(safe-area-inset-bottom,0px));min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--cv,#f9dc97);--cv-ink:#12314a;color:var(--cv-ink)}
 header::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,var(--deep0));pointer-events:none}
-.cv-t,.views{position:relative;z-index:1}
+.cv-t,.views{position:relative;z-index:3}
+@media (max-height:480px){.cv-f{display:none}}
 h1{margin:0;font-family:var(--serif);font-weight:700}
 h1 .h1-a{display:block;font-size:clamp(76px,24vw,168px);line-height:.92;letter-spacing:-.015em}
 h1 .h1-b{display:block;margin-top:12px;font:700 clamp(20px,5.8vw,32px)/1.25 var(--serif)}
@@ -306,11 +307,16 @@ footer .f-links a,footer .f-links button{color:#fbfaf0;border-color:rgba(255,255
 .prl::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0 12%,rgba(255,255,255,0) 40%),radial-gradient(circle at 70% 78%,#f8c9cf,rgba(248,201,207,0) 55%),radial-gradient(circle at 26% 80%,#bfe3ea,rgba(191,227,234,0) 55%),#fbf3e2;box-shadow:inset -3px -4px 7px rgba(120,90,120,.3),0 2px 8px rgba(0,0,0,.35);animation:none}
 .tabbar .cnt{position:absolute;top:2px;left:calc(50% - 36px);min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#c23a22;color:#fff;font:700 13px/20px var(--sans);text-align:center}
 @media (hover:hover){.tabbar button:not([aria-current="true"]):hover{background:rgba(255,253,246,.1)}}
+/* on a small screen the bar steps aside while one reads downwards, and is back at the first move up, at the top and at the end */
+.tabbar{transition:translate .35s var(--ease)}
+@media (max-width:899px){body.bar-away:not(.reading) .tabbar{translate:-50% calc(100% + 26px + env(safe-area-inset-bottom,0px))}body.bar-away:not(.reading).playing .player{bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;border-radius:28px!important}}
+@media (prefers-reduced-motion:reduce){.tabbar{transition:none}}
 .tabbar :focus-visible{outline-color:#fffdf6;outline-offset:-4px}
 /* one tap into a pearl, from the cover: today's, or where one stopped */
-.go-on{position:fixed;z-index:29;left:50%;translate:-50% 0;bottom:calc(86px + env(safe-area-inset-bottom,0px));max-width:min(400px,calc(100% - 24px));min-height:50px;padding:0 20px 0 22px;gap:9px;border:0;border-radius:25px;background:var(--verm);color:var(--verm-ink);font:600 16.5px/1.25 var(--sans);box-shadow:0 12px 28px -12px var(--shadow);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .3s,transform .4s var(--ease),visibility 0s .3s}
-.go-on span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.go-on svg{flex:none}
-body.at-top:not(.playing):not(.reading):not(.browsing) .go-on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+/* the way in is a line of the opening's own words, up in the empty sky: nothing covers the painting */
+.go-on{display:flex;width:fit-content;max-width:100%;min-height:44px;margin:2px 0 0;padding:0;gap:5px;border:0;background:none;color:var(--cv-ink);font:700 16.5px/1.3 var(--sans);text-align:start}
+.go-on span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;padding-block:7px}.go-on svg{flex:none;width:18px;height:18px}
+.in-talks .go-on{display:none}
 body.has-tabbar .wrap{--wp:calc(var(--bar-h) + 12px + env(safe-area-inset-bottom,0px))}
 /* ---------- topics sheet ---------- */
 .scrim{position:fixed;inset:0;z-index:56;background:var(--scrim)}
@@ -441,8 +447,8 @@ h1:focus,h2:focus{outline:none}
 .vlinks button,.vlinks a{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;border-radius:4px;color:var(--fink);font:600 15px/1.5 var(--sans);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .vmore{height:0;opacity:0;pointer-events:none;transition:opacity .3s var(--ease)}
 .veil.has-more .vmore{opacity:1}
-.vmore span{position:absolute;bottom:calc(var(--vb,0px) - 16px);left:50%;translate:-50% 0;display:inline-flex;align-items:center;gap:6px;padding:4px 13px 4px 10px;border-radius:999px;background:var(--paper);color:var(--ink);font:600 14px/20px var(--sans);white-space:nowrap;box-shadow:0 6px 16px -8px var(--shadow)}
-.vmore svg{width:14px;height:14px}
+.vmore span{position:absolute;bottom:calc(var(--vb,0px) - 16px);left:max(14px,env(safe-area-inset-left,0px));display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--paper);color:var(--ink);font:600 14px/20px var(--sans);white-space:nowrap;box-shadow:0 6px 16px -8px var(--shadow)}
+.vmore svg{width:18px;height:18px}
 /* the controls */
 .vdock{flex:none;width:min(560px,calc(100% - 24px));margin:0 auto calc(12px + env(safe-area-inset-bottom,0px));padding:0 8px;background:var(--paper);color:var(--ink);border-radius:30px;box-shadow:0 18px 44px -16px var(--shadow),0 0 0 1px var(--paper-line)}
 .vdock :focus-visible{outline-color:var(--lapis);outline-offset:-3px}
@@ -567,7 +573,6 @@ html.ts-xl .chapter p,html.ts-xl .intro p{font-size:21.5px}
   .today,.intro{font-size:20px}
 }
 @media (min-width:1000px){
-  .go-on{left:auto;right:max(24px,var(--gut));translate:none;bottom:20px}
   .land{min-height:clamp(600px,49vw,940px);padding-top:max(120px,10.5vw)}.melt+.land{padding-top:max(80px,5.6vw);min-height:clamp(540px,42vw,840px)}.l-t{font-size:clamp(44px,3.9vw,66px)}.l-n{font-size:17px}
   .l-t{font-size:clamp(27px,2.3vw,40px)}
   .th-list .pearls{display:grid;grid-template-columns:1fr 1fr;column-gap:72px}.th-list .pearl:nth-child(2){border-top:0}
@@ -612,7 +617,8 @@ html.ts-xl .chapter p,html.ts-xl .intro p{font-size:21.5px}
   <header>
     <picture class="paint" aria-hidden="true"><source media="(min-aspect-ratio:69/100) and (prefers-color-scheme:dark)" srcset="art/cover-wide-n.webp"><source media="(min-aspect-ratio:69/100)" srcset="art/cover-wide.webp"><source media="(prefers-color-scheme:dark)" srcset="art/cover-tall-n.webp"><img src="art/cover-tall.webp" alt="" fetchpriority="high"></picture>
     <div class="cv-t"><h1><span class="h1-a">פנינים</span> <span class="h1-b">מלאמה טילמן לונדרופ</span></h1>
-      <p class="cv-s" id="cvS"></p></div>
+      <p class="cv-s" id="cvS"></p>
+      <button class="go-on" id="goOn" data-read></button></div>
     <nav class="views" id="views" aria-label="מה להציג" hidden>
       <a href="#pearls" id="navPearls" aria-current="true">הפנינים</a>
       <a href="#talks" id="navTalks" aria-current="false">כל השיחות · תמלול מלא</a>
@@ -657,7 +663,6 @@ html.ts-xl .chapter p,html.ts-xl .intro p{font-size:21.5px}
   <button id="tabBrowse"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>נושאים<span class="vh"> וחיפוש</span></button>
   <button data-mine><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg>שמורות<span class="cnt" hidden></span></button>
 </nav>
-<button class="go-on" id="goOn" data-read></button>
 
 <div class="scrim" id="scrim" hidden></div>
 <div class="sheet f2024-4" id="sheet" hidden tabindex="-1" role="dialog" aria-labelledby="shT">
@@ -678,7 +683,7 @@ html.ts-xl .chapter p,html.ts-xl .intro p{font-size:21.5px}
   <div class="vland" id="vLand" aria-hidden="true"><img id="vPaint" alt=""></div>
   <div class="vtop"><span class="scope"><span id="vScope"></span><span class="ctr" id="vCtr"></span></span><button id="vSize" data-size><span aria-hidden="true">א<b>א</b></span></button><button id="vImg" aria-label="שיתוף כתמונה"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><span>תמונה</span></button><button id="vClose" aria-label="סגירה"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <div class="vbody" id="vBody" tabindex="0"><div class="vinner" id="vInner" aria-live="polite"></div></div>
-  <div class="vmore" id="vMore" aria-hidden="true"><span><svg class="i" aria-hidden="true"><use href="#i-chev-d"/></svg>הפנינה נמשכת למטה</span></div>
+  <div class="vmore" id="vMore" aria-hidden="true"><span><svg class="i" aria-hidden="true"><use href="#i-chev-d"/></svg></span></div>
   <div class="vdock" id="vDock"><div class="vacts" id="vNav">
     <button id="vPrev" class="va"><span class="vc"><svg class="i" aria-hidden="true"><use href="#i-chev-r"/></svg></span><span class="vl">הקודמת</span></button>
     <button id="vKeep" class="va"><span class="vc"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></span><span class="vl">שמירה</span></button>
@@ -798,7 +803,7 @@ const isPhone=()=>matchMedia('(max-width:720px)').matches;
 
 /* ---------- scroll lock (iOS-safe) ---------- */
 let locks=0,savedY=0;
-const BG=()=>[document.querySelector('.wrap'),$('tabbar'),$('topbar'),$('goOn')];
+const BG=()=>[document.querySelector('.wrap'),$('tabbar'),$('topbar')];
 function lock(){if(locks++===0){BG().forEach(e=>e&&(e.inert=true));savedY=scrollY;const b=document.body.style;b.position='fixed';b.top=`-${savedY}px`;b.left='0';b.right='0';b.width='100%'}}
 let restoreScrollUntil=0;
 function unlock(){if(locks===0)return;if(--locks===0){BG().forEach(e=>e&&(e.inert=false));const b=document.body.style;b.position=b.top=b.left=b.right=b.width='';restoreScrollUntil=performance.now()+500;window.scrollTo(0,savedY)}}
@@ -825,7 +830,7 @@ function syncKeep(id){const on=kept.has(id);document.querySelectorAll(`[data-kee
 function updateBadge(){const c=document.querySelector('.tabbar .cnt');c.hidden=!kept.size;c.innerHTML=kept.size+'<span class="vh"> פנינים</span>'}
 /* where am I: the path, the subjects (their page, a subject, a search) or the saved */
 function syncTabs(){const i=!$('sheet').hidden||['topic','search'].includes(mode.kind)?1:mode.kind==='mine'?2:0;$('tabbar').style.setProperty('--i',i);[...$('tabbar').querySelectorAll('button')].forEach((b,n)=>b.setAttribute('aria-current',n===i));document.body.classList.toggle('browsing',!$('sheet').hidden)}
-function syncGo(){const p=byId(store.get('pearls-pos',null));$('goOn').innerHTML=icon('book')+`<span>${p?'להמשיך':'להתחיל'}: ${esc((p||TODAY).title)}</span>`}
+function syncGo(){const p=byId(store.get('pearls-pos',null));$('goOn').innerHTML=`<span>${p?'להמשיך':'להתחיל'}: ${esc((p||TODAY).title)}</span>`+icon('chev-l')}
 function rememberPearl(id){
   if(!byId(id)||store.get('pearls-pos',null)===id)return;
   store.set('pearls-pos',id);
@@ -1110,15 +1115,24 @@ function bring(box,k,on){const nt=isNight()||box.dataset.night==='1',d=LIVE[k],k
   const url=ART+k+'-l'+(nt?'-n':'')+'.webp',im=new Image(),pic=box.querySelector('img');im.src=url;
   Promise.all([im.decode(),pic&&!pic.complete?new Promise(r=>pic.addEventListener('load',r,{once:true})):0]).then(()=>{if(box.dataset.want!==key||!box.isConnected)return;delete box.dataset.want;
     el=document.createElement('span');el.className='live on';el.dataset.k=key;el.style.cssText=`--as:${d.s[0]/d.s[1]};--sh:${d.s[1]};--gl:${nt?'rgba(255,240,205,.30)':'rgba(255,252,236,.42)'}`;el.innerHTML=liveHTML(d,url);box.append(el);clearBirds()}).catch(()=>{delete box.dataset.want})}
-function clearBirds(){const h=document.querySelector('header'),L=h&&!h.hidden?h.querySelectorAll('.lv-bird'):[];if(!L.length)return;const T=['.h1-a','.h1-b','#cvS'].map(q=>h.querySelector(q)).filter(Boolean).map(e=>{const g=document.createRange();g.selectNodeContents(e);return g.getBoundingClientRect()});
+function clearBirds(){const h=document.querySelector('header'),L=h&&!h.hidden?h.querySelectorAll('.lv-bird'):[];if(!L.length)return;const T=['.h1-a','.h1-b','#cvS','#goOn'].map(q=>h.querySelector(q)).filter(Boolean).map(e=>{const g=document.createRange();g.selectNodeContents(e);return g.getBoundingClientRect()});
   const low=Math.max(...T.map(t=>t.bottom)),left=Math.min(...T.map(t=>t.left));L.forEach(b=>{b.style.translate='none';const q=b.getBoundingClientRect(),up=q.height*1.2+16;if(q.right>left-10&&q.top-up<low)b.style.translate=`0 ${Math.round(low-q.top+up)}px`})}
 addEventListener('resize',clearBirds);
 const liveKey=b=>{const m=((b.querySelector('img')||{}).currentSrc||(b.querySelector('img')||{}).src||'').match(/art\/([a-z-]+?)(?:-n)?(?:-s)?\.webp/);return m&&m[1]};
 const liveIO=typeof IntersectionObserver==='function'?new IntersectionObserver(L=>L.forEach(e=>{const b=e.target;if(e.isIntersecting){const k=liveKey(b);if(k)bring(b,k)}else{delete b.dataset.want;const l=b.querySelector('.live');if(l)l.remove()}}),{rootMargin:'160px 0px'}):null;
 function liveScan(){if(!liveIO)return;liveIO.disconnect();document.querySelectorAll('header .paint,.land .paint,.th-hero .paint,footer .paint').forEach(b=>liveIO.observe(b))}
 
+/* ---------- the bar steps aside ---------- */
+function aside(e){const y=e.scrollTop,d=y-(aside.y||0),H=innerHeight;if(aside.e!==e||d>H*.6){aside.e=e;aside.y=y;return bar(false)}   // a new page, or a return to a place: that is not reading
+  if(Math.abs(d)<=8)return;aside.y=y;
+  bar(d>0&&y>H*.4&&y+H<e.scrollHeight-90&&!document.querySelector('#tabbar :focus-visible'))}
+const bar=away=>document.body.classList.toggle('bar-away',away);
+$('tabbar').addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))bar(false)});
+$('sheet').addEventListener('scroll',()=>{if(!$('sheet').hidden)aside($('sheet'))},{passive:true});
+
 /* ---------- topbar (current theme) ---------- */
-function onScroll(){document.body.classList.toggle('at-top',mode.kind==='themes'&&!$('vPearls').hidden&&scrollY<innerHeight*.55);
+function onScroll(){if($('sheet').hidden&&!locks)aside(document.scrollingElement||document.documentElement);
+  document.body.classList.toggle('at-top',mode.kind==='themes'&&!$('vPearls').hidden&&scrollY<innerHeight*.55);
   const yb=document.querySelector('.yb');if(yb){let c=null;document.querySelectorAll('.chapter').forEach(e=>{if(!c||e.getBoundingClientRect().top<innerHeight*.4)c=e});yb.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',!!c&&c.id==='ch'+b.dataset.chap))
     // it steps aside while the page is read downwards, and returns at the head of a year or on the way back up
     // and never lies on the name of a landscape
@@ -1129,7 +1143,7 @@ addEventListener('scroll',()=>{cancelAnimationFrame(onScroll.r);onScroll.r=reque
 
 /* ---------- bottom sheet ---------- */
 const topicPanel=(g,i)=>{const L=LIVE_T.filter(t=>t.g===i),[y,n]=g[1].split('-'),c=sceneOf(y,+n);return L.length?`${i?`<i class="melt f${g[1]}" aria-hidden="true"><b></b></i>`:''}<section class="tp f${g[1]}" aria-labelledby="tp${i}">${paint(c,false,c.x)}<h3 id="tp${i}">${esc(g[0])}</h3><div class="tp-l">${L.map(t=>`<button data-topic="${t.k}" aria-pressed="${mode.t===t}">${esc(t.name)}<small>${t.p.length}<span class="vh"> פנינים</span></small></button>`).join('')}</div></section>`:''};
-function openSheet(){
+function openSheet(){bar(false);
   $('sheetBody').innerHTML=`<div class="hits" id="hits"></div><div class="browse">
     <div class="tps">${GROUPS.map(topicPanel).join('')}</div>
     ${meltTo('var(--ground)')}<div class="browse-end"><div class="browse-extra"><button class="rnd" data-random>${icon('book')}שתבחר אותי פנינה</button>${FULL?'<button data-talks>כל השיחות המלאות</button>':''}</div>
@@ -1394,7 +1408,7 @@ function setView(v){const tv=v==='talks';$('vTalks').hidden=!tv;$('vPearls').hid
 
 /* ---------- router ---------- */
 let first=true;
-function go(){
+function go(){aside.e=null;
   const h=location.hash;
   let m=FULL&&h.match(/^#talk-(\d+)(?:-(\d+))?$/);
   if(m){setView('talks');showTalk(m[1],m[2]!=null?+m[2]:null);first=false;return}
