@@ -1,8 +1,8 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-l1QNnr2ElphfckvJ6jHdGLi2SJb5Byyt8WXd/zqxM/k=' 'sha256-upu0EZ0sYPJ1g6TkwX8odxz2D3h6Hu/3FrF1oWwv0jk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src https://tovana.org.il https://*.tovana.org.il; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9kstrjzPoxypECQboBx/NlEm9t9qvN19iooql6Blc2A=' 'sha256-upu0EZ0sYPJ1g6TkwX8odxz2D3h6Hu/3FrF1oWwv0jk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src https://tovana.org.il https://*.tovana.org.il; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="display-build" content="405b48ec89">
+<meta name="display-build" content="afb4f18b38">
 <meta name="theme-color" content="#f9dc97" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2a3e55" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="art/cover-tall.webp" as="image" type="image/webp" media="(max-aspect-ratio:689/1000) and (prefers-color-scheme:light)" fetchpriority="high">
@@ -191,18 +191,38 @@ header :focus-visible{outline-color:#12314a;outline-offset:3px;box-shadow:0 0 0 
 /* ---------- one long scroll: no frames; banks of cloud lie over every seam (scripts/paint/scroll.py) ---------- */
 :root{--bh:max(140px,13vw)}
 .bank{position:relative;z-index:2;display:block;height:var(--bh);margin:calc(var(--bh)*-.45) calc(-1*var(--gut)) calc(var(--bh)*-.55);overflow:hidden;pointer-events:none}
-.lands .bank,.th-next .bank{margin-inline:0}
-.lands .bank,.th-hero+.bank{--bh:max(116px,10.6vw)}
+.lands .bank{margin-inline:0}
 .bank::before{content:"";position:absolute;top:0;height:100%;--bw:max(calc(var(--bh)*6.5),124vw);width:var(--bw);left:50%;margin-left:calc(var(--bw)/-2 + var(--bx,0px));background:var(--bk-a) 0 0/100% 100% no-repeat}
 .bank.b1::before{background-image:var(--bk-b);--bx:-4vw}.bank.b2::before{background-image:var(--bk-c);--bx:5vw}
 .wrap{overflow-x:clip}
-#banner:has(.bank)+#main{padding-top:calc(var(--bh)*.36)}
+/* inside a retreat one painting turns into the colour of the next, and something of the place ahead passes by, near the eye (scripts/paint/cross.py) */
+.melt{--mh:clamp(88px,8.6vw,150px);position:relative;z-index:2;display:block;height:0;pointer-events:none}
+.melt b{position:absolute;left:0;right:0;bottom:-1px;height:var(--mh);background:var(--mc,var(--fa));-webkit-mask:var(--bk-m) 50% 0/max(100%,900px) 100% no-repeat;mask:var(--bk-m) 50% 0/max(100%,900px) 100% no-repeat}
+.wrap>.melt,.th-hero+.melt{margin-inline:calc(-1*var(--gut))}
+.melt img{position:absolute;left:0;height:auto;max-width:none;filter:var(--xf,none)}
+.m-pine img,.m-leaf img,.m-blossom img{width:clamp(196px,34vw,540px);top:0;translate:0 -56%}
+.m-gulls img{width:clamp(150px,22vw,340px);left:6%;translate:0 -92%}
+.m-feather img{width:clamp(62px,8vw,124px);left:11%;translate:0 -50%}
+.m-flagrope img{width:104%;left:-2%;translate:0 -66%}
+.m-ribbons img{width:clamp(236px,40vw,680px);translate:0 -58%}
+.m-embers img{width:clamp(124px,20vw,340px);left:2%;translate:0 -86%}
+.m-petals img,.m-windleaves img{width:clamp(200px,36vw,560px);left:1%;translate:0 -62%}
+.land:not(:last-of-type) .paint{bottom:12px}
+.melt+.land{padding-top:66px;min-height:clamp(384px,104vw,450px)}
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
   .bank::before{animation:bankgo linear both;animation-timeline:view()}.bank.b1::before{animation-direction:reverse}
   .land .paint{animation:depth linear both;animation-timeline:--land}
+  .melt img{animation:xnear linear both;animation-timeline:view(block)}.m-gulls img{animation-name:xfly}.m-feather img{animation-name:xfall}.m-flagrope img{animation-name:xhang}.m-ribbons img{animation-name:xstream}.m-embers img{animation-name:xrise}.m-petals img,.m-windleaves img{animation-name:xdrift}
   /* the name stays while the mountains rise in front of it */
   .home-on .cv-t{animation:sink linear both;animation-timeline:scroll(root);animation-range:0 46svh}
 }}
+@keyframes xnear{from{transform:translateY(26px)}to{transform:translateY(-58px)}}
+@keyframes xfly{from{transform:translate(-34vw,46px)}to{transform:translate(46vw,-54px)}}
+@keyframes xfall{from{transform:translate(-14px,-74px) rotate(-34deg)}50%{transform:translate(26px,0) rotate(14deg)}to{transform:translate(-6px,70px) rotate(-22deg)}}
+@keyframes xhang{from{transform:translateY(20px)}to{transform:translateY(-34px)}}
+@keyframes xstream{from{transform:translate(-30vw,20px)}to{transform:translate(9vw,-26px)}}
+@keyframes xrise{from{transform:translateY(54px)}to{transform:translateY(-96px)}}
+@keyframes xdrift{from{transform:translate(-22vw,-34px) rotate(-9deg)}to{transform:translate(20vw,34px) rotate(10deg)}}
 @keyframes bankgo{from{transform:translateX(5vw)}to{transform:translateX(-5vw)}}
 @keyframes depth{from{transform:translateY(16px)}to{transform:translateY(-16px)}}
 @keyframes sink{to{transform:translateY(43svh)}}
@@ -221,7 +241,7 @@ header :focus-visible{outline-color:#12314a;outline-offset:3px;box-shadow:0 0 0 
 .th-back{margin-inline-start:-6px;padding:0 6px;border:0;color:var(--fink);font:600 15.5px/1 var(--sans)}
 .th-hero h2{margin:10px 0 0;max-width:15em;font:700 clamp(34px,9.6vw,60px)/1.06 var(--serif);text-wrap:balance}
 .th-hero p{margin:10px 0 0;max-width:30em;font:400 clamp(18px,4.9vw,21px)/1.45 var(--serif);text-wrap:balance}
-.th-list{margin:0 calc(-1*var(--gut));padding:calc(var(--bh)*.36) var(--gut) calc(var(--space-xl) + var(--bh)*.4);background:var(--fg)}
+.th-list{margin:0 calc(-1*var(--gut));padding:10px var(--gut) calc(var(--space-xl) + 70px);background:var(--fg)}
 .th-next{margin:0 calc(-1*var(--gut));display:block}
 .th-next .land{width:100%}
 .pearl{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:center;padding:20px 0;border-top:1px solid var(--fline,var(--hair));scroll-margin-top:90px;cursor:pointer}
@@ -257,7 +277,7 @@ header :focus-visible{outline-color:#12314a;outline-offset:3px;box-shadow:0 0 0 
 .saved-tools p{margin:0 0 12px}
 
 /* ---------- footer ---------- */
-footer{position:relative;isolation:isolate;overflow:hidden;margin:0 calc(-1*var(--gut)) calc(-1*var(--wp));padding:calc(var(--bh)*.55 + 16px) max(24px,var(--gut)) clamp(330px,74vw,620px);background:#2a3e55;color:#dfe8ee;font:400 15.5px/1.65 var(--sans);--lapis:#fff}
+footer{position:relative;isolation:isolate;overflow:hidden;margin:0 calc(-1*var(--gut)) calc(-1*var(--wp));padding:clamp(40px,5vw,72px) max(24px,var(--gut)) clamp(330px,74vw,620px);background:#2a3e55;color:#dfe8ee;font:400 15.5px/1.65 var(--sans);--lapis:#fff}
 footer{--ink:#fbfaf0}
 footer>*:not(.paint){max-width:40rem}
 footer .paint{z-index:-1;top:auto;height:clamp(350px,82vw,680px);--xn:34;--yn:100}footer .paint img{-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)}
@@ -436,7 +456,7 @@ body.solo #vBack{display:inline-flex}
 .seqbar{display:flex;align-items:center;justify-content:flex-start;gap:14px;width:100%;max-width:26rem;min-height:68px;margin:12px 0 6px;padding:8px 10px 8px 20px;border:0;border-radius:999px;background:var(--ink);color:var(--ground);text-align:start;font:600 17px/1.25 var(--sans)}
 .seqbar .sq-i{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--verm);color:#fff}.seqbar .sq-i svg{width:22px;height:22px;fill:currentColor;stroke-width:1.5}
 .seqbar b{display:block;font-weight:600}.seqbar small{display:block;margin-top:2px;font:400 14.5px/1.3 var(--sans);font-variant-numeric:tabular-nums;opacity:.86}
-.seqbar:focus-visible{outline-offset:3px}@media print{.seqbar,.bank,.cv-f{display:none!important}}
+.seqbar:focus-visible{outline-offset:3px}@media print{.seqbar,.bank,.melt,.cv-f{display:none!important}}
 body.solo .va{font-size:13px}@media (max-width:359px){.va{font-size:13px}body.solo .va{font-size:12.5px}}
 #vBack .vc{font:700 16px/1 var(--sans)}#vBack .vl{visibility:hidden;width:0}   /* −15 speaks for itself; its name stays for screen readers */
 .va.kept{color:var(--heart)}.va.kept .vc svg{fill:currentColor}
@@ -526,7 +546,7 @@ html.ts-xl .chapter p,html.ts-xl .intro p{font-size:21.5px}
 
 /* ---------- wider screens ---------- */
 @media (min-width:640px){
-  .land{min-height:clamp(480px,62vw,640px)}.l-t{font-size:40px}
+  .land,.melt+.land{min-height:clamp(480px,62vw,640px)}.l-t{font-size:40px}
 }
 @media (min-width:721px){
   .player{left:50%;right:auto;transform:translateX(-50%);width:min(560px,calc(100% - 32px))}
@@ -538,7 +558,7 @@ html.ts-xl .chapter p,html.ts-xl .intro p{font-size:21.5px}
   .today,.intro{font-size:20px}
 }
 @media (min-width:1000px){
-  .land{min-height:clamp(600px,49vw,940px);padding-top:max(120px,10.5vw)}.l-t{font-size:clamp(44px,3.9vw,66px)}.l-n{font-size:17px}
+  .land{min-height:clamp(600px,49vw,940px);padding-top:max(120px,10.5vw)}.melt+.land{padding-top:max(80px,5.6vw);min-height:clamp(540px,42vw,840px)}.l-t{font-size:clamp(44px,3.9vw,66px)}.l-n{font-size:17px}
   .l-t{font-size:clamp(27px,2.3vw,40px)}
   .th-list .pearls{display:grid;grid-template-columns:1fr 1fr;column-gap:72px}.th-list .pearl:nth-child(2){border-top:0}
   .pearl{align-items:start;padding:24px 0}
@@ -612,7 +632,7 @@ html.ts-xl .chapter p,html.ts-xl .intro p{font-size:21.5px}
     </a>
   </main>
 
-  <i class="bank b2" id="ftBank" aria-hidden="true"></i>
+  <i class="melt" id="ftBank" style="--mc:#2a3e55" aria-hidden="true"><b></b></i>
   <footer>
     <span class="paint" data-night="1" aria-hidden="true"><img src="art/cover-wide-n.webp" alt="" loading="lazy" decoding="async"></span>
     <p class="f-name">פנינים מלאמה טילמן לונדרופ</p>
@@ -756,7 +776,7 @@ function applyLook(){const r=document.documentElement;if(look==='auto')r.removeA
 function applyArt(){const n=isNight()?'-n':'',p=document.querySelector('header .paint'),a=p.querySelector('img');p.querySelectorAll('source').forEach(x=>x.remove());
   const w=matchMedia('(min-aspect-ratio:69/100)').matches?'wide':'tall',src=`${ART}cover-${w}${n}.webp`;if(a.getAttribute('src')!==src)a.src=src;scrollArt()}
 /* the clouds between the paintings, and the cover's mountains on their own */
-function scrollArt(){const n=isNight()?'-n':'',r=document.documentElement.style;for(const k of 'abc')r.setProperty('--bk-'+k,`url(${ART}bank-${k}${n}.webp)`);
+function scrollArt(){const n=isNight()?'-n':'',r=document.documentElement.style;for(const k of 'abc')r.setProperty('--bk-'+k,`url(${ART}bank-${k}${n}.webp)`);r.setProperty('--xf',n?'brightness(.62) saturate(.85)':'none');r.setProperty('--bk-m',`url(${ART}melt.webp)`);
   const f=$('cvF'),src=`${ART}cover-${matchMedia('(min-aspect-ratio:69/100)').matches?'wide':'tall'}-f${n}.webp`;if(f.getAttribute('src')===src||calm())return;f.hidden=true;const im=new Image();im.src=src;im.decode().then(()=>{f.src=src;f.hidden=false}).catch(()=>{})}
 applyLook();
 let tsize=store.get('tsize','m');
@@ -909,6 +929,9 @@ const paint=(c,small,x)=>`<span class="paint" aria-hidden="true"${x==null?'':` s
 const themeKey=(y,i)=>`${y}-${i}`;
 /* a bank of cloud over the seam between two parts of the scroll */
 const bank=n=>`<i class="bank b${n%3}" aria-hidden="true"></i>`;
+const CROSS={desert:'gulls',lion:'leaf',dance:'ribbons',cave:'embers',fire:'pine',eagle:'feather',rainbow:'petals',sea:'gulls',flags:'flagrope',home:'leaf',water:'pine',spring:'blossom',storm:'windleaves',lotus:'petals',day:'gulls'};
+const melt=(Y,i)=>{const c=sceneOf(Y.year,i),k=CROSS[c.k];return `<i class="melt f${Y.year}-${i}${k?' m-'+k:''}" aria-hidden="true"><b></b>${k?`<img src="${ART}x-${k}.webp" alt="" loading="lazy" decoding="async">`:''}</i>`};
+const meltTo=c=>`<i class="melt" style="--mc:${c}" aria-hidden="true"><b></b></i>`;
 const landHTML=(Y,i,small=true,lead='')=>{const t=Y.themes[i-1],c=sceneOf(Y.year,i);return `<button class="land f${Y.year}-${i}" data-theme="${themeKey(Y.year,i)}">${paint(c,small,c.x)}${lead?`<span class="l-n">${lead}</span>`:''}<span class="l-t">${tset(t.name)}</span><span class="l-n">${countP(t.p.length)}</span></button>`};
 function renderHeader(){
   $('cvS').textContent=`${ALL.length} קטעים קצרים, לקריאה ולהאזנה`;
@@ -989,19 +1012,19 @@ function renderMain(){
       <div class="ch-open"><h2 class="ch-t" id="cht${Y.year}" aria-label="ריטריט ${esc(Y.label)}"><span class="ch-y">${esc(y||'')}</span></h2>
         <div><p class="ch-tag">${esc(c.door)}</p><p class="ch-facts">${esc(m)} · ${countP(yn(Y))}</p></div></div>
       <details class="ch-more"><summary>על הריטריט</summary><p>${tset(Y.intro||'')}</p></details>
-      <div class="lands">${Y.themes.map((t,i)=>bank(i)+landHTML(Y,i+1,innerWidth<900)).join('')}${Y===D[D.length-1]?'':bank(2)}</div></section>`}).join('');
+      <div class="lands">${Y.themes.map((t,i)=>(i?melt(Y,i+1):bank(0))+landHTML(Y,i+1,innerWidth<900)).join('')}${Y===D[D.length-1]?'':bank(2)}</div></section>`}).join('');
   } else if(inTheme()){
     const Y=D.find(x=>x.year===mode.year),i=mode.tn,t=Y.themes[i-1],c=sceneOf(Y.year,i);
     const flat=D.flatMap(y=>y.themes.map((_,j)=>[y,j+1])),n=flat.findIndex(f=>f[0]===Y&&f[1]===i),nx=flat[n+1];
     $('main').innerHTML=`<div class="f${Y.year}-${i}"><section class="th-hero" id="thHero">${paint(c,false,c.x)}
-      <button class="th-back" data-home>${icon('chev-r')}כל הנושאים</button><h2 role="heading" aria-level="1">${tset(t.name)}</h2><p>${tset(t.intro)}</p></section>${bank(1)}
-      <div class="th-list">${seqBar(t.p)}<div class="pearls">${t.p.map(p=>pearlHTML(p,false)).join('')}</div></div></div>${nx?`<div class="th-next">${bank(2)}${landHTML(nx[0],nx[1],false,nx[0]===Y?'הנושא הבא':`הנושא הבא · ${nx[0].label}`)}</div>`:''}`;
+      <button class="th-back" data-home>${icon('chev-r')}כל הנושאים</button><h2 role="heading" aria-level="1">${tset(t.name)}</h2><p>${tset(t.intro)}</p></section>${meltTo('var(--fg)')}
+      <div class="th-list">${seqBar(t.p)}<div class="pearls">${t.p.map(p=>pearlHTML(p,false)).join('')}</div></div></div>${nx?`<div class="th-next">${melt(nx[0],nx[1])}${landHTML(nx[0],nx[1],false,nx[0]===Y?'הנושא הבא':`הנושא הבא · ${nx[0].label}`)}</div>`:''}`;
     $('topbar').className='topbar f'+Y.year+'-'+i;$('tbName').textContent=t.name;$('tbYear').textContent=Y.label;fitHero();
   } else {
     const L=currentList(),r=mode.kind==='search'?find(mode.query):null,u=r&&(r.fix||mode.query),tp=mode.kind==='topic'?mode.t:null;
     const key=mode.kind==='mine'?'2025-6':tp?tp.s:'2025-2',[sy,sn]=key.split('-'),sc=sceneOf(sy,+sn),none=!L.length;
     const say=tp?`${tset(tp.say)}`:r?foundLine(r,mode.query):none?'עוד אין כאן פנינים שמורות. פותחים פנינה, לוחצים ״שמירה״, והיא תחכה כאן.':countP(L.length);
-    $('banner').innerHTML=`<div class="banner f${key}"><section class="th-hero slim${none?' none':''}" id="thHero" data-s="${key}">${paint(sc,false,sc.x)}<button class="th-back" ${mode.kind==='mine'?'data-clear':'data-home'}>${icon('chev-r')}${mode.kind==='mine'?'חזרה':'לעמוד הראשי'}</button><h2 role="heading" aria-level="1">${esc(tp?tp.name:r?'״'+mode.query+'״':scopeLabel())}</h2><p role="status">${say}</p></section>${none?'':bank(0)}</div>`;
+    $('banner').innerHTML=`<div class="banner f${key}"><section class="th-hero slim${none?' none':''}" id="thHero" data-s="${key}">${paint(sc,false,sc.x)}<button class="th-back" ${mode.kind==='mine'?'data-clear':'data-home'}>${icon('chev-r')}${mode.kind==='mine'?'חזרה':'לעמוד הראשי'}</button><h2 role="heading" aria-level="1">${esc(tp?tp.name:r?'״'+mode.query+'״':scopeLabel())}</h2><p role="status">${say}</p></section>${none?'':meltTo('var(--ground)')}</div>`;
     mode.mark=u;const rows=X=>`<div class="list">${X.map(p=>pearlHTML(p,true)).join('')}</div>`,near=tp?LIVE_T.filter(t=>t!==tp).map(t=>[t,t.p.filter(p=>tp.p.includes(p)).length+(t.g===tp.g?.5:0)]).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x[0]):[];
     $('main').innerHTML=(r?helpLine(mode.query)+(r.T.length?`<div class="subjs">${r.T.slice(0,2).map(topicCard).join('')}</div>`:''):'')+(none?'':`${seqBar(L)}${r&&r.A.length&&r.B.length?rows(r.A)+'<h2 class="l-h">קרובות בנושא</h2>'+rows(r.B):rows(L)}`)+(near.length?`<h2 class="l-h">נושאים קרובים</h2><div class="subjs">${near.map(topicCard).join('')}</div>`:'')+(mode.kind==='mine'&&none?`<div class="first"><button data-stay="${TODAY.id}">לפתוח את פנינת היום</button></div>`:'')+(mode.kind==='mine'&&!none?`<div class="saved-tools"><p>השמורות נשמרות בדפדפן הזה, במכשיר הזה. כדי לשמור עותק או להעביר למכשיר אחר, אפשר להעתיק אותן עם הקישורים.</p><button data-copy-saved>העתקת כל השמורות</button></div>`:'');
     $('topbar').className='topbar f'+key;$('tbName').textContent=scopeLabel();$('tbYear').textContent=none?'':countP(L.length);fitHero();
@@ -1024,7 +1047,7 @@ function openPage(hash,src){if(mode.kind==='themes'&&!locks)homeY=scrollY;else i
   const sheet=!$('sheet').hidden&&isModal('sheet');_closeSheet();
   try{history.scrollRestoration='manual';history[sheet||onPage()?'replaceState':'pushState'](sheet?null:onPage()?history.state:{home:1},'',hash)}catch(e){}
   travel(()=>{go();window.scrollTo(0,0)},src&&src.querySelector('.paint'),src&&cloudOf(src),()=>[$('thHero')&&$('thHero').querySelector('.paint'),cloudOf($('thHero'))])}
-const cloudOf=e=>{const n=e&&e.nextElementSibling;return n&&n.classList.contains('bank')?n:null};
+const cloudOf=e=>{const n=e&&e.nextElementSibling;return n&&n.matches('.bank')?n:n&&n.matches('.melt')?n.firstElementChild:null};
 /* the painting that was touched becomes the page (and on the way back, the page returns to its place on the scroll). Without support, or with less motion: a plain change. */
 const seen=e=>{if(!e||!e.isConnected)return null;const r=e.getBoundingClientRect();return r.bottom>40&&r.top<innerHeight-40&&r.width?e:null};
 function travel(change,a,b,to){a=seen(a);if(!a||!document.startViewTransition||calm()||document.hidden||!$('veil').hidden){change();return}
