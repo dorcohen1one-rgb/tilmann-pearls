@@ -1,8 +1,8 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aUNu2XzWUy4duzX2jZj8fzduL5+CltUmpWBmawv3UCE=' 'sha256-upu0EZ0sYPJ1g6TkwX8odxz2D3h6Hu/3FrF1oWwv0jk=' 'sha256-d0R3M+Io8xK+TpxcUy8fZ1n2TcgoCJaXJ0xJxyJpEWc=' 'sha256-/PVelboORV55ImgIiUcLGq2xloMEyng+DydkKEmcfms='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src https://tovana.org.il https://*.tovana.org.il; font-src 'self'; connect-src 'self' https://abacus.jasoncameron.dev; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GyCm/e2OblSf03NBbk6F1hdsJwL9ZZPIt5J/Oo2KNug=' 'sha256-upu0EZ0sYPJ1g6TkwX8odxz2D3h6Hu/3FrF1oWwv0jk=' 'sha256-d0R3M+Io8xK+TpxcUy8fZ1n2TcgoCJaXJ0xJxyJpEWc=' 'sha256-/PVelboORV55ImgIiUcLGq2xloMEyng+DydkKEmcfms='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src https://tovana.org.il https://*.tovana.org.il; font-src 'self'; connect-src 'self' https://abacus.jasoncameron.dev; base-uri 'none'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="display-build" content="2f82d2c548">
+<meta name="display-build" content="5a4999aa9f">
 <meta name="theme-color" content="#f9dc97" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2a3e55" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="art/cover-tall.webp" as="image" type="image/webp" media="(max-aspect-ratio:689/1000) and (prefers-color-scheme:light)" fetchpriority="high">
@@ -986,6 +986,13 @@ function near(w){if(w.length<4)return null;   // one slip of the finger: a lette
   if(!sVoc){sVoc=new Map();LIVE_T.forEach(t=>t.w.forEach(o=>{if(!o.includes(' '))sVoc.set(searchText(o),[o,99])}));ALL.forEach(p=>(p.title+' '+p.he).split(/[^\p{L}׳'״]+/u).forEach(o=>{const k=searchText(o);if(k.length>3){const v=sVoc.get(k);v?v[1]++:sVoc.set(k,[o,1])}}))}
   const one=(a,b)=>{if(Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;const A=a.slice(i),B=b.slice(i);return A.slice(1)===B||A===B.slice(1)||A.slice(1)===B.slice(1)||(A.length>1&&A[0]===B[1]&&A[1]===B[0]&&A.slice(2)===B.slice(2))};
   let best=null;for(const [k,v] of sVoc)if(one(w,k)&&(!best||v[1]>best[1]))best=v;return best&&best[0]}
+const softer=w=>w.replace(/([א-ת])[אוי]+(?=[א-ת])/g,'$1').replace(/א$/,'ה');
+function recall(words,strict){   // strict: a subject already answers, so only a sure memory comes before it
+  const N=sIdx.length,W=words.map(w=>{const S=[...new Set(stems(w))],hard=[wordRe(w)],mid=S.map(wordRe),soft=[...new Set(S.map(softer))].filter(x=>x.length>=3).map(wordRe);
+    const m=sIdx.map(o=>{if(!o.s){o.s=o.t+o.a;o.b=softer2(o.s)}return hard[0].test(o.s)?1:mid.some(r=>r.test(o.s))?.85:soft.some(r=>r.test(o.b))?.7:0});return{m,df:m.filter(Boolean).length}});
+  const idf=x=>x.df?Math.log(1+N/x.df):Math.log(1+N/3),all=W.reduce((a,x)=>a+idf(x),0);
+  return sIdx.map((o,i)=>{let n=0,c=0,rare=false;W.forEach(x=>{if(x.m[i]){n+=x.m[i]*idf(x);c++;if(x.df<=4)rare=true}});return{p:o.p,n:n/all,c,rare}}).filter(x=>strict?x.n>=.5&&x.c>1&&x.rare:x.n>=.34&&(x.c>1||x.rare)).sort((a,b)=>b.n-a.n).filter((x,i,L)=>x.n>=L[0].n*.6).slice(0,8).map(x=>x.p)}
+const softer2=t=>t.split(' ').map(softer).join(' ');
 function find(query,typing){
   const lat=/[a-z]/i.test(query);
   if(!sIdx)sIdx=ALL.map(p=>({p,t:' '+searchText(p.title)+' ',a:' '+searchText([p.he,who(p),p.label].join(' '))+' ',e:' '+searchText(p.en)+' ',m:' '+searchText(p.theme)+' '}));
@@ -999,6 +1006,8 @@ function find(query,typing){
   const Q=' '+searchText(query)+' ',told=words.length===1&&Q.trim().includes(' ')&&T.find(t=>t.n.some(a=>a.includes(' ')&&Q.includes(' '+a+' ')));if(told)A=A.filter(p=>told.p.includes(p));
   if(!A.length&&!C.length&&!T.length&&typing&&words.length===1)A=sIdx.filter(o=>o.t.includes(' '+words[0])||o.a.includes(' '+words[0])).map(o=>o.p);
   if(!A.length&&!C.length&&!T.length&&!find.in){const fixed=words.map(w=>near(w)||w),q=fixed.join(' ');if(words.length&&fixed.some((w,i)=>w!==words[i])){find.in=1;const r=find(q);find.in=0;if(r.A.length||r.T.length)return{...r,fix:q}}}
+  // a sentence half remembered: nobody says all of it. Rare words weigh more than common ones; two of them, or one very rare, are enough to know it by
+  if(!A.length&&!told&&words.length>1&&!find.in){const L=recall(words,T.length);if(L.length){A=L;C.length=0}}
   const has=new Set([...A,...C]),B=[...C];T.slice(0,typing?2:3).forEach(t=>t.p.forEach(p=>{if(!has.has(p)){has.add(p);B.push(p)}}));
   return{T,A,B,fix:''}}
 const searchPearls=q=>{const r=find(q);return r.A.concat(r.B)};
